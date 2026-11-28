@@ -10,7 +10,10 @@ window.GP_CONFIG = {
   projectId: "gestionale-preventivi-28c41",
   storageBucket: "gestionale-preventivi-28c41.firebasestorage.app",
   messagingSenderId: "309008054404",
-  appId: "1:309008054404:web:f51244714b5b2dfcf4ead1"
+  appId: "1:309008054404:web:f51244714b5b2dfcf4ead1",
+  titolare: "Samuele Berni",
+  emailPrivacy: "samueleberni1999@gmail.com",
+  dataInformativa: "novembre 2026",
+  adminEmail: "samueleberni1999@gmail.com",
+  mailUrl: ""
 };
-adminEmail: "samueleberni1999@gmail.com"
-mailUrl: ""
