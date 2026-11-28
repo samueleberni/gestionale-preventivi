@@ -12,3 +12,5 @@ window.GP_CONFIG = {
   messagingSenderId: "309008054404",
   appId: "1:309008054404:web:f51244714b5b2dfcf4ead1"
 };
+adminEmail: "samueleberni1999@gmail.com"
+mailUrl: ""
