@@ -816,6 +816,32 @@ input.hl-q{ border-color:#2B8BE6 !important; box-shadow:0 0 0 4px rgba(43,139,23
 .lg-links{ display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:12px; } .lg-links .lnk{ font-size:15px; }
 .ditta-dlg{ max-width:560px; width:94vw; } .ditta-dlg .inwrap input{ font-size:18px; } .dt-row{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .drv-bar .btn{ flex:none; }
+
+.lg-ok{ display:flex; gap:8px; align-items:flex-start; margin-top:12px; font-size:15px; line-height:1.35; } .lg-ok input{ width:20px !important; height:20px; margin-top:2px; flex:none; }
+.lg-legal{ font-size:13px; color:var(--ink-soft); margin:10px 0 0; text-align:center; } .lg-legal .lnk,.lg-ok .lnk{ font-size:inherit; }
+#lgPw2Box:not([hidden])~.lg-legal{ display:none; }
+.leg-dlg{ max-width:760px; width:94vw; max-height:88vh; overflow:auto; position:relative; }
+.leg-testo h3{ font-family:var(--display); font-size:26px; margin:0 40px 2px 0; } .leg-testo h4{ font-size:18px; margin:16px 0 4px; }
+.leg-testo p,.leg-testo li{ font-size:16px; line-height:1.5; } .leg-testo ul{ padding-left:20px; margin:4px 0; } .leg-agg{ color:var(--ink-soft); font-size:14px !important; margin:0; }
+.dt-acc{ margin-top:16px; border-top:2px dashed var(--line); padding-top:10px; } .dt-acc>summary{ cursor:pointer; font-weight:700; color:var(--ink-soft); }
+.dt-acc-btns{ display:flex; flex-wrap:wrap; gap:8px; } .dt-acc-btns .btn{ font-size:15px; padding:8px 12px; }
+
+.lg-att{ font-size:18px; line-height:1.5; margin:6px 0 10px; } .lg-att-mail{ font-size:15px; color:var(--ink-soft); }
+.lg-att-btns{ display:flex; gap:10px; margin-top:14px; } .lg-att-btns .btn{ flex:1; }
+.adm-btn{ position:relative; } .adm-badge:not(:empty){ display:inline-grid; place-items:center; min-width:22px; height:22px; border-radius:11px; background:#D62828; color:#fff; font-size:13px; font-weight:800; margin-left:4px; padding:0 6px; }
+.adm-head{ display:flex; justify-content:space-between; align-items:center; margin:8px 0 12px; } .adm-head h2{ font-family:var(--display); font-size:30px; margin:0; }
+.adm-sez{ background:var(--surface); border:2px solid var(--line); border-radius:18px; padding:14px 18px; margin-bottom:16px; } .adm-sez h3{ margin:0 0 10px; font-size:22px; }
+details.adm-sez>summary{ cursor:pointer; font-weight:700; }
+.adm-n{ display:inline-grid; place-items:center; min-width:28px; height:26px; border-radius:13px; background:var(--surface-2); font-size:15px; margin-left:6px; padding:0 8px; }
+.adm-req{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--line); } .adm-req small{ display:block; color:var(--ink-soft); }
+.adm-btns{ display:flex; gap:8px; }
+.adm-tab{ overflow-x:auto; }
+.adm-h,.adm-r{ display:grid; grid-template-columns:minmax(220px,1.6fr) 90px 80px 130px 90px 90px 140px 80px; gap:10px; align-items:center; min-width:960px; }
+.adm-h{ font-size:13px; font-weight:700; color:var(--ink-soft); padding:4px 0; } .adm-h span:not(:first-child),.adm-r span:not(:first-child){ text-align:center; }
+.adm-r{ padding:10px 0; border-top:1px solid var(--line); font-size:16px; } .adm-r small{ display:block; color:var(--ink-soft); font-size:13px; }
+.tgl{ position:relative; display:inline-block; width:52px; height:30px; cursor:pointer; } .tgl input{ opacity:0; width:0; height:0; }
+.tgl i{ position:absolute; inset:0; background:#B9C2C8; border-radius:15px; transition:.2s; } .tgl i::before{ content:""; position:absolute; width:24px; height:24px; left:3px; top:3px; background:#fff; border-radius:50%; transition:.2s; box-shadow:0 1px 3px rgba(0,0,0,.3); }
+.tgl input:checked+i{ background:#0E8A5F; } .tgl input:checked+i::before{ transform:translateX(22px); } .tgl.dis{ opacity:.5; cursor:default; }
 </style>
 </head>
 <body>
@@ -829,13 +855,70 @@ input.hl-q{ border-color:#2B8BE6 !important; box-shadow:0 0 0 4px rgba(43,139,23
       <div class="lg-or"><span>oppure con e-mail</span></div>
       <label class="lg-l" for="lgEmail">E-mail</label><input id="lgEmail" type="email" autocomplete="email">
       <label class="lg-l" for="lgPw">Password</label><input id="lgPw" type="password" autocomplete="current-password">
-      <div id="lgPw2Box" hidden><label class="lg-l" for="lgPw2">Ripeti la password</label><input id="lgPw2" type="password" autocomplete="new-password"></div>
+      <div id="lgPw2Box" hidden><label class="lg-l" for="lgPw2">Ripeti la password</label><input id="lgPw2" type="password" autocomplete="new-password">
+        <label class="lg-ok"><input type="checkbox" id="lgAccetto"> Ho letto l'<button class="lnk" type="button" data-leg="priv">informativa privacy</button> e accetto le <button class="lnk" type="button" data-leg="cond">condizioni d'uso</button></label></div>
       <button class="btn primary lg-go" id="lgGo" type="button">Accedi</button>
+      <p class="lg-legal">Accedendo accetti le <button class="lnk" type="button" data-leg="cond">condizioni d'uso</button> e confermi di aver letto l'<button class="lnk" type="button" data-leg="priv">informativa privacy</button>.</p>
       <div class="lg-links"><button class="lnk" id="lgReset" type="button">Password dimenticata?</button><button class="lnk" id="lgSwitch" type="button">Non hai un account? <b>Crea account</b></button></div>
     </div>
+    <div id="lgAttesa" hidden><p class="lg-att" id="lgAttTxt"></p><p class="lg-att-mail">Account: <b id="lgAttMail"></b></p>
+      <div class="lg-att-btns"><button class="btn primary" id="lgAttRiprova" type="button">Controlla di nuovo</button><button class="btn ghost" id="lgAttEsci" type="button">Esci</button></div></div>
     <p class="msg" id="lgMsg" role="status"></p>
   </div>
 </div>
+<dialog id="legDlg" class="agg-dlg leg-dlg">
+  <button class="dlg-x" type="button" data-leg-chiudi aria-label="Chiudi">✕</button>
+  <div id="legPriv" class="leg-testo">
+    <h3>Informativa sulla privacy</h3>
+    <p class="leg-agg">Ultimo aggiornamento: <span class="leg-data"></span></p>
+    <h4>1. Chi tratta i dati</h4>
+    <p>Il servizio «Gestionale Preventivi» è offerto gratuitamente, a titolo personale e non commerciale, da <b class="leg-tit"></b> (di seguito «il titolare»), contattabile all'indirizzo <b class="leg-mail"></b>.</p>
+    <h4>2. Quali dati raccogliamo</h4>
+    <ul>
+      <li><b>Dati dell'account</b>: indirizzo e-mail e, se accedi con Google, il nome collegato al tuo account Google. La password non è mai visibile al titolare: la gestisce Google Firebase.</li>
+      <li><b>Dati che inserisci tu</b>: dati della tua ditta, preventivi, nomi e indirizzi di cantieri e clienti, costi, prezzi, acquisti e fatture che importi.</li>
+      <li><b>Dati tecnici</b>: per far funzionare il sito i fornitori (Google e GitHub) registrano automaticamente dati come l'indirizzo IP e il tipo di browser.</li>
+    </ul>
+    <h4>3. Perché li usiamo</h4>
+    <p>Solo per farti accedere e per salvare e mostrarti i tuoi dati. Non li vendiamo, non li usiamo per pubblicità e non li guardiamo, salvo che sia necessario per risolvere un problema tecnico che ci hai segnalato. La base giuridica è l'esecuzione del servizio che hai chiesto usando il sito.</p>
+    <h4>4. Dove sono conservati e chi li vede</h4>
+    <ul>
+      <li><b>Google Firebase</b> (Google Ireland Ltd / Google LLC): accesso e archivio dei dati, in un centro dati europeo. Google agisce come fornitore del titolare e può trasferire dati fuori dall'UE con le garanzie previste dal GDPR (clausole contrattuali standard / Data Privacy Framework).</li>
+      <li><b>GitHub</b> (GitHub Inc.): pubblica le pagine del sito. Non riceve i tuoi preventivi.</li>
+      <li><b>Google Gemini</b>, solo se usi «Descrivi la lavorazione per l'IA» con la <b>tua</b> chiave: il testo che detti e i dati della lavorazione vengono inviati a Google con il tuo account Google, secondo le condizioni di Google. Nella versione gratuita Google può usare questi testi per migliorare i suoi servizi: non inserire dati personali di clienti nelle descrizioni.</li>
+    </ul>
+    <p>Ogni utente vede solo i propri dati: le regole del database impediscono l'accesso a quelli degli altri.</p>
+    <h4>5. Dati dei tuoi clienti</h4>
+    <p>Se nei preventivi inserisci dati di tuoi clienti (nomi, indirizzi), per quei dati il titolare del trattamento sei tu: il servizio li conserva per tuo conto. Inserisci solo quello che serve.</p>
+    <h4>6. Per quanto tempo</h4>
+    <p>Finché hai l'account. Se lo elimini (in «⚙ La mia ditta › Elimina il mio account») i dati vengono cancellati subito dall'archivio; le copie tecniche dei fornitori si cancellano nei tempi previsti da loro.</p>
+    <h4>7. I tuoi diritti</h4>
+    <p>Puoi chiedere in ogni momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne l'uso, opporti al trattamento e riceverli in un file (in «⚙ La mia ditta › Scarica i miei dati»). Scrivi a <b class="leg-mail"></b>. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it).</p>
+    <h4>8. Cookie</h4>
+    <p>Il sito non usa cookie di profilazione né pubblicità. Usa solo strumenti tecnici del browser (memoria locale) per ricordare l'accesso e le tue impostazioni.</p>
+  </div>
+  <div id="legCond" class="leg-testo" hidden>
+    <h3>Condizioni d'uso</h3>
+    <p class="leg-agg">Ultimo aggiornamento: <span class="leg-data"></span></p>
+    <h4>1. Il servizio</h4>
+    <p>«Gestionale Preventivi» aiuta a calcolare costi, margini e preventivi per lavori edili. È offerto <b>gratuitamente</b> da <b class="leg-tit"></b>, a titolo personale, senza scopo di lucro.</p>
+    <h4>2. Nessuna garanzia</h4>
+    <p>Il servizio è fornito «così com'è». Il titolare si impegna a farlo funzionare al meglio, ma non garantisce che sia sempre disponibile, privo di errori o adatto a uno scopo particolare. Può essere modificato, sospeso o interrotto in qualsiasi momento, avvisando quando possibile.</p>
+    <h4>3. Le tue responsabilità</h4>
+    <ul>
+      <li>Prezzi, preventivi, descrizioni e documenti prodotti con il servizio sono <b>sotto la tua responsabilità</b>: controllali sempre prima di inviarli a un cliente.</li>
+      <li>I confronti con l'Elenco regionale prezzi dell'Emilia-Romagna e con i preventivi passati sono <b>indicativi</b>; i testi proposti dall'IA vanno riletti.</li>
+      <li>Custodisci la tua password e non condividere l'account.</li>
+      <li>Usa il servizio solo per scopi leciti e inserisci dati di terzi solo se ne hai titolo.</li>
+    </ul>
+    <h4>4. I tuoi dati</h4>
+    <p>I dati restano tuoi. Ti consigliamo di scaricarne ogni tanto una copia («⚙ La mia ditta › Scarica i miei dati»). Il titolare non risponde di perdite di dati dovute a guasti dei fornitori o a uso improprio, nei limiti consentiti dalla legge.</p>
+    <h4>5. Limitazione di responsabilità</h4>
+    <p>Nei limiti consentiti dalla legge, il titolare non risponde di danni diretti o indiretti derivanti dall'uso del servizio o dalla sua indisponibilità, salvo dolo o colpa grave.</p>
+    <h4>6. Legge applicabile</h4>
+    <p>Queste condizioni sono regolate dalla legge italiana.</p>
+  </div>
+</dialog>
 <dialog id="dittaDlg" class="agg-dlg ditta-dlg">
   <h3>La tua ditta</h3>
   <p class="ia-small" id="dtPrimo">Benvenuto! Scrivi i dati della tua ditta: compaiono in alto e nelle stampe dei preventivi. Li puoi cambiare quando vuoi.</p>
@@ -844,13 +927,17 @@ input.hl-q{ border-color:#2B8BE6 !important; box-shadow:0 0 0 4px rgba(43,139,23
   <div class="dt-row"><div><label class="lg-l" for="dt_piva">Partita IVA</label><div class="inwrap"><input id="dt_piva"></div></div>
     <div><label class="lg-l" for="dt_telefono">Telefono</label><div class="inwrap"><input id="dt_telefono"></div></div></div>
   <label class="lg-l" for="dt_email">E-mail per i clienti</label><div class="inwrap"><input id="dt_email" type="email"></div>
+  <details class="dt-acc"><summary>Il mio account</summary>
+    <p class="ia-small" id="dtMail"></p>
+    <div class="dt-acc-btns"><button class="btn ghost" id="dtScarica" type="button">⬇ Scarica i miei dati</button><button class="btn ghost" type="button" data-leg="priv">Informativa privacy</button><button class="btn ghost" type="button" data-leg="cond">Condizioni d'uso</button><button class="btn danger" id="dtElimina" type="button">Elimina il mio account</button></div>
+  </details>
   <div class="btns" style="display:flex;gap:10px;margin-top:16px"><button class="btn primary" id="dtSi">Salva</button><button class="btn ghost" id="dtNo">Annulla</button></div>
 </dialog>
 
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl"></div>
-    <div class="hc"><h1 class="brand" id="brandNome">Gestionale Preventivi</h1><p class="sub" id="subTit">Gestionale Preventivi · v 1.13</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome">Gestionale Preventivi</h1><p class="sub" id="subTit">Gestionale Preventivi · v 1.15</p></div>
     <div class="hr"></div>
   </div>
 </div>
@@ -879,7 +966,7 @@ input.hl-q{ border-color:#2B8BE6 !important; box-shadow:0 0 0 4px rgba(43,139,23
 
 <main id="panelHome" class="home">
   <button class="home-big" data-go="panelPrev"><span class="hb-ico">📋</span><span class="hb-t">Preventivi</span><span class="hb-s">Fai un preventivo nuovo o riprendine uno</span></button>
-  <div class="drv-bar"><span class="drv-info" id="drvInfo"></span><button class="btn ghost" id="dittaBtn">⚙ La mia ditta</button><button class="btn ghost" id="impVecchio" title="Porta qui i dati del vecchio programma (file berni_dati.json di Google Drive)">📥 Importa dati</button><input type="file" id="impVecchioFile" accept=".json,application/json" hidden><button class="btn ghost" id="esciBtn">Esci</button></div>
+  <div class="drv-bar"><span class="drv-info" id="drvInfo"></span><button class="btn ghost adm-btn" id="adminBtn" data-go="panelAdmin" hidden>🛡 Amministrazione <span class="adm-badge" id="admBadge"></span></button><button class="btn ghost" id="dittaBtn">⚙ La mia ditta</button><button class="btn ghost" id="impVecchio" title="Porta qui i dati del vecchio programma (file berni_dati.json di Google Drive)">📥 Importa dati</button><input type="file" id="impVecchioFile" accept=".json,application/json" hidden><button class="btn ghost" id="esciBtn">Esci</button></div>
   <div class="home-side">
     <button class="home-small" data-go="panelCosti"><span class="hs-ico">⏱</span><span><b>Costi ditta</b><small>spese, chi lavora, costo orario</small></span></button>
     <button class="home-small" data-go="panelAcq"><span class="hs-ico">🧾</span><span><b>Acquisti</b><small>prezzi dalle fatture</small></span></button>
@@ -969,6 +1056,10 @@ input.hl-q{ border-color:#2B8BE6 !important; box-shadow:0 0 0 4px rgba(43,139,23
   </section>
 </main>
 
+<main id="panelAdmin" class="solo wide" hidden>
+  <div class="adm-head"><h2>🛡 Amministrazione</h2><button class="btn ghost" id="admAggiorna">↻ Aggiorna</button></div>
+  <div id="admBody"></div>
+</main>
 <main id="panelPrev" class="solo wide" hidden>
   <section id="prevMenu">
     <div class="pm-grid">
@@ -2954,7 +3045,7 @@ async function cloudSalva(){
       const nuovo={rev:CL.rev+1,n:parti.length,salvato:new Date().toISOString(),app:"gestionale-preventivi"};
       tx.set(ref,nuovo); return {ok:true,rev:nuovo.rev,salvato:nuovo.salvato};
     });
-    if(r.ok){ CL.rev=r.rev; localStorage.setItem(LS_REV,String(r.rev)); CL.salvato=r.salvato; cloudInfo(); }
+    if(r.ok){ CL.rev=r.rev; localStorage.setItem(LS_REV,String(r.rev)); CL.salvato=r.salvato; cloudInfo(); registraUso("salva"); }
     return r;
   }catch(e){ return {ok:false,motivo:"errore",err:e&&e.message}; }
 }
@@ -2988,6 +3079,7 @@ document.getElementById("lgSwitch").onclick=()=>lgModo(LG_MODO==="crea"?"accedi"
 document.getElementById("lgGo").onclick=async()=>{
   const em=document.getElementById("lgEmail").value.trim(), pw=document.getElementById("lgPw").value;
   if(LG_MODO==="crea"&&pw!==document.getElementById("lgPw2").value){ lgMsg("Le due password non sono uguali.",true); return; }
+  if(LG_MODO==="crea"&&!document.getElementById("lgAccetto").checked){ lgMsg("Per creare l'account spunta la casella dell'informativa privacy e delle condizioni d'uso.",true); return; }
   lgMsg("Un attimo…");
   try{ if(LG_MODO==="crea") await CL.auth.createUserWithEmailAndPassword(em,pw); else await CL.auth.signInWithEmailAndPassword(em,pw); }
   catch(e){ lgMsg(erroreAuth(e),true); }
@@ -3001,7 +3093,7 @@ document.getElementById("esciBtn").onclick=async()=>{
   DIRTY=false; [LS_KEY,LS_UID,LS_REV].forEach(k=>localStorage.removeItem(k)); await CL.auth.signOut(); location.reload(); };
 // ----- dati della ditta -----
 const DD=document.getElementById("dittaDlg");
-function apriDitta(primo){ const d=S.ditta||{}; ["nome","indirizzo","piva","telefono","email"].forEach(k=>document.getElementById("dt_"+k).value=d[k]||"");
+function apriDitta(primo){ document.getElementById("dtMail").textContent=CL.user?"Account: "+(CL.user.email||""):""; const d=S.ditta||{}; ["nome","indirizzo","piva","telefono","email"].forEach(k=>document.getElementById("dt_"+k).value=d[k]||"");
   document.getElementById("dtPrimo").hidden=!primo; document.getElementById("dtNo").hidden=!!primo; DD.showModal(); document.getElementById("dt_nome").focus(); }
 document.getElementById("dtSi").onclick=async()=>{ const d={}; ["nome","indirizzo","piva","telefono","email"].forEach(k=>d[k]=document.getElementById("dt_"+k).value.trim());
   if(!d.nome){ document.getElementById("dt_nome").focus(); return; } S.ditta=d; DD.close(); aggiornaNomeDitta(); save(); await salvaTutto(); };
@@ -3016,6 +3108,100 @@ document.getElementById("impVecchioFile").onchange=async e=>{ const f=e.target.f
     if(!dati.ditta||!dati.ditta.nome) dati.ditta=Object.assign({},S.ditta||{});
     localStorage.setItem(LS_KEY,JSON.stringify(dati)); localStorage.setItem(LS_DASALV,"1"); DIRTY=false; location.reload();
   }catch(err){ ask("Questo file non contiene dati del gestionale. Serve il file «berni_dati.json» che trovi su Google Drive nella cartella Preventivi_IA.","Ho capito","Chiudi"); } };
+
+// ----- informativa, condizioni, scarica dati, elimina account -----
+const LEGD=document.getElementById("legDlg");
+(function(){ const c=window.GP_CONFIG||{}; document.querySelectorAll(".leg-tit").forEach(e=>e.textContent=c.titolare||"Samuele Berni");
+  document.querySelectorAll(".leg-mail").forEach(e=>e.textContent=c.emailPrivacy||"(e-mail da indicare in config.js)");
+  document.querySelectorAll(".leg-data").forEach(e=>e.textContent=c.dataInformativa||"novembre 2026"); })();
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-leg]"); if(b){ e.preventDefault(); document.getElementById("legPriv").hidden=b.dataset.leg!=="priv"; document.getElementById("legCond").hidden=b.dataset.leg!=="cond"; LEGD.showModal(); LEGD.scrollTop=0; return; }
+  if(e.target.closest("[data-leg-chiudi]")) LEGD.close(); });
+document.getElementById("dtScarica").onclick=()=>{ const d=new Date().toISOString().slice(0,10);
+  scarica(new Blob([JSON.stringify({app:"gestionale-preventivi",esportato:new Date().toISOString(),email:CL.user&&CL.user.email,dati:S},null,2)],{type:"application/json"}),"I_miei_dati_"+d+".json"); toast("File salvato nella cartella Download"); };
+document.getElementById("dtElimina").onclick=async()=>{
+  if(!CL.user) return;
+  if(!(await ask("Vuoi eliminare il tuo account?\n\nVengono cancellati per sempre preventivi, costi, acquisti e dati della ditta. Se vuoi tenerne una copia, prima premi «Scarica i miei dati».","Elimina tutto","Annulla",true))) return;
+  if(!(await ask("Sei proprio sicuro? Non si può tornare indietro.","Sì, elimina per sempre","No",true))) return;
+  try{ const ref=docUtente(); const m=await ref.get(); const n=m.exists?(m.data().n||0):0;
+    const batch=CL.db.batch(); for(let i=0;i<n+2;i++) batch.delete(ref.collection("parti").doc(String(i))); batch.delete(ref); await batch.commit();
+    await CL.user.delete();
+    DIRTY=false; [LS_KEY,LS_UID,LS_REV].forEach(k=>localStorage.removeItem(k)); await ask("Il tuo account e i tuoi dati sono stati eliminati.","Ok","Chiudi"); location.reload();
+  }catch(err){ if(err&&err.code==="auth/requires-recent-login") ask("I tuoi dati sono stati cancellati, ma per eliminare anche l'account Google/e-mail devi rientrare: esci, accedi di nuovo e ripeti «Elimina il mio account».","Ho capito","Chiudi");
+    else ask("Non sono riuscito a eliminare l'account ("+((err&&err.message)||"errore")+"). Riprova o scrivi a "+((window.GP_CONFIG||{}).emailPrivacy||"chi gestisce il sito")+".","Ho capito","Chiudi"); } };
+// ================= ACCESSO SU APPROVAZIONE + AMMINISTRAZIONE =================
+const ADMIN_EMAIL=()=>String((window.GP_CONFIG||{}).adminEmail||"").trim().toLowerCase();
+const isAdmin=()=>!!(CL.user&&CL.user.email&&CL.user.email.toLowerCase()===ADMIN_EMAIL());
+const FV=()=>firebase.firestore.FieldValue;
+async function avvisaMail(tipo,extra){ // e-mail tramite lo script di Google (facoltativo): lo script verifica chi la chiede
+  const url=(window.GP_CONFIG||{}).mailUrl; if(!url||!CL.user) return false;
+  try{ const idToken=await CL.user.getIdToken(); await fetch(url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(Object.assign({tipo,idToken,sito:location.href.split("#")[0]},extra||{}))}); return true; }catch(e){ return false; }
+}
+function schermataAttesa(stato){
+  LG.hidden=false; document.getElementById("lgForm").hidden=true; document.getElementById("lgAttesa").hidden=false;
+  const t={attesa:["⏳ Richiesta inviata","Abbiamo inviato la tua richiesta di accesso all'amministratore. Riceverai una e-mail quando sarà accettata: da quel momento potrai entrare con lo stesso account."],
+    sospeso:["⛔ Accesso sospeso","Il tuo accesso a questo sito è stato sospeso dall'amministratore. Se pensi che sia un errore, contattalo."],
+    rifiutato:["Richiesta non accettata","La tua richiesta di accesso non è stata accettata. Per informazioni contatta l'amministratore."]}[stato];
+  document.getElementById("lgTit").textContent=t[0]; document.getElementById("lgAttTxt").textContent=t[1];
+  document.getElementById("lgAttMail").textContent=CL.user?CL.user.email:""; lgMsg("");
+}
+document.getElementById("lgAttRiprova").onclick=()=>location.reload();
+document.getElementById("lgAttEsci").onclick=async()=>{ [LS_KEY,LS_UID,LS_REV].forEach(k=>localStorage.removeItem(k)); await CL.auth.signOut(); location.reload(); };
+async function controllaAccesso(u){ // true = può entrare
+  const db=CL.db;
+  if(isAdmin()){ const a=await db.collection("accessi").doc(u.uid).get(); if(!a.exists||a.data().stato!=="attivo") await db.collection("accessi").doc(u.uid).set({stato:"attivo",email:u.email,admin:true,approvato:FV().serverTimestamp()},{merge:true}); return true; }
+  let a=null; try{ a=await db.collection("accessi").doc(u.uid).get(); }catch(e){ a=null; }
+  if(a&&a.exists){ const st=a.data().stato; if(st==="attivo") return true; schermataAttesa(st==="rifiutato"?"rifiutato":"sospeso"); return false; }
+  const r=db.collection("richieste").doc(u.uid); let gia=null; try{ gia=await r.get(); }catch(e){}
+  if(!gia||!gia.exists){ await r.set({email:u.email||"",nome:u.displayName||"",richiesta:FV().serverTimestamp(),stato:"in attesa"}); avvisaMail("richiesta"); }
+  else if(gia.data().stato==="rifiutata"){ schermataAttesa("rifiutato"); return false; }
+  schermataAttesa("attesa"); return false;
+}
+async function registraUso(tipo){
+  if(!CL.user) return; const ref=CL.db.collection("uso").doc(CL.user.uid), FVx=FV();
+  const d={email:CL.user.email||"",ditta:(S.ditta&&S.ditta.nome)||""};
+  if(tipo==="accesso"){ d.accessi=FVx.increment(1); d.ultimoAccesso=FVx.serverTimestamp(); }
+  if(tipo==="salva"){ d.salvataggi=FVx.increment(1); d.ultimoSalvataggio=FVx.serverTimestamp(); d.preventivi=(S.preventivi||[]).filter(p=>!p.esempio).length; d.acquisti=Object.keys(S.acquisti||{}).length; d.kb=Math.round(JSON.stringify(S).length/1024); }
+  try{ await ref.set(d,{merge:true}); }catch(e){}
+}
+// ----- pannello di amministrazione -----
+const fmtTs=t=>{ if(!t) return "—"; const d=t.toDate?t.toDate():new Date(t); return d.toLocaleString("it-IT",{dateStyle:"short",timeStyle:"short"}); };
+async function renderAdmin(){
+  const el=document.getElementById("admBody"); el.innerHTML='<p class="more">Carico…</p>';
+  try{
+    const [rq,ac,us]=await Promise.all(["richieste","accessi","uso"].map(c=>CL.db.collection(c).get()));
+    const R={},A={},U={}; rq.docs.forEach(d=>R[d.id]=d.data()); ac.docs.forEach(d=>A[d.id]=d.data()); us.docs.forEach(d=>U[d.id]=d.data());
+    const attesa=Object.entries(R).filter(([id,r])=>r.stato==="in attesa"&&!A[id]);
+    const utenti=Object.entries(A).filter(([id,a])=>a.stato==="attivo"||a.stato==="sospeso").sort((a,b)=>(a[1].email||"").localeCompare(b[1].email||""));
+    const rifiutate=Object.entries(R).filter(([id,r])=>r.stato==="rifiutata");
+    document.getElementById("admBadge").textContent=attesa.length?attesa.length:"";
+    el.innerHTML=`
+      <section class="adm-sez"><h3>Richieste in attesa <span class="adm-n">${attesa.length}</span></h3>
+        ${attesa.length?attesa.map(([id,r])=>`<div class="adm-req"><div><b>${esc(r.email)}</b>${r.nome?` · ${esc(r.nome)}`:""}<small>richiesta del ${fmtTs(r.richiesta)}</small></div>
+          <div class="adm-btns"><button class="btn primary" data-adm-ok="${id}">✓ Accetta</button><button class="btn ghost" data-adm-no="${id}">Rifiuta</button></div></div>`).join(""):'<p class="more">Nessuna richiesta da approvare.</p>'}</section>
+      <section class="adm-sez"><h3>Utenti <span class="adm-n">${utenti.length}</span></h3>
+        <div class="adm-tab"><div class="adm-h"><span>Utente</span><span>Abilitato</span><span>Accessi</span><span>Ultimo accesso</span><span>Preventivi</span><span>Salvataggi</span><span>Ultimo salvataggio</span><span>Dati</span></div>
+        ${utenti.map(([id,a])=>{ const u=U[id]||{}; const me=a.admin;
+          return `<div class="adm-r"><span><b>${esc(a.email||u.email||id)}</b><small>${esc(u.ditta||"")}${me?" · amministratore":""}</small></span>
+            <span><label class="tgl ${me?"dis":""}"><input type="checkbox" data-adm-tgl="${id}" ${a.stato==="attivo"?"checked":""} ${me?"disabled":""}><i></i></label></span>
+            <span>${u.accessi||0}</span><span>${fmtTs(u.ultimoAccesso)}</span><span>${u.preventivi??"—"}</span><span>${u.salvataggi||0}</span><span>${fmtTs(u.ultimoSalvataggio)}</span><span>${u.kb!=null?u.kb+" KB":"—"}</span></div>`; }).join("")}</div></section>
+      ${rifiutate.length?`<details class="adm-sez"><summary>Richieste rifiutate (${rifiutate.length})</summary>${rifiutate.map(([id,r])=>`<div class="adm-req"><div><b>${esc(r.email)}</b><small>del ${fmtTs(r.richiesta)}</small></div><div class="adm-btns"><button class="btn ghost" data-adm-ok="${id}">Accetta comunque</button></div></div>`).join("")}</details>`:""}`;
+  }catch(e){ el.innerHTML=`<p class="msg err">Non riesco a leggere i dati di amministrazione (${esc(e.message||"errore")}). Controlla che le regole di Firestore siano quelle nuove e che "adminEmail" in config.js sia la tua e-mail.</p>`; }
+}
+document.getElementById("admBody").addEventListener("click",async e=>{
+  const ok=e.target.closest("[data-adm-ok]"), no=e.target.closest("[data-adm-no]");
+  if(ok){ const id=ok.dataset.admOk; const r=(await CL.db.collection("richieste").doc(id).get()).data()||{};
+    await CL.db.collection("accessi").doc(id).set({stato:"attivo",email:r.email||"",approvato:FV().serverTimestamp()},{merge:true});
+    await CL.db.collection("richieste").doc(id).set({stato:"accettata"},{merge:true});
+    const inviata=await avvisaMail("approvata",{a:r.email});
+    if(!inviata&&r.email){ if(await ask(`Accesso attivato per ${r.email}.\n\nNon è configurato l'invio automatico delle e-mail: vuoi scrivergli tu? Si apre la tua posta con il messaggio già pronto.`,"Apri la posta","No")) location.href=`mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent("Accesso attivato – Gestionale Preventivi")}&body=${encodeURIComponent("Ciao,\nil tuo accesso a Gestionale Preventivi è stato attivato. Puoi entrare da qui:\n"+location.href.split("#")[0]+"\n\nUsa lo stesso account con cui hai fatto la richiesta.")}`; }
+    else toast("Accesso attivato: gli ho mandato una e-mail"); renderAdmin(); return; }
+  if(no){ const id=no.dataset.admNo; if(!(await ask("Rifiuto la richiesta di accesso?","Rifiuta","Annulla",true))) return;
+    await CL.db.collection("richieste").doc(id).set({stato:"rifiutata"},{merge:true}); renderAdmin(); }
+});
+document.getElementById("admBody").addEventListener("change",async e=>{ const t=e.target.closest("[data-adm-tgl]"); if(!t) return;
+  const id=t.dataset.admTgl; try{ await CL.db.collection("accessi").doc(id).set({stato:t.checked?"attivo":"sospeso"},{merge:true}); toast(t.checked?"Utente abilitato":"Utente sospeso: non può più entrare"); }catch(err){ t.checked=!t.checked; toast("Non riesco a salvare la modifica"); } });
+document.getElementById("admAggiorna").onclick=()=>renderAdmin();
+
 // ----- avvio -----
 async function cloudAvvio(){
   const cfg=window.GP_CONFIG;
@@ -3023,7 +3209,10 @@ async function cloudAvvio(){
   firebase.initializeApp(cfg); CL.auth=firebase.auth(); CL.db=firebase.firestore(); CL.ok=true;
   CL.auth.onAuthStateChanged(async u=>{
     if(!u){ CL.user=null; LG.hidden=false; lgModo("accedi"); return; }
-    CL.user=u; document.getElementById("lgMsg").textContent="Carico i tuoi dati…";
+    CL.user=u; document.getElementById("lgMsg").textContent="Controllo l'accesso…";
+    let puo=false; try{ puo=await controllaAccesso(u); }catch(e){ LG.hidden=false; lgMsg("Non riesco a controllare l'accesso ("+(e.message||"errore")+"). Riprova tra poco.",true); return; }
+    if(!puo) return;
+    document.getElementById("lgMsg").textContent="Carico i tuoi dati…";
     let j=null; try{ j=await cloudLeggi(); }catch(e){ LG.hidden=true; toast("Non riesco a leggere i dati online: lavoro con la copia su questo computer"); cloudInfo(); return; }
     const owner=localStorage.getItem(LS_UID);
     if(owner!==u.uid){ // su questo computer c'erano i dati di un altro (o nessuno): prendo quelli dell'account
@@ -3033,6 +3222,8 @@ async function cloudAvvio(){
     if(j&&j.rev>mio){ localStorage.setItem(LS_KEY,JSON.stringify(j.dati)); localStorage.setItem(LS_REV,String(j.rev)); location.reload(); return; }
     CL.rev=j?j.rev:0; CL.salvato=j?j.salvato:null; LG.hidden=true; cloudInfo(); aggiornaNomeDitta();
     if(localStorage.getItem(LS_DASALV)){ localStorage.removeItem(LS_DASALV); const r=await cloudSalva(); toast(r.ok?"Dati importati e salvati nel tuo account":"Dati importati: premi Salva per metterli nel tuo account"); }
+    registraUso("accesso");
+    if(isAdmin()){ document.getElementById("adminBtn").hidden=false; CL.db.collection("richieste").where("stato","==","in attesa").get().then(s=>{ const n=s.docs.length; document.getElementById("admBadge").textContent=n?n:""; }).catch(()=>{}); }
     if(!S.ditta||!S.ditta.nome) apriDitta(true);
   });
 }
@@ -3041,11 +3232,12 @@ async function cloudAvvio(){
 function misuraBarra(){ const a=document.getElementById("appbar"); if(!a) return; document.documentElement.style.setProperty("--appbar",a.offsetHeight+"px"); }
 window.addEventListener("resize",misuraBarra);
 // ---------- Home e navigazione ----------
-const PANNELLI=["panelHome","panelCosti","panelAcq","panelPrev"];
+const PANNELLI=["panelHome","panelCosti","panelAcq","panelPrev","panelAdmin"];
 function mostra(id){
   PANNELLI.forEach(x=>document.getElementById(x).hidden=x!==id);
   const home=id==="panelHome";
   document.getElementById("topbar").hidden=home; document.getElementById("subTit").hidden=!home; document.body.classList.toggle("in-sez",!home); setTimeout(misuraBarra,0); if(id!=="panelPrev") document.getElementById("edTools").hidden=true; document.getElementById("costiTools").hidden=id!=="panelCosti"; if(id==="panelCosti") setTimeout(hcReset,0);
+  if(id==="panelAdmin") renderAdmin();
   if(id==="panelPrev"){ if(REORD) setReord(false); vista("menu"); } else if(id==="panelCosti") renderAll(); else if(id==="panelAcq") renderAcq();
   window.scrollTo(0,0);
 }
