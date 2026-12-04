@@ -876,6 +876,24 @@ details.adm-sez>summary{ cursor:pointer; font-weight:700; }
   .lp-side{ align-items:flex-start; padding:28px 20px 40px; }
 }
 .ed-tools{ flex-wrap:nowrap !important; } .ed-tools .btn{ padding:9px 12px !important; font-size:17px !important; } .ed-tools .hist{ padding:6px 12px !important; min-width:46px !important; } .ed-sep{ width:6px !important; }
+
+/* ===== seconda riga di comandi + intestazioni, sempre visibili ===== */
+.bar2{ max-width:1240px; margin:0 auto; padding:0 24px 4px; }
+.bar2[hidden]{ display:none; }
+.bar2 .prev-tools{ margin:0 0 6px; }
+.bar2 .prev-tools.one{ overflow-x:auto; padding-bottom:2px; }
+.bar2 #addSez{ font-size:16px; padding:8px 14px; }
+.bar2 .filt-info{ margin:0 0 4px; font-size:16px; } .bar2 .reord-info{ margin:0 0 6px; padding:8px 12px; font-size:16px; }
+.bar2 .sec-cols{ padding:6px 22px 6px; margin:0; border-top:1px solid var(--line); }
+.bar2.reorder .sec-cols{ grid-template-columns:30px 44px 34px minmax(0,1fr) 100px 52px 112px 112px 62px 92px 26px !important; }
+.bar2.reorder .sec-cols::before{ content:""; }
+/* dentro un preventivo la banda petrolio si abbassa ancora */
+body.in-prev-ed .tape-inner{ padding-top:20px !important; padding-bottom:6px !important; }
+body.in-prev-ed .brand{ font-size:24px !important; }
+body.in-prev-ed .topbar{ padding-top:8px !important; padding-bottom:6px !important; }
+#prevEd .prev-head{ margin-top:4px; }
+@media (max-width:980px){ .bar2 .sec-cols{ display:none; } }
+.bar2 #pfil2{ width:150px; } .bar2 .prev-tools.one{ gap:6px; }
 </style>
 </head>
 <body>
@@ -980,7 +998,7 @@ details.adm-sez>summary{ cursor:pointer; font-weight:700; }
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl"></div>
-    <div class="hc"><h1 class="brand" id="brandNome">Gestionale Preventivi</h1><p class="sub" id="subTit">SB Gestionale Preventivi · v 1.17</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome">Gestionale Preventivi</h1><p class="sub" id="subTit">SB Gestionale Preventivi · v 1.18</p></div>
     <div class="hr"></div>
   </div>
 </div>
@@ -1005,6 +1023,30 @@ details.adm-sez>summary{ cursor:pointer; font-weight:700; }
   <span class="tb-fill"></span>
   <span class="save-state" id="saveState" role="status"></span>
   <button class="btn save-btn" id="saveBtn">💾 Salva</button>
+</div>
+<div class="bar2" id="prevBar2" hidden>
+  <div class="prev-tools one">
+    <button class="btn primary" id="addSez" title="Aggiungi una lavorazione">+ Lavorazione</button>
+    <button class="btn ghost" id="openAll" title="Apri o chiudi tutte le lavorazioni">Apri tutte</button>
+    <button class="btn ghost" id="reordBtn">↕ Riordina</button>
+    <button class="btn ghost" id="hlBtn" hidden title="Evidenzia le voci aggiunte e cambiate con l'ultimo aggiornamento">✨ Modifiche</button>
+    <div class="tool-grp"><span>Ordina</span><div class="seg" role="group" aria-label="Ordina">
+      <button type="button" data-pord="stampa" aria-pressed="true" title="Per numero">1-2-3</button>
+      <button type="button" data-pord="importo" aria-pressed="false" title="Per importo, le più care prima">€</button>
+    </div></div>
+    <div class="tool-grp"><span>Mostra</span><div class="seg filt" role="group" aria-label="Mostra">
+      <button type="button" data-pfil="tutte" aria-pressed="true">Tutte</button>
+      <button type="button" data-pfil="down" aria-pressed="false"><i class="bdg down">▼ sotto</i></button>
+      <button type="button" data-pfil="up" aria-pressed="false"><i class="bdg up">▲ sopra</i></button>
+      <button type="button" data-pfil="in" aria-pressed="false"><i class="bdg in">= in linea</i></button>
+      <button type="button" data-pfil="na" aria-pressed="false" title="Lavorazioni senza confronto con il prezzario">— senza</button>
+    </div></div>
+    <div class="tool-grp"><span>Da fare</span><div class="inwrap"><select id="pfil2" aria-label="Da completare">
+      <option value="">Tutte</option><option value="flag">🚩 Con la bandierina</option><option value="notxt">✎ Senza testo</option><option value="vuote">∅ Senza elementi</option><option value="noq"># Senza quantità</option></select></div></div>
+  </div>
+  <p class="filt-info" id="filtInfo"></p>
+  <p class="reord-info" id="reordInfo" hidden>Trascina le lavorazioni tenendo premuti i pallini ⠿ a sinistra. Quando hai finito premi «✓ Fine riordino».</p>
+  <div class="sec-cols"><span></span><span></span><span>Lavorazione</span><span>Importo</span><span>Peso</span><span>Prezzario ER</span><span>Ultimo prev.</span><span>Marg. %</span><span>Marg. €</span><span></span></div>
 </div></div></header>
 
 <main id="panelHome" class="home">
@@ -1147,30 +1189,7 @@ details.adm-sez>summary{ cursor:pointer; font-weight:700; }
     <details class="aiuto"><summary>Cos'è?</summary><div>È il margine che si aggiunge a quanto già guadagnato con il valore delle ore. Si applica a materiali, servizi, ore e costi indiretti, in proporzione al loro costo. In percentuale è calcolato sul prezzo: con il 15%, su 100 € di prezzo 15 € sono margine.</div></details>
   </section>
 </div>
-  <div class="prev-tools one">
-    <button class="btn ghost" id="openAll" title="Apri tutte le lavorazioni">Apri tutte</button>
-    <button class="btn ghost" id="closeAll">Chiudi tutte</button>
-    <button class="btn ghost" id="reordBtn">↕ Riordina</button>
-    <button class="btn ghost" id="hlBtn" hidden title="Evidenzia le voci aggiunte e cambiate con l'ultimo aggiornamento">✨ Modifiche</button>
-    <div class="tool-grp"><span>Ordina</span><div class="seg" role="group" aria-label="Ordina">
-      <button type="button" data-pord="stampa" aria-pressed="true" title="Per numero">1-2-3</button>
-      <button type="button" data-pord="importo" aria-pressed="false" title="Per importo, le più care prima">€</button>
-    </div></div>
-    <div class="tool-grp"><span>Mostra</span><div class="seg filt" role="group" aria-label="Mostra">
-      <button type="button" data-pfil="tutte" aria-pressed="true">Tutte</button>
-      <button type="button" data-pfil="down" aria-pressed="false"><i class="bdg down">▼ sotto</i></button>
-      <button type="button" data-pfil="up" aria-pressed="false"><i class="bdg up">▲ sopra</i></button>
-      <button type="button" data-pfil="in" aria-pressed="false"><i class="bdg in">= in linea</i></button>
-      <button type="button" data-pfil="na" aria-pressed="false" title="Lavorazioni senza confronto con il prezzario">— senza</button>
-    </div></div>
-    <div class="tool-grp"><span>Da fare</span><div class="inwrap"><select id="pfil2" aria-label="Da completare">
-      <option value="">Tutte</option><option value="flag">🚩 Con la bandierina</option><option value="notxt">✎ Senza testo</option><option value="vuote">∅ Senza elementi</option><option value="noq"># Senza quantità</option></select></div></div>
-  </div>
-  <p class="filt-info" id="filtInfo"></p>
-  <p class="reord-info" id="reordInfo" hidden>Trascina le lavorazioni tenendo premuti i pallini ⠿ a sinistra. Quando hai finito premi «✓ Fine riordino».</p>
-  <div class="sec-cols"><span></span><span></span><span>Lavorazione</span><span>Importo</span><span>Peso</span><span>Prezzario ER</span><span>Ultimo prev.</span><span>Marg. %</span><span>Marg. €</span><span></span></div>
   <div id="secList"></div>
-  <button class="add" id="addSez">+ Aggiungi una lavorazione</button>
   </section>
 </main>
 <div id="printArea" aria-hidden="true"></div>
@@ -1806,7 +1825,7 @@ function ask(testo,si,no,pericolo){
 }
 
 // ----- navigazione dentro Preventivi -----
-function vista(v){ if(VISTA) tornaACompilazione(); PV=v; document.getElementById("edTools").hidden=v!=="ed"; ["prevMenu","prevList","prevEd"].forEach(x=>document.getElementById(x).hidden=x!=={menu:"prevMenu",list:"prevList",ed:"prevEd"}[v]);
+function vista(v){ if(VISTA) tornaACompilazione(); PV=v; document.getElementById("edTools").hidden=v!=="ed"; document.getElementById("prevBar2").hidden=v!=="ed"; document.body.classList.toggle("in-prev-ed",v==="ed"); setTimeout(misuraBarra,0); ["prevMenu","prevList","prevEd"].forEach(x=>document.getElementById(x).hidden=x!=={menu:"prevMenu",list:"prevList",ed:"prevEd"}[v]);
   if(v==="list") renderLista(); if(v==="ed"){ renderPrev(); histReset(); } window.scrollTo(0,0); }
 document.getElementById("pmNew").onclick=()=>document.getElementById("nuovoDlg").showModal();
 document.getElementById("nvImp").onclick=()=>{ document.getElementById("nuovoDlg").close(); apriImporta("nuovo"); };
@@ -1845,11 +1864,13 @@ function renderPrev(){
   if(PFIL==="tutte"&&!F2) fi.textContent="";
   else { const imp=secs.reduce((a,{s})=>a+sImp(s),0), tot=pImp(p);
     fi.textContent=`${secs.length} ${secs.length===1?"lavorazione":"lavorazioni"} · ${eur0.format(imp)} · ${tot?Math.round(imp/tot*100):0}% del totale`; }
-  SL.innerHTML=secs.map(({s,i})=>secHtml(s,i,APERTE.has(s.id)&&!REORD)).join("")||`<p class="more">${p.sezioni.length?"Nessuna lavorazione in questo gruppo.":"Ancora nessuna lavorazione: premi «+ Aggiungi una lavorazione»."}</p>`;
+  SL.innerHTML=secs.map(({s,i})=>secHtml(s,i,APERTE.has(s.id)&&!REORD)).join("")||`<p class="more">${p.sezioni.length?"Nessuna lavorazione in questo gruppo.":"Ancora nessuna lavorazione: premi «+ Lavorazione» in alto."}</p>`;
   SL.classList.toggle("reorder",REORD);
   if(REORD) SL.querySelectorAll("details.sec").forEach(d=>d.draggable=true);
   SL.querySelectorAll('textarea[data-ed="sdesc"]').forEach(cresci);
-  evidenzia();
+  evidenzia(); aggiornaApriTutte();
+  document.getElementById("prevBar2").classList.toggle("reorder",REORD);
+  document.getElementById("addSez").disabled=!!VISTA; document.getElementById("reordBtn").disabled=!!VISTA;
   if(VISTA) bloccaVista(); else document.getElementById("prevEd").querySelectorAll("input,select,textarea,button").forEach(e=>{ if(e.id!=="histUndo"&&e.id!=="histRedo") e.disabled=false; });
   aggiornaNumeri();
 }
@@ -2804,9 +2825,11 @@ document.getElementById("prevDel").onclick=async()=>{
   const p=cur(); if(!p||!(await ask("Elimino il preventivo «"+(p.titolo||"senza titolo")+"»?","Elimina","Annulla",true))) return;
   S.preventivi=S.preventivi.filter(x=>x!==p); S.prevCur=null; save(); vista("list");
 };
-document.getElementById("addSez").onclick=()=>apriNuovaLav();
-document.getElementById("openAll").onclick=()=>{ cur().sezioni.forEach(s=>APERTE.add(s.id)); SL.querySelectorAll("details.sec").forEach(d=>d.open=true); };
-document.getElementById("closeAll").onclick=()=>{ APERTE.clear(); SL.querySelectorAll("details.sec").forEach(d=>d.open=false); };
+document.getElementById("addSez").onclick=()=>{ if(!VISTA) apriNuovaLav(); };
+function aggiornaApriTutte(){ const b=document.getElementById("openAll"), ds=[...SL.querySelectorAll("details.sec")], aperte=ds.some(d=>d.open); b.textContent=aperte?"Chiudi tutte":"Apri tutte"; b.disabled=!ds.length; }
+document.getElementById("openAll").onclick=()=>{ const ds=[...SL.querySelectorAll("details.sec")], aperte=ds.some(d=>d.open);
+  if(aperte){ APERTE.clear(); ds.forEach(d=>d.open=false); } else { cur().sezioni.forEach(s=>APERTE.add(s.id)); ds.forEach(d=>d.open=true); } aggiornaApriTutte(); };
+SL.addEventListener("toggle",()=>aggiornaApriTutte(),true);
 function setReord(on){ REORD=on; const b=document.getElementById("reordBtn"); b.setAttribute("aria-pressed",on); b.textContent=on?"✓ Fine riordino":"↕ Riordina";
   document.getElementById("reordInfo").hidden=!on;
   if(on){ PORD="stampa"; PFIL="tutte"; document.getElementById("pfil2").value=""; document.querySelectorAll("[data-pord]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.pord==="stampa")); document.querySelectorAll("[data-pfil]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.pfil==="tutte")); }
@@ -3279,7 +3302,7 @@ const PANNELLI=["panelHome","panelCosti","panelAcq","panelPrev","panelAdmin"];
 function mostra(id){
   PANNELLI.forEach(x=>document.getElementById(x).hidden=x!==id);
   const home=id==="panelHome";
-  document.getElementById("topbar").hidden=home; document.getElementById("subTit").hidden=!home; document.body.classList.toggle("in-sez",!home); setTimeout(misuraBarra,0); if(id!=="panelPrev") document.getElementById("edTools").hidden=true; document.getElementById("costiTools").hidden=id!=="panelCosti"; if(id==="panelCosti") setTimeout(hcReset,0);
+  document.getElementById("topbar").hidden=home; document.getElementById("subTit").hidden=!home; document.body.classList.toggle("in-sez",!home); setTimeout(misuraBarra,0); if(id!=="panelPrev"){ document.getElementById("edTools").hidden=true; document.getElementById("prevBar2").hidden=true; document.body.classList.remove("in-prev-ed"); } document.getElementById("costiTools").hidden=id!=="panelCosti"; if(id==="panelCosti") setTimeout(hcReset,0);
   if(id==="panelAdmin") renderAdmin();
   if(id==="panelPrev"){ if(REORD) setReord(false); vista("menu"); } else if(id==="panelCosti") renderAll(); else if(id==="panelAcq") renderAcq();
   window.scrollTo(0,0);
