@@ -894,6 +894,34 @@ body.in-prev-ed .topbar{ padding-top:8px !important; padding-bottom:6px !importa
 #prevEd .prev-head{ margin-top:4px; }
 @media (max-width:980px){ .bar2 .sec-cols{ display:none; } }
 .bar2 #pfil2{ width:150px; } .bar2 .prev-tools.one{ gap:6px; }
+
+/* ===== costi indiretti e margine d'impresa: box come le lavorazioni, colori propri ===== */
+.ph-row{ grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) minmax(205px,.9fr) !important; }
+#pvData{ min-width:180px; }
+.xbox{ border:2px solid var(--line); border-radius:14px; margin-bottom:8px; background:var(--surface); }
+.xbox>summary{ list-style:none; cursor:pointer; display:flex; align-items:center; gap:14px; padding:12px 20px; border-radius:12px; }
+.xbox>summary::-webkit-details-marker{ display:none; }
+.xbox>summary::after{ content:""; width:12px; height:12px; border-right:3px solid currentColor; border-bottom:3px solid currentColor; transform:rotate(45deg); margin:0 4px 6px 6px; transition:transform .15s; }
+.xbox[open]>summary::after{ transform:rotate(-135deg); margin-bottom:-4px; }
+.xbox[open]>summary{ border-radius:12px 12px 0 0; }
+.xb-ico{ flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:20px; }
+.xb-t{ flex:1; font-family:var(--display); font-weight:700; font-size:21px; }
+.xb-v{ font-family:var(--display); font-size:21px; white-space:nowrap; } .xb-v small,.xb-v .ind-pc{ font-family:var(--body); font-size:15px; font-weight:700; margin-left:6px; opacity:.8; }
+.xb-body{ padding:14px 20px 16px; }
+/* costi indiretti: prugna (diverso da petrolio, azzurro delle modifiche, rosso della bandierina, colori del prezzario) */
+.xb-ind{ border-color:#7B4F9E; } .xb-ind>summary{ background:#F1EAF7; color:#4A2C66; } .xb-ind .xb-ico{ background:#7B4F9E; color:#fff; font-size:19px; }
+/* margine d'impresa: oro, come "Ti rimane" */
+.xb-marg{ border-color:#B8860B; } .xb-marg>summary{ background:linear-gradient(135deg,#FBEFC8,#F3D98A); color:#3A2A00; } .xb-marg .xb-ico{ background:#D4A72C; color:#2A1E00; }
+:root[data-theme="dark"] .xb-ind{ border-color:#A985CC; } :root[data-theme="dark"] .xb-ind>summary{ background:#2B2238; color:#E6D8F3; }
+:root[data-theme="dark"] .xb-marg>summary{ background:linear-gradient(135deg,#3D3210,#4A3B12); color:#F6E3A6; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .xb-ind{ border-color:#A985CC; } :root:not([data-theme="light"]) .xb-ind>summary{ background:#2B2238; color:#E6D8F3; }
+  :root:not([data-theme="light"]) .xb-marg>summary{ background:linear-gradient(135deg,#3D3210,#4A3B12); color:#F6E3A6; } }
+.xb-marg .mg-row{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:0 0 8px; } .xb-marg .mg-in{ flex:none; width:180px; } .xb-marg .mg-ris{ margin:0; }
+.xb-ind .ind-info{ margin:8px 0 0; }
+#secList{ margin-top:12px; }
+.prev-head>.ph-row{ grid-column:1/-1; grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) 210px !important; }
+.prev-head>.ph-fields{ align-self:center; } .prev-head .pv-titolo{ margin-bottom:0; }
+@media (max-width:760px){ .prev-head>.ph-row{ grid-template-columns:1fr !important; } }
 </style>
 </head>
 <body>
@@ -998,7 +1026,7 @@ body.in-prev-ed .topbar{ padding-top:8px !important; padding-bottom:6px !importa
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl"></div>
-    <div class="hc"><h1 class="brand" id="brandNome">Gestionale Preventivi</h1><p class="sub" id="subTit">SB Gestionale Preventivi · v 1.18</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome">Gestionale Preventivi</h1><p class="sub" id="subTit">SB Gestionale Preventivi · v 1.19</p></div>
     <div class="hr"></div>
   </div>
 </div>
@@ -1162,33 +1190,33 @@ body.in-prev-ed .topbar{ padding-top:8px !important; padding-bottom:6px !importa
   <section class="step card prev-head">
     <div class="ph-fields">
       <input id="pvTitolo" class="pv-titolo" placeholder="Titolo del lavoro" autocomplete="off">
+    </div>
+    <div class="ph-tots"><div class="ph-tot"><span>Totale</span><b id="pvTot">0 €</b><small>IVA esclusa</small></div>
+      <div class="ph-rim"><span>Ti rimane da questo lavoro</span><b id="pvRim">0 €</b><small id="pvRimDi"></small></div></div>
       <div class="ph-row">
         <div class="field"><label for="pvInd">Cantiere</label><div class="inwrap"><input id="pvInd" autocomplete="off"><button class="mic" type="button" data-mic-for="pvInd" aria-label="Detta">MIC</button></div></div>
         <div class="field"><label for="pvCli">Cliente</label><div class="inwrap"><input id="pvCli" autocomplete="off"><button class="mic" type="button" data-mic-for="pvCli" aria-label="Detta">MIC</button></div></div>
         <div class="field"><label for="pvData">Data</label><div class="inwrap"><input id="pvData" type="date"></div></div>
       </div>
-    </div>
-    <div class="ph-tots"><div class="ph-tot"><span>Totale</span><b id="pvTot">0 €</b><small>IVA esclusa</small></div>
-      <div class="ph-rim"><span>Ti rimane da questo lavoro</span><b id="pvRim">0 €</b><small id="pvRimDi"></small></div></div>
   </section>
-<div class="top-boxes">
-  <details class="step ind" id="indBox" open>
-    <summary><span class="step-num">€</span><h2>Costi indiretti del cantiere</h2><b class="sum" id="indTot">0 €</b></summary>
-    <div class="body">
+<details class="xbox xb-ind" id="indBox">
+    <summary><span class="xb-ico">🚚</span><span class="xb-t">Costi indiretti del cantiere</span><b class="xb-v" id="indTot">0 €</b></summary>
+    <div class="xb-body">
       <div class="chips" id="indChips"></div>
       <div class="rows" id="indRows"></div>
       <div class="actions"><button class="add" id="indAdd">+ Aggiungi</button></div>
       <p class="ind-info" id="indInfo"></p>
     </div>
   </details>
-  <section class="step marg" id="margBox">
-    <div class="mg-head"><span class="step-num">%</span><h2>Margine d'impresa</h2></div>
-    <div class="mg-row"><div class="seg" role="group" aria-label="Margine in percentuale o in euro"><button type="button" data-mmodo="%" aria-pressed="true">%</button><button type="button" data-mmodo="€" aria-pressed="false">€</button></div>
-      <div class="inwrap mg-in"><input id="mgVal" inputmode="decimal" placeholder="0" autocomplete="off"><span class="unit" id="mgUnit">%</span></div></div>
-    <p class="mg-ris" id="mgRis"></p>
-    <details class="aiuto"><summary>Cos'è?</summary><div>È il margine che si aggiunge a quanto già guadagnato con il valore delle ore. Si applica a materiali, servizi, ore e costi indiretti, in proporzione al loro costo. In percentuale è calcolato sul prezzo: con il 15%, su 100 € di prezzo 15 € sono margine.</div></details>
-  </section>
-</div>
+  <details class="xbox xb-marg" id="margBox">
+    <summary><span class="xb-ico">%</span><span class="xb-t">Margine d'impresa</span><b class="xb-v" id="mgSum"></b></summary>
+    <div class="xb-body">
+      <div class="mg-row"><div class="seg" role="group" aria-label="Margine in percentuale o in euro"><button type="button" data-mmodo="%" aria-pressed="true">%</button><button type="button" data-mmodo="€" aria-pressed="false">€</button></div>
+        <div class="inwrap mg-in"><input id="mgVal" inputmode="decimal" placeholder="0" autocomplete="off"><span class="unit" id="mgUnit">%</span></div>
+        <p class="mg-ris" id="mgRis"></p></div>
+      <details class="aiuto"><summary>Cos'è?</summary><div>È il margine che si aggiunge a quanto già guadagnato con il valore delle ore. Si applica a materiali, servizi, ore e costi indiretti, in proporzione al loro costo. In percentuale è calcolato sul prezzo: con il 15%, su 100 € di prezzo 15 € sono margine.</div></details>
+    </div>
+  </details>
   <div id="secList"></div>
   </section>
 </main>
@@ -2070,7 +2098,8 @@ function renderMarg(){ const p=cur(); if(!p) return; p.margine=p.margine||{modo:
   document.querySelectorAll("[data-mmodo]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mmodo===(m.modo||"%")));
   const inp=document.getElementById("mgVal"); if(document.activeElement!==inp) inp.value=m.val??""; document.getElementById("mgUnit").textContent=m.modo==="€"?"€":"%";
   margNumeri(); }
-function margNumeri(){ const p=cur(); if(!p) return; const mi=pMargImpresa(p), tot=pImp(p);
+function margNumeri(){ const p=cur(); if(!p) return; const mi=pMargImpresa(p), tot=pImp(p), m=margineDi(p);
+  document.getElementById("mgSum").innerHTML=(m.modo==="€"?eur0.format(m.val):(m.val||0).toLocaleString("it-IT")+"%")+(mi>0&&m.modo==="%"?` <small>= ${eur0.format(mi)}</small>`:(mi>0&&tot?` <small>= ${(mi/tot*100).toLocaleString("it-IT",{maximumFractionDigits:1})}%</small>`:""));
   document.getElementById("mgRis").innerHTML=mi>0?`= <b>${eur2.format(mi)}</b> di margine d'impresa`+((margineDi(p).modo==="€"&&tot)?` (${(mi/tot*100).toLocaleString("it-IT",{maximumFractionDigits:1})}% del prezzo)`:""):"Nessun margine d'impresa"; }
 document.getElementById("margBox").addEventListener("click",e=>{ const b=e.target.closest("[data-mmodo]"); if(!b||VISTA) return; const p=cur(); p.margine.modo=b.dataset.mmodo; save(); renderPrev(); });
 document.getElementById("mgVal").addEventListener("input",e=>{ const p=cur(); if(!p||VISTA) return; p.margine.val=e.target.value; save(); aggiornaNumeri(); margNumeri(); });
