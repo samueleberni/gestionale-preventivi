@@ -922,6 +922,16 @@ body.in-prev-ed .topbar{ padding-top:8px !important; padding-bottom:6px !importa
 .prev-head>.ph-row{ grid-column:1/-1; grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) 210px !important; }
 .prev-head>.ph-fields{ align-self:center; } .prev-head .pv-titolo{ margin-bottom:0; }
 @media (max-width:760px){ .prev-head>.ph-row{ grid-template-columns:1fr !important; } }
+.prev-id{ text-align:center; color:#fff; }
+.pi-row{ display:flex; align-items:center; justify-content:center; gap:10px; }
+.pi-t{ font-family:var(--display); font-weight:800; font-size:clamp(22px,2.6vw,30px); line-height:1.1; margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:70vw; }
+.pi-edit{ background:rgba(255,255,255,.16); border:2px solid rgba(255,255,255,.5); color:#fff; border-radius:10px; font-size:17px; width:38px; height:34px; cursor:pointer; flex:none; }
+.pi-edit:hover{ background:rgba(255,255,255,.3); }
+.pi-sub{ margin:3px 0 0; font-size:15px; font-weight:600; opacity:.92; }
+.info-grid{ display:grid; gap:12px; } .info-grid label small{ font-weight:500; opacity:.7; } .obb{ color:var(--brick); }
+.info-err{ color:#C0392B; font-weight:700; margin:8px 0 0; }
+.info-dlg{ max-width:560px; }
+.prev-head{ grid-template-columns:1fr !important; } .prev-head .ph-tots{ display:flex; gap:14px; justify-content:flex-end; flex-wrap:wrap; }
 </style>
 </head>
 <body>
@@ -1026,7 +1036,7 @@ body.in-prev-ed .topbar{ padding-top:8px !important; padding-bottom:6px !importa
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl"></div>
-    <div class="hc"><h1 class="brand" id="brandNome">Gestionale Preventivi</h1><p class="sub" id="subTit">SB Gestionale Preventivi · v 1.19</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome">SB Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" title="Modifica titolo, cliente, indirizzo e data" aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.20</p></div>
     <div class="hr"></div>
   </div>
 </div>
@@ -1182,22 +1192,14 @@ body.in-prev-ed .topbar{ padding-top:8px !important; padding-bottom:6px !importa
   </section>
   <section id="prevList" hidden>
     <div class="pl-head"><button class="btn ghost" data-pback="menu">‹ Indietro</button><h2>I tuoi preventivi</h2>
-      <div class="inwrap pl-cerca"><input id="plCerca" placeholder="Cerca per titolo, cantiere o cliente…" autocomplete="off"><button class="mic" type="button" data-mic-for="plCerca" aria-label="Detta">MIC</button></div></div>
+      <div class="inwrap pl-cerca"><input id="plCerca" placeholder="Cerca per titolo, cliente o indirizzo…" autocomplete="off"><button class="mic" type="button" data-mic-for="plCerca" aria-label="Detta">MIC</button></div></div>
     <div class="pl-cols"><span>Preventivo</span><span>Data</span><span>Totale</span></div>
     <div id="plRows"></div>
   </section>
   <section id="prevEd" hidden>
   <section class="step card prev-head">
-    <div class="ph-fields">
-      <input id="pvTitolo" class="pv-titolo" placeholder="Titolo del lavoro" autocomplete="off">
-    </div>
     <div class="ph-tots"><div class="ph-tot"><span>Totale</span><b id="pvTot">0 €</b><small>IVA esclusa</small></div>
       <div class="ph-rim"><span>Ti rimane da questo lavoro</span><b id="pvRim">0 €</b><small id="pvRimDi"></small></div></div>
-      <div class="ph-row">
-        <div class="field"><label for="pvInd">Cantiere</label><div class="inwrap"><input id="pvInd" autocomplete="off"><button class="mic" type="button" data-mic-for="pvInd" aria-label="Detta">MIC</button></div></div>
-        <div class="field"><label for="pvCli">Cliente</label><div class="inwrap"><input id="pvCli" autocomplete="off"><button class="mic" type="button" data-mic-for="pvCli" aria-label="Detta">MIC</button></div></div>
-        <div class="field"><label for="pvData">Data</label><div class="inwrap"><input id="pvData" type="date"></div></div>
-      </div>
   </section>
 <details class="xbox xb-ind" id="indBox">
     <summary><span class="xb-ico">🚚</span><span class="xb-t">Costi indiretti del cantiere</span><b class="xb-v" id="indTot">0 €</b></summary>
@@ -1265,6 +1267,17 @@ body.in-prev-ed .topbar{ padding-top:8px !important; padding-bottom:6px !importa
   <div class="btns" style="margin-top:14px"><button class="btn ghost" id="prnNo">Annulla</button></div>
 </dialog>
 
+<dialog id="infoDlg" class="agg-dlg info-dlg">
+  <h3 id="infoTit">Nuovo preventivo</h3>
+  <div class="info-grid">
+    <div class="field"><label for="inTitolo">Titolo del preventivo <span class="obb">*</span></label><div class="inwrap"><input id="inTitolo" autocomplete="off" placeholder="Es. Rifacimento bagno"><button class="mic" type="button" data-mic-for="inTitolo" aria-label="Detta">MIC</button></div></div>
+    <div class="field"><label for="inCli">Cliente</label><div class="inwrap"><input id="inCli" autocomplete="off"><button class="mic" type="button" data-mic-for="inCli" aria-label="Detta">MIC</button></div></div>
+    <div class="field"><label for="inInd">Indirizzo <small>(facoltativo)</small></label><div class="inwrap"><input id="inInd" autocomplete="off"><button class="mic" type="button" data-mic-for="inInd" aria-label="Detta">MIC</button></div></div>
+    <div class="field"><label for="inData">Data</label><div class="inwrap"><input id="inData" type="date"></div></div>
+  </div>
+  <p class="info-err" id="infoErr" hidden>Scrivi almeno il titolo del preventivo.</p>
+  <div class="btns" style="display:flex;gap:10px;margin-top:16px"><button class="btn primary" id="infoSi">Crea preventivo</button><button class="btn ghost" id="infoNo">Annulla</button></div>
+</dialog>
 <dialog id="nuovoDlg" class="agg-dlg prn-dlg">
   <h3>Nuovo preventivo</h3>
   <div class="prn-grid due">
@@ -1854,14 +1867,39 @@ function ask(testo,si,no,pericolo){
 
 // ----- navigazione dentro Preventivi -----
 function vista(v){ if(VISTA) tornaACompilazione(); PV=v; document.getElementById("edTools").hidden=v!=="ed"; document.getElementById("prevBar2").hidden=v!=="ed"; document.body.classList.toggle("in-prev-ed",v==="ed"); setTimeout(misuraBarra,0); ["prevMenu","prevList","prevEd"].forEach(x=>document.getElementById(x).hidden=x!=={menu:"prevMenu",list:"prevList",ed:"prevEd"}[v]);
-  if(v==="list") renderLista(); if(v==="ed"){ renderPrev(); histReset(); } window.scrollTo(0,0); }
+  if(v==="list") renderLista(); if(v==="ed"){ renderPrev(); histReset(); } aggiornaTestata(); window.scrollTo(0,0); }
 document.getElementById("pmNew").onclick=()=>document.getElementById("nuovoDlg").showModal();
 document.getElementById("nvImp").onclick=()=>{ document.getElementById("nuovoDlg").close(); apriImporta("nuovo"); };
 document.getElementById("nvNo").onclick=()=>document.getElementById("nuovoDlg").close();
 document.getElementById("nvZero").onclick=()=>{ document.getElementById("nuovoDlg").close();
-  const p={id:uid(),v:2,titolo:"",indirizzo:"",cliente:"",data:new Date().toISOString().slice(0,10),indiretti:[],sezioni:[],margine:{modo:"%",val:String(costiPer(ANNO_OGGI).margine??15)}};
-  S.preventivi.push(p); S.prevCur=p.id; save(); APERTE.clear(); vista("ed"); document.getElementById("pvTitolo").focus();
+  apriInfo(null,d=>{ const p={id:uid(),v:2,...d,indiretti:[],sezioni:[],margine:{modo:"%",val:String(costiPer(ANNO_OGGI).margine??15)}};
+    S.preventivi.push(p); S.prevCur=p.id; save(); APERTE.clear(); vista("ed"); });
 };
+// ----- dati del preventivo (titolo, cliente, indirizzo, data) -----
+let INFO_CB=null;
+function apriInfo(p,cb){ INFO_CB=cb; const nuovo=!p;
+  document.getElementById("infoTit").textContent=nuovo?"Nuovo preventivo":"Dati del preventivo";
+  document.getElementById("infoSi").textContent=nuovo?"Crea preventivo":"Salva";
+  document.getElementById("inTitolo").value=p?p.titolo||"":"";
+  document.getElementById("inCli").value=p?p.cliente||"":"";
+  document.getElementById("inInd").value=p?p.indirizzo||"":"";
+  document.getElementById("inData").value=p?p.data||"":new Date().toISOString().slice(0,10);
+  document.getElementById("infoErr").hidden=true;
+  const d=document.getElementById("infoDlg"); d.showModal(); document.getElementById("inTitolo").focus(); }
+document.getElementById("infoSi").onclick=()=>{ const t=document.getElementById("inTitolo").value.trim();
+  if(!t){ document.getElementById("infoErr").hidden=false; document.getElementById("inTitolo").focus(); return; }
+  const d={titolo:t,cliente:document.getElementById("inCli").value.trim(),indirizzo:document.getElementById("inInd").value.trim(),data:document.getElementById("inData").value};
+  document.getElementById("infoDlg").close(); const cb=INFO_CB; INFO_CB=null; if(cb) cb(d); };
+document.getElementById("infoNo").onclick=()=>{ INFO_CB=null; document.getElementById("infoDlg").close(); };
+document.getElementById("inTitolo").addEventListener("input",()=>{ document.getElementById("infoErr").hidden=true; });
+document.getElementById("inTitolo").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); document.getElementById("infoSi").click(); } });
+document.getElementById("piEdit").onclick=()=>{ const p=cur(); if(!p||VISTA) return;
+  apriInfo(p,d=>{ Object.assign(p,d); save(); aggiornaTestata(); aggiornaNumeri(); }); };
+function aggiornaTestata(){ const p=cur(), ed=!!p&&PV==="ed"&&!document.getElementById("panelPrev").hidden;
+  document.getElementById("brandNome").hidden=ed; document.getElementById("prevId").hidden=!ed; if(!ed) return;
+  document.getElementById("piTit").textContent=p.titolo||"Senza titolo";
+  document.getElementById("piSub").textContent=[p.cliente,p.indirizzo,p.data?dataIt(p.data):""].filter(Boolean).join(" · ");
+  document.getElementById("piEdit").hidden=!!VISTA; }
 document.getElementById("pmOpen").onclick=()=>vista("list");
 document.querySelectorAll("[data-pback]").forEach(b=>b.onclick=()=>{ const v=b.dataset.pback; if(PV==="ed") esci(()=>vista(v),"Hai modificato questo preventivo"); else vista(v); });
 document.getElementById("plCerca").oninput=()=>renderLista();
@@ -1869,7 +1907,7 @@ function renderLista(){
   const q=(document.getElementById("plCerca").value||"").toLowerCase().trim();
   const l=[...S.preventivi].filter(p=>!q||[p.titolo,p.indirizzo,p.cliente].join(" ").toLowerCase().includes(q)).sort((a,b)=>String(b.data||"").localeCompare(String(a.data||"")));
   document.getElementById("plRows").innerHTML=l.map(p=>`<button class="pl-row" data-pid="${p.id}">
-      <span class="pl-t">${esc(p.titolo||"Senza titolo")}<small>${esc([p.indirizzo,p.cliente].filter(Boolean).join(" · "))}</small></span>
+      <span class="pl-t">${esc(p.titolo||"Senza titolo")}<small>${esc([p.cliente,p.indirizzo].filter(Boolean).join(" · "))}</small></span>
       <span class="pl-d">${dataIt(p.data)}</span><span class="pl-i">${eur0.format(pImp(p))}</span></button>`).join("")||'<p class="more">Nessun preventivo trovato.</p>';
 }
 document.getElementById("plRows").onclick=e=>{ const b=e.target.closest("[data-pid]"); if(!b) return; S.prevCur=b.dataset.pid; APERTE.clear(); TBOX.clear(); vista("ed"); };
@@ -1877,10 +1915,7 @@ document.getElementById("plRows").onclick=e=>{ const b=e.target.closest("[data-p
 // ----- disegno del preventivo -----
 function renderPrev(){
   const p=cur(); if(!p){ if(PV==="ed") vista("menu"); return; }
-  document.getElementById("pvTitolo").value=p.titolo||"";
-  document.getElementById("pvInd").value=p.indirizzo||"";
-  document.getElementById("pvCli").value=p.cliente||"";
-  document.getElementById("pvData").value=p.data||"";
+  aggiornaTestata();
   renderInd(); renderMarg();
   let secs=p.sezioni.map((s,i)=>({s,i}));
   if(PORD==="importo") secs.sort((a,b)=>sImp(b.s)-sImp(a.s));
@@ -2666,7 +2701,8 @@ document.getElementById("impSi").onclick=()=>{
   IMP_RIS.lav.forEach(x=>{ const q=x.q===""?"":n2(num(x.q)), pr=x.p===""||x.p==null?"":n2(num(x.p));
     p.sezioni.push({id:uid(),titolo:x.titolo.charAt(0).toUpperCase()+x.titolo.slice(1),desc:x.desc.trim(),q,um:x.um||"",flag:false,imp:chiaveImp(x),...(x.cod?{pz:{cod:x.cod}}:{}),
       righe:[{id:uid(),tipo:"voce",nome:x.titolo,um:x.um||"",q,p:pr,snap:null,rer:null}]}); });
-  S.preventivi.push(p); S.prevCur=p.id; save(); APERTE.clear(); vista("ed"); toast("Preventivo creato: inserisci i prezzi");
+  apriInfo(p,d=>{ Object.assign(p,d); S.preventivi.push(p); S.prevCur=p.id; save(); APERTE.clear(); vista("ed"); toast("Preventivo creato: inserisci i prezzi"); });
+  document.getElementById("infoTit").textContent="Nuovo preventivo"; document.getElementById("infoSi").textContent="Crea preventivo";
 };
 // ================= CONFRONTO CON I PREVENTIVI PASSATI =================
 const kIndOf=p=>{ const b=pBase(p); return b>0?1+indTot(p)/b:1; }; // (prezzi delle altre lavorazioni: sImpOf)
@@ -2842,9 +2878,7 @@ function evidenzia(){
       const qi=d.querySelector('[data-ed="sq"]'); if(qi) qi.classList.add("hl-q"); } });
 }
 // ----- intestazione e comandi -----
-[["pvTitolo","titolo"],["pvInd","indirizzo"],["pvCli","cliente"],["pvData","data"]].forEach(([id,k])=>{
-  document.getElementById(id).addEventListener("input",e=>{ const p=cur(); if(!p) return; p[k]=e.target.value; save(); if(k==="data") aggiornaNumeri(); });
-});
+
 document.getElementById("prevDup").onclick=()=>{
   const p=cur(); if(!p) return; const c=JSON.parse(JSON.stringify(p)); c.id=uid(); c.esempio=0; c.titolo=(p.titolo||"")+" (copia)";
   c.sezioni.forEach(s=>{ s.id=uid(); delete s.orig; s.righe.forEach(r=>r.id=uid()); }); (c.indiretti||[]).forEach(x=>x.id=uid());
@@ -2923,7 +2957,7 @@ function lineeStampa(p){
   });
   return out;
 }
-function intestazioneTesto(p){ const tit=(p.titolo||"").replace(/ \(esempio\)$/,""); return {tit,riga2:[p.indirizzo,p.cliente?"Cliente: "+p.cliente:"",p.data?"Data: "+dataIt(p.data):""].filter(Boolean)}; }
+function intestazioneTesto(p){ const tit=(p.titolo||"").replace(/ \(esempio\)$/,""); return {tit,riga2:[p.cliente?"Cliente: "+p.cliente:"",p.indirizzo?"Indirizzo: "+p.indirizzo:"",p.data?"Data: "+dataIt(p.data):""].filter(Boolean)}; }
 // ----- carta -----
 function stampaCarta(){
   const p=cur(); if(!p) return; const it=intestazioneTesto(p);
@@ -3120,7 +3154,7 @@ const LS_UID=LS_KEY+"-uid", LS_REV=LS_KEY+"-rev", LS_DASALV=LS_KEY+"-dasalvare";
 const PEZZO=400000;
 function nomeDitta(){ return (S.ditta&&S.ditta.nome)||"La tua ditta"; }
 function dettagliDitta(){ const d=S.ditta||{}; return [d.indirizzo,d.piva?"P.IVA "+d.piva:"",d.telefono?"Tel. "+d.telefono:"",d.email].filter(Boolean).join(" · "); }
-function aggiornaNomeDitta(){ document.getElementById("brandNome").textContent=nomeDitta(); document.title=nomeDitta()+" · SB Gestionale Preventivi"; }
+function aggiornaNomeDitta(){ document.title="SB Gestionale Preventivi"; }
 function docUtente(){ return CL.db.collection("utenti").doc(CL.user.uid); }
 async function cloudLeggi(){
   const m=await docUtente().get(); if(!m.exists) return null; const d=m.data(); let t="";
@@ -3333,6 +3367,7 @@ function mostra(id){
   const home=id==="panelHome";
   document.getElementById("topbar").hidden=home; document.getElementById("subTit").hidden=!home; document.body.classList.toggle("in-sez",!home); setTimeout(misuraBarra,0); if(id!=="panelPrev"){ document.getElementById("edTools").hidden=true; document.getElementById("prevBar2").hidden=true; document.body.classList.remove("in-prev-ed"); } document.getElementById("costiTools").hidden=id!=="panelCosti"; if(id==="panelCosti") setTimeout(hcReset,0);
   if(id==="panelAdmin") renderAdmin();
+  aggiornaTestata();
   if(id==="panelPrev"){ if(REORD) setReord(false); vista("menu"); } else if(id==="panelCosti") renderAll(); else if(id==="panelAcq") renderAcq();
   window.scrollTo(0,0);
 }
