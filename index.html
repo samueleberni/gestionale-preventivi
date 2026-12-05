@@ -1114,6 +1114,27 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
 .pct-ic{ font-style:normal; font-weight:800; background:#D4A72C; color:#fff; border-radius:50%; width:20px; height:20px; display:inline-grid; place-items:center; font-size:12px; }
 .stb-tot{ flex:1; justify-content:space-between; }
 .stb-tot span{ font-size:16px !important; }
+/* v1.27: costi indiretti nella stessa griglia delle lavorazioni */
+#indBox .g{ display:grid !important; grid-template-columns:var(--cols) !important; gap:7px !important; align-items:center; }
+#indBox>summary.g{ padding:10px 16px !important; } #indBox>summary.g::after{ content:none !important; display:none !important; }
+#indBox .xb-ico{ justify-self:center; } #indBox .xb-t{ font-size:20px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#indBox .g .v{ font-size:15px; font-weight:600; text-align:right; white-space:nowrap; } #indBox .g .pr{ font-weight:800; font-size:16px; } #indBox summary .pr,#indBox summary .cs{ font-size:17px; font-weight:800; }
+#indBox .g .v.pc,#indBox .g .v.pm{ text-align:left !important; font-style:italic; padding-left:2px; }
+#indBox .g .pc{ color:var(--bronzo-t); } #indBox .g .pm{ color:var(--oro-t); }
+.ind-ptot{ grid-column:span 2; text-align:center; font-size:13px; font-weight:700; line-height:1.2; }
+#indBox[open] .chev{ transform:rotate(-135deg); margin-top:4px !important; } #indBox .chev{ transform:rotate(45deg); margin-top:-5px !important; width:11px; height:11px; border-color:currentColor; }
+#indBox .xb-body{ padding:6px 0 14px !important; }
+#indBox .ind-row{ padding:5px 16px; } #indBox .ind-row+.ind-row{ border-top:1px solid var(--line); }
+#indBox .ind-row .sn{ justify-self:center; width:32px; height:32px; border-radius:50%; background:var(--surface-2); display:grid; place-items:center; font-weight:700; font-size:15px; }
+#indBox .ind-row input,#indBox .ind-row select{ height:38px; padding:4px 6px; font-size:16px; border:2px solid var(--line); border-radius:8px; background:var(--surface); min-width:0; width:100%; color:var(--ink); }
+#indBox .ind-row input.num{ text-align:right; }
+#indBox .ind-row .ind-c,#indBox .ind-row select{ border-color:var(--bronzo-t); }
+#indBox .ind-row .ind-tot{ background:var(--bronzo); border-color:var(--bronzo); color:#fff; font-weight:700; height:30px; }
+#indBox .ind-row .ind-tot::placeholder{ color:rgba(255,255,255,.7); }
+#indBox .xb-t{ grid-column:2/6; }
+#indBox .actions .add{ height:var(--hb); padding:0 16px; font-size:17px; border-radius:10px; min-height:0; }
+#indBox .ind-info{ font-size:15px !important; font-weight:400 !important; color:var(--ink-soft); }
+#indBox .chips{ margin:10px 16px 0; } #indBox .actions{ margin:8px 16px 0; } #indBox .ind-info{ margin:8px 16px 0; } .ind-vuoto{ margin:4px 16px; color:var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -1218,7 +1239,7 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl" id="bandLogo"></div>
-    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.26</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.27</p></div>
     <div class="hr"><div class="um">
       <button class="um-btn" id="umBtn" type="button" aria-haspopup="true" aria-label="Il mio account"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg><span class="um-car">▾</span></button>
       <div class="dd-menu um-menu" id="umMenu" hidden role="menu"><p class="dd-h" id="umMail"></p>
@@ -1423,7 +1444,7 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
       <div class="ph-rim"><span>Ti rimane da questo lavoro</span><b id="pvRim">0 €</b><small id="pvRimDi"></small></div></div>
   </section>
 <details class="xbox xb-ind" id="indBox">
-    <summary><span class="xb-ico">🚚</span><span class="xb-t">Costi indiretti del cantiere</span><b class="xb-v" id="indTot">0 €</b></summary>
+    <summary class="g"><span class="xb-ico">🚚</span><span class="xb-t">Costi indiretti del cantiere</span><span class="v cs" id="indTot">0 €</span><span class="v pc" id="indPc"></span><span class="v sme">0 €</span><span class="v pm">0%</span><span class="v pr" id="indPr">0 €</span><span class="ind-ptot" id="indPcTot"></span><span class="chev-c" aria-hidden="true"><span class="chev"></span></span></summary>
     <div class="xb-body">
       <div class="chips" id="indChips"></div>
       <div class="rows" id="indRows"></div>
@@ -1992,7 +2013,7 @@ const indTot=p=>(p&&p.indiretti||[]).reduce((a,x)=>a+indImp(x),0);
 const pBase=p=>p.sezioni.reduce((a,s)=>a+sBase(s),0);
 const kInd=p=>{ const b=pBase(p); return b>0?1+indTot(p)/b:1; };
 const sQuota=s=>sBase(s)*(kInd(cur())-1);
-// --- margine d'impresa: si aggiunge ai costi (materiali, servizi, ore, costi indiretti); le "voci a prezzo" sono già prezzi ---
+// --- margine d'impresa: si aggiunge ai costi (materiali, servizi, ore; i costi indiretti passano al prezzo senza margine); le "voci a prezzo" sono già prezzi ---
 const isCosto=r=>r.tipo!=="voce";
 const costiSez=s=>s.righe.filter(isCosto).reduce((a,r)=>a+rImp(r),0);
 const vociSez=s=>s.righe.filter(r=>!isCosto(r)).reduce((a,r)=>a+rImp(r),0);
@@ -2001,16 +2022,16 @@ function margineDi(p){ const m=p&&p.margine||{modo:"%",val:0}; return {modo:m.mo
 function fMarg(p){ // fattore che porta dal costo al prezzo
   const m=margineDi(p);
   if(m.modo==="%"){ const x=Math.min(95,Math.max(0,m.val))/100; return 1/(1-x); }
-  const C=p.sezioni.reduce((a,s)=>a+costiSez(s)+quotaOf(p,s),0); return C>0?1+Math.max(0,m.val)/C:1;
+  const C=p.sezioni.reduce((a,s)=>a+costiSez(s),0); return C>0?1+Math.max(0,m.val)/C:1;
 }
-function sImpOf(p,s){ return vociSez(s)+(costiSez(s)+quotaOf(p,s))*fMarg(p); }
+function sImpOf(p,s){ return vociSez(s)+costiSez(s)*fMarg(p)+quotaOf(p,s); } // i costi indiretti passano senza margine
 function rimaneOf(p,s){ // quello che resta dal lavoro: valore delle ore + margine d'impresa (sui costi; le voci a prezzo non si sa)
-  const f=fMarg(p); let r=0; s.righe.forEach(x=>{ if(!isCosto(x)) return; r+=x.tipo==="ore"?rImp(x)*f:rImp(x)*(f-1); }); return r+quotaOf(p,s)*(f-1);
+  const f=fMarg(p); let r=0; s.righe.forEach(x=>{ if(!isCosto(x)) return; r+=x.tipo==="ore"?rImp(x)*f:rImp(x)*(f-1); }); return r;
 }
 const sImp=s=>sImpOf(cur(),s);
 const pImp=p=>p.sezioni.reduce((a,s)=>a+sImpOf(p,s),0);
 const pRimane=p=>p.sezioni.reduce((a,s)=>a+rimaneOf(p,s),0);
-const pMargImpresa=p=>{ const f=fMarg(p); return p.sezioni.reduce((a,s)=>a+(costiSez(s)+quotaOf(p,s))*(f-1),0); };
+const pMargImpresa=p=>{ const f=fMarg(p); return p.sezioni.reduce((a,s)=>a+costiSez(s)*(f-1),0); };
 function fotografa(r){
   if(r.tipo==="ore"){ const po=prezzoOra(); r.snap=po?{prezzo:Math.round(po*100)/100,data:new Date().toISOString().slice(0,10)}:null; }
   else if(isAcq(r)){ const u=ultimo(r.nome); r.snap=u?{prezzo:u.prezzo,data:u.data}:null; }
@@ -2260,7 +2281,7 @@ function aggiornaNumeri(){
     const scs=q(`[data-scs="${s.id}"]`); if(scs) scs.textContent=eur0.format(cs);
     const scu=q(`[data-scu="${s.id}"]`); if(scu) scu.textContent=eur2.format(num(s.q)>0?cs/num(s.q):0);
     const qpc=q(`[data-qpc="${s.id}"]`); if(qpc) qpc.textContent=pcf(cs>0?quotaOf(p,s)/cs:0);
-    const qu=quotaOf(p,s); [["qmp",pcf(qu>0?(f-1)/f:0)],["qme",eur0.format(qu*(f-1))],["qpr",eur0.format(qu*f)]].forEach(([k2,v])=>{ const el=q(`[data-${k2}="${s.id}"]`); if(el) el.textContent=v; });
+    const qu=quotaOf(p,s); [["qmp",pcf(0)],["qme",eur0.format(0)],["qpr",eur0.format(qu)]].forEach(([k2,v])=>{ const el=q(`[data-${k2}="${s.id}"]`); if(el) el.textContent=v; });
     s.righe.forEach(r=>{ const a=q(`[data-rimp="${r.id}"]`); if(a) a.textContent=eur0.format(rImp(r));
       const rp=q(`[data-rpc="${r.id}"]`); if(rp) rp.textContent=pcf(isCosto(r)&&cs>0?rImp(r)/cs:0);
       const c=rImp(r), costo=isCosto(r), pr=costo?c*f:c, me=costo?(r.tipo==="ore"?pr:c*(f-1)):null;
@@ -2384,20 +2405,26 @@ const IDEE_IND=["Gasolio","Ore di viaggio","Pedaggi","Vitto e alloggio","Noleggi
 function renderInd(){
   const p=cur(); if(!p) return; p.indiretti=p.indiretti||[];
   document.getElementById("indChips").innerHTML=IDEE_IND.filter(v=>!p.indiretti.some(x=>(x.voce||"").toLowerCase()===v.toLowerCase())).map(v=>`<button class="chip" type="button" data-ind="${esc(v)}">+ ${v}</button>`).join("");
-  document.getElementById("indRows").innerHTML=p.indiretti.length?`<div class="ind-h"><span>Voce</span><span>Quantità</span><span>U.M.</span><span>Prezzo unit.</span><span>Totale cantiere</span><span></span></div>`+p.indiretti.map(x=>{ const conQ=num(x.q)>0;
-      return `<div class="row ind-row" data-iid="${x.id}">
-      ${field("Voce","iv_"+x.id,x.voce,{ph:"es. Gasolio"})}
-      <div class="field"><div class="inwrap"><input id="iq_${x.id}" data-kind="num" inputmode="decimal" value="${esc(x.q||"")}" placeholder="—" aria-label="Quantità"></div></div>
-      <div class="field">${umSelect(x.um||"","ium")}</div>
-      <div class="field"><div class="inwrap"><input id="ip_${x.id}" data-kind="num" inputmode="decimal" value="${esc(x.pu||"")}" placeholder="—" aria-label="Prezzo unitario"><span class="unit">€</span></div></div>
-      <div class="field"><div class="inwrap ${conQ?"auto":""}"><input id="ii_${x.id}" data-kind="num" inputmode="decimal" value="${esc(conQ?n2(indImp(x)):(x.importo||""))}" placeholder="0" aria-label="Totale per il cantiere" ${conQ?"readonly title=\"Calcolato: quantità × prezzo unitario\"":""}><span class="unit">€</span></div></div>
-      <button class="del ind-del" type="button" aria-label="Togli">${BIN}</button></div>`; }).join("")
-    :'<p style="margin:4px 0;color:var(--ink-soft)">Nessun costo indiretto.</p>';
+  document.getElementById("indRows").innerHTML=p.indiretti.length?p.indiretti.map((x,i)=>{ const conQ=num(x.q)>0;
+      return `<div class="g ind-row" data-iid="${x.id}">
+      <span class="sn">${i+1}</span>
+      <input id="iv_${x.id}" value="${esc(x.voce||"")}" placeholder="es. Gasolio" autocomplete="off" aria-label="Voce">
+      ${umSelect(x.um||"","ium")}
+      <input id="iq_${x.id}" class="num ind-c" inputmode="decimal" value="${esc(x.q||"")}" placeholder="0" aria-label="Quantità">
+      <input id="ip_${x.id}" class="num ind-c" inputmode="decimal" value="${esc(x.pu||"")}" placeholder="0" aria-label="Costo unitario">
+      <input id="ii_${x.id}" class="num ind-tot ${conQ?"auto":""}" inputmode="decimal" value="${esc(conQ?n2(indImp(x)):(x.importo||""))}" placeholder="0" aria-label="Costo" ${conQ?"readonly":""}>
+      <span class="v pc" data-ipc="${x.id}"></span><span class="v sme">0 €</span><span class="v pm">0%</span><span class="v pr" data-ipr="${x.id}"></span>
+      <button class="rb dup ind-dup" type="button" data-tip-t="Duplica" data-tip-d="Crea subito sotto una copia di questa voce.">📑</button>
+      <button class="rb del ind-del" type="button" data-tip-t="Elimina" data-tip-d="Toglie questa voce dai costi indiretti.">${BIN}</button><span></span></div>`; }).join("")
+    :'<p class="ind-vuoto">Nessun costo indiretto.</p>';
   indNumeri();
 }
 function indNumeri(){
   const p=cur(); const t=indTot(p), b=pBase(p);
-  const tot=pImp(p); document.getElementById("indTot").innerHTML=eur0.format(t)+(t>0&&tot>0?` <small class="ind-pc">${(t/tot*100).toLocaleString("it-IT",{maximumFractionDigits:1})}% del totale</small>`:"");
+  const tot=pImp(p), pc=v=>(v*100).toLocaleString("it-IT",{maximumFractionDigits:1})+"%";
+  document.getElementById("indTot").textContent=eur0.format(t); document.getElementById("indPr").textContent=eur0.format(t);
+  document.getElementById("indPcTot").textContent=pc(tot>0?t/tot:0)+" del totale del preventivo";
+  (p.indiretti||[]).forEach(x=>{ const a=document.querySelector(`[data-ipc="${x.id}"]`), b=document.querySelector(`[data-ipr="${x.id}"]`); if(a) a.textContent=pc(t>0?indImp(x)/t:0); if(b) b.textContent=eur0.format(indImp(x)); });
   document.getElementById("indInfo").textContent=t>0&&b>0?`Si ripartiscono sulle lavorazioni in base al loro valore: +${(t/b*100).toLocaleString("it-IT",{maximumFractionDigits:1})}% su ogni lavorazione.`:"";
 }
 const IB=document.getElementById("indBox");
@@ -2405,13 +2432,14 @@ IB.addEventListener("input",e=>{ const row=e.target.closest("[data-iid]"); if(!r
   const k=(e.target.id||"").split("_")[0];
   if(k==="iv") x.voce=e.target.value; else if(k==="ii"){ if(num(x.q)>0) return; x.importo=e.target.value; }
   else if(k==="iq"||k==="ip"){ if(k==="iq") x.q=e.target.value; else x.pu=e.target.value;
-    const tot=document.getElementById("ii_"+x.id), conQ=num(x.q)>0; tot.readOnly=conQ; tot.parentElement.classList.toggle("auto",conQ); if(conQ) tot.value=n2(indImp(x)); else tot.value=x.importo||""; }
+    const tot=document.getElementById("ii_"+x.id), conQ=num(x.q)>0; tot.readOnly=conQ; tot.classList.toggle("auto",conQ); if(conQ) tot.value=n2(indImp(x)); else tot.value=x.importo||""; }
   else if(e.target.dataset.ed==="ium"){ if(e.target.value==="__gest") return; x.um=e.target.value; }
   else return;
   indNumeri(); aggiornaNumeri(); save(); });
 IB.addEventListener("change",e=>{ if(e.target.dataset.ed==="ium"&&e.target.value==="__gest"){ const row=e.target.closest("[data-iid]"), x=cur().indiretti.find(y=>y.id===row.dataset.iid); e.target.value=x.um||""; apriUnita(); } });
 IB.addEventListener("click",async e=>{ const p=cur();
   const c=e.target.closest("[data-ind]"); if(c){ const x={id:uid(),voce:c.dataset.ind,importo:""}; p.indiretti.push(x); save(); renderPrev(); const el=document.getElementById("ii_"+x.id); if(el) el.focus(); return; }
+  const du=e.target.closest(".ind-dup"); if(du){ if(VISTA) return; const id=du.closest("[data-iid]").dataset.iid, i=p.indiretti.findIndex(y=>y.id===id); const c=JSON.parse(JSON.stringify(p.indiretti[i])); c.id=uid(); p.indiretti.splice(i+1,0,c); save(); renderPrev(); return; }
   const d=e.target.closest(".ind-del"); if(d){ const id=d.closest("[data-iid]").dataset.iid; const x=p.indiretti.find(y=>y.id===id); if(!(await ask("Tolgo «"+(x.voce||"questa voce")+"»?","Togli","Annulla",true))) return; p.indiretti=p.indiretti.filter(y=>y!==x); save(); renderPrev(); } });
 document.getElementById("indAdd").onclick=()=>{ const p=cur(); if(!p) return; const x={id:uid(),voce:"",importo:""}; p.indiretti.push(x); save(); renderPrev(); const el=document.getElementById("iv_"+x.id); if(el) el.focus(); };
 // ----- unità di misura -----
@@ -3048,7 +3076,7 @@ function tornaACompilazione(){
 function bloccaVista(){ // niente si può modificare
   const ed=document.getElementById("prevEd");
   ed.querySelectorAll("input,select,textarea").forEach(e=>{ e.disabled=true; });
-  ed.querySelectorAll('[data-act="flag"],[data-act="add"],[data-act="delRiga"],[data-act="dupRiga"],[data-act="delSez"],[data-act="ia"],[data-act="ripristina"],[data-act="tipo"],[data-ind],.ind-del,#indAdd,#addSez,#reordBtn,.mic').forEach(b=>{ b.disabled=true; });
+  ed.querySelectorAll('[data-act="flag"],[data-act="add"],[data-act="delRiga"],[data-act="dupRiga"],[data-act="delSez"],[data-act="ia"],[data-act="ripristina"],[data-act="tipo"],[data-ind],.ind-del,.ind-dup,#indAdd,#addSez,#reordBtn,.mic').forEach(b=>{ b.disabled=true; });
 }
 document.getElementById("vistaTorna").onclick=tornaACompilazione;
 
