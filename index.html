@@ -1045,6 +1045,23 @@ details[open]>summary .chev{ transform:rotate(45deg); margin-top:-4px; }
 .add-sq b{ font-size:20px; } .add-sq:hover{ border-color:var(--ink); }
 .del-lav{ height:var(--hb); padding:0 18px; border-radius:10px; border:0; background:#D62828; color:#fff; font-weight:800; font-size:17px; display:inline-flex; align-items:center; gap:10px; cursor:pointer; }
 .del-lav:hover{ background:#B71C1C; } .del-lav svg{ width:20px; height:20px; }
+/* v1.24: colonne uguali, colori per gruppo (costi bronzo, margine oro, prezzo bianco) */
+:root{ --cols:44px minmax(0,1fr) repeat(10,84px); --bronzo:#8E3B2E; --bronzo-t:#8E3B2E; --oro:#B8860B; --oro-t:#9A6F00; }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){ --bronzo-t:#E08B76; --oro-t:#E9C766; } }
+:root[data-theme="dark"]{ --bronzo-t:#E08B76; --oro-t:#E9C766; }
+.bar2.reorder .sec-cols.g,#secList.reorder .sec>summary.g,.bar2 .sec-cols.g,#secList .g{ gap:7px !important; }
+.sec-cols .hb,#secList .g .cu,#secList .g .pc{ color:var(--bronzo-t) !important; }
+.sec-cols .hg,#secList .g .pm{ color:var(--oro-t) !important; }
+.g .v.cs,.g .v.sme,.g .v.pr{ display:block; border-radius:7px; padding:5px 8px; line-height:1.25; overflow:hidden; text-overflow:ellipsis; }
+.g .v.cs{ background:var(--bronzo) !important; color:#fff !important; }
+.g .v.sme{ background:linear-gradient(180deg,#F7E3A3,#E9C766) !important; color:#3A2A00 !important; }
+.g .v.pr{ background:#fff !important; color:#14222A !important; border:1.5px solid var(--line); }
+.sec-cols.g .v{ font-size:13px !important; font-weight:800; padding:3px 8px; }
+#secList .g input[data-ed="q"],#secList .g input[data-ed="p"],#secList .g input[data-ed="sq"],#secList .g select[data-ed="um"],#secList .g select[data-ed="sum"]{ border-color:var(--bronzo-t) !important; }
+#secList .sb{ justify-content:space-between !important; } #secList .sb>span:first-child{ flex:1; text-align:center; }
+#secList .rb{ justify-self:end !important; }
+#secList .rw-ind .qn{ grid-column:2/6 !important; }
+.stb-tot{ background:#fff !important; color:#14222A !important; }
 </style>
 </head>
 <body>
@@ -1149,7 +1166,7 @@ details[open]>summary .chev{ transform:rotate(45deg); margin-top:-4px; }
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl" id="bandLogo"></div>
-    <div class="hc"><h1 class="brand" id="brandNome">SB Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.23</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome">SB Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.24</p></div>
     <div class="hr"></div>
   </div>
 </div>
@@ -1214,12 +1231,12 @@ details[open]>summary .chev{ transform:rotate(45deg); margin-top:-4px; }
 </div>
 <div class="bar2" id="prevBar2" hidden>
   <div class="stat-bar" id="statBar">
-    <div class="stb stb-tot" data-tip-t="Totale del preventivo" data-tip-d="Quello che chiedi al cliente, IVA esclusa."><span>Totale</span><b id="sbTot">0 €</b></div>
     <div class="stb stb-cos" data-tip-t="Costi" data-tip-d="Materiali, servizi e costi indiretti del cantiere. Le tue ore di lavoro non sono un costo: restano a te."><span>Costi</span><b id="sbCos">0 €</b></div>
     <div class="stb stb-mar" data-tip-t="Margine" data-tip-d="Totale meno costi: quello che ti resta, ore di lavoro comprese."><span>Margine</span><b id="sbMar">0 €</b><small id="sbMarP"></small></div>
+    <div class="stb stb-tot" data-tip-t="Totale del preventivo" data-tip-d="Quello che chiedi al cliente, IVA esclusa."><span>Totale</span><b id="sbTot">0 €</b></div>
   </div>
   <p class="filt-info" id="filtInfo" hidden></p>
-  <div class="sec-cols g"><span class="c">N°</span><span>Lavorazione / elemento</span><span class="c">U.M.</span><span class="n">Q.tà</span><span class="n">Costo unit.</span><span class="n">Costo</span><span class="n">Peso</span><span class="n">Marg. %</span><span class="n">Marg. €</span><span class="n">Prezzo</span><span class="c">Prezzario ER</span><span class="c">Ultimo prev.</span></div>
+  <div class="sec-cols g"><span class="c">N°</span><span>Lavorazione / elemento</span><span class="c hb">U.M.</span><span class="n hb">Q.tà</span><span class="n hb">Costo unit.</span><span class="n v cs">Costo</span><span class="n hb">Peso</span><span class="n v sme">Margine</span><span class="n hg">Marg. %</span><span class="n v pr">Prezzo</span><span class="c">Prezzario ER</span><span class="c">Ultimo prev.</span></div>
 </div></div></header>
 
 <main id="panelHome" class="home">
@@ -2090,12 +2107,12 @@ function secHtml(s,i,open){
     <summary class="g"><span class="grip" aria-hidden="true">⠿</span><span class="sn">${i+1}</span>
       <span class="nm"><button class="flag ${s.flag?"on":""}" data-act="flag" title="${s.flag?"Togli la bandierina":"Metti una bandierina per ricordarti di ripassarla"}" aria-pressed="${!!s.flag}"><span aria-hidden="true">🚩</span></button><span class="chev" aria-hidden="true"></span><span class="st" title="${open?"Clicca per cambiare il nome":""}"><span class="st-t">${esc(s.titolo||"Senza nome")}</span></span></span>
       <span class="cum">${umSelect(s.um||"","sum")}</span>
-      <input data-ed="sq" class="num" inputmode="decimal" value="${esc(s.q||"")}" placeholder="—" aria-label="Quantità della lavorazione">
-      <span class="v" data-scu="${s.id}"></span>
-      <span class="v" data-scs="${s.id}"></span>
+      <input data-ed="sq" class="num" inputmode="decimal" value="${esc(s.q||"")}" placeholder="0" aria-label="Quantità della lavorazione">
+      <span class="v cu" data-scu="${s.id}"></span>
+      <span class="v cs" data-scs="${s.id}"></span>
       <span class="v pc" data-spct="${s.id}"></span>
-      <span class="v" data-smp="${s.id}"></span>
       <span class="v sme" data-sme="${s.id}"></span>
+      <span class="v pm" data-smp="${s.id}"></span>
       <b class="v pr" data-simp="${s.id}"></b>
       <span class="sb"><span data-sbdg="${s.id}"></span><button class="pz-btn" data-act="prezz" title="Visualizza prezzario">📖</button></span>
       <span class="sb pv"><span data-spv="${s.id}"></span><button class="pz-btn" data-act="prec" title="Confronta con i preventivi passati">📋</button></span></summary>
@@ -2108,7 +2125,7 @@ function secHtml(s,i,open){
       </div>
       ${s.righe.map(r=>rigaHtml(r)).join("")}
       <div class="rw g rw-ind" data-quota-row="${s.id}" ${indTot(cur())>0?"":"hidden"}>
-        <span class="ti">🚚</span><span class="qn">Copertura costi indiretti cantiere</span><span class="v" data-squota="${s.id}"></span><span class="v pc" data-qpc="${s.id}"></span><span class="v" data-qmp="${s.id}"></span><span class="v" data-qme="${s.id}"></span><span class="v pr" data-qpr="${s.id}"></span><span></span><span></span>
+        <span class="ti">🚚</span><span class="qn">Copertura costi indiretti cantiere</span><span class="v cs" data-squota="${s.id}"></span><span class="v pc" data-qpc="${s.id}"></span><span class="v sme" data-qme="${s.id}"></span><span class="v pm" data-qmp="${s.id}"></span><span class="v pr" data-qpr="${s.id}"></span><span></span><span></span>
       </div>
       <div class="rw-add">
         <button class="add-sq" data-act="add" data-t="mat" data-tip-t="Materiale" data-tip-d="Aggiunge un materiale: scrivi il nome e lo cerchi tra quelli acquistati."><b>+</b>🧱</button>
@@ -2128,7 +2145,7 @@ function rigaHtml(r){
     ${umSelect(r.um)}
     <input data-ed="q" class="num" inputmode="decimal" value="${esc(r.q)}" placeholder="0" aria-label="Quantità">
     <input data-ed="p" class="num" inputmode="decimal" value="${esc(pv)}" placeholder="0" aria-label="Costo unitario">
-    <span class="v" data-rimp="${r.id}"></span><span class="v pc" data-rpc="${r.id}"></span><span class="v" data-rmp="${r.id}"></span><span class="v" data-rme="${r.id}"></span><span class="v pr" data-rpr="${r.id}"></span>
+    <span class="v cs" data-rimp="${r.id}"></span><span class="v pc" data-rpc="${r.id}"></span><span class="v sme" data-rme="${r.id}"></span><span class="v pm" data-rmp="${r.id}"></span><span class="v pr" data-rpr="${r.id}"></span>
     <button class="rb dup" data-act="dupRiga" data-tip-t="Duplica" data-tip-d="Crea subito sotto una copia identica di questo elemento.">📑</button>
     <button class="rb del" data-act="delRiga" data-tip-t="Elimina" data-tip-d="Toglie questo elemento dalla lavorazione.">${BIN}</button>
   </div>`;
@@ -2146,36 +2163,36 @@ function aggiornaNumeri(){
   document.getElementById("pvRim").textContent=eur0.format(rim);
   const ore=p.sezioni.reduce((a,s)=>a+s.righe.filter(r=>r.tipo==="ore").reduce((b,r)=>b+rImp(r),0),0), mi=pMargImpresa(p), nv=p.sezioni.reduce((a,s)=>a+vociSez(s),0);
   document.getElementById("pvRimDi").textContent=(tot?Math.round(rim/tot*100)+"% del totale · ":"")+`di cui ore ${eur0.format(ore)} + margine d'impresa ${eur0.format(mi)}`+(nv>0?" · escluse le voci a prezzo":"");
-  const pcf=x=>x==null?"—":(x*100).toLocaleString("it-IT",{maximumFractionDigits:x<0.1?1:0})+"%";
+  const pcf=x=>x==null||!isFinite(x)?"0%":(x*100).toLocaleString("it-IT",{maximumFractionDigits:x<0.1?1:0})+"%";
   if(typeof margNumeri==="function") margNumeri();
   { const cos=p.sezioni.reduce((a,s)=>a+costiSez(s)-s.righe.filter(r=>r.tipo==="ore"&&isCosto(r)).reduce((b,r)=>b+rImp(r),0)+quotaOf(p,s),0), mar=tot-cos;
     document.getElementById("sbTot").textContent=eur0.format(tot); document.getElementById("sbCos").textContent=eur0.format(cos);
-    document.getElementById("sbMar").textContent=eur0.format(mar); document.getElementById("sbMarP").textContent=tot>0?pcf(mar/tot):""; }
+    document.getElementById("sbMar").textContent=eur0.format(mar); document.getElementById("sbMarP").textContent=pcf(tot>0?mar/tot:0); }
   const q=x=>SL.querySelector(x);
   p.sezioni.forEach(s=>{
     const e1=q(`[data-simp="${s.id}"]`); if(!e1) return;
     const imp=sImp(s), pc=tot?imp/tot:0;
     e1.textContent=eur0.format(imp);
-    q(`[data-spct="${s.id}"]`).textContent=(pc*100).toLocaleString("it-IT",{maximumFractionDigits:pc<0.1?1:0})+"%";
+    { const tc=p.sezioni.reduce((a,x)=>a+costiSez(x)+quotaOf(p,x),0), c0=costiSez(s)+quotaOf(p,s); q(`[data-spct="${s.id}"]`).textContent=pcf(tc>0?c0/tc:0); }
     const pv=q(`[data-spv="${s.id}"]`); if(pv) pv.innerHTML=confrontoPrec(s).html;
     const c=confrontoSez(s); q(`[data-sbdg="${s.id}"]`).innerHTML=c?(c.ok?badge(c.d):'<i class="bdg na" title="Confronto solo indicativo">≈</i>'):badge(null);
     const st=q(`[data-stot="${s.id}"]`); if(st) st.textContent=eur2.format(imp);
-    const sq=q(`[data-squota="${s.id}"]`); if(sq) sq.textContent=eur2.format(sQuota(s));
+    const sq=q(`[data-squota="${s.id}"]`); if(sq) sq.textContent=eur0.format(sQuota(s));
     const qr=q(`[data-quota-row="${s.id}"]`); if(qr) qr.hidden=!(indTot(p)>0);
     const pu=q(`[data-spu="${s.id}"]`); if(pu) pu.textContent=num(s.q)>0?"= "+eur2.format(imp/num(s.q))+" /"+(s.um||"unità"):"";
     const rs=rimaneOf(p,s), cs=costiSez(s)+quotaOf(p,s), conCosti=cs>0;
-    const smp=q(`[data-smp="${s.id}"]`); if(smp) smp.textContent=conCosti&&imp>0?pcf(rs/imp):"—";
-    const sme=q(`[data-sme="${s.id}"]`); if(sme) sme.textContent=conCosti?eur0.format(rs):"—";
-    const scs=q(`[data-scs="${s.id}"]`); if(scs) scs.textContent=conCosti?eur0.format(cs):"—";
-    const scu=q(`[data-scu="${s.id}"]`); if(scu) scu.textContent=conCosti&&num(s.q)>0?eur2.format(cs/num(s.q)):"—";
-    const qpc=q(`[data-qpc="${s.id}"]`); if(qpc) qpc.textContent=cs>0&&quotaOf(p,s)>0?pcf(quotaOf(p,s)/cs):"";
-    const qu=quotaOf(p,s); [["qmp",qu>0?pcf((f-1)/f):""],["qme",qu>0?eur2.format(qu*(f-1)):""],["qpr",qu>0?eur2.format(qu*f):""]].forEach(([k2,v])=>{ const el=q(`[data-${k2}="${s.id}"]`); if(el) el.textContent=v; });
-    s.righe.forEach(r=>{ const a=q(`[data-rimp="${r.id}"]`); if(a) a.textContent=eur2.format(rImp(r));
-      const rp=q(`[data-rpc="${r.id}"]`); if(rp) rp.textContent=isCosto(r)&&cs>0?pcf(rImp(r)/cs):"—";
+    const smp=q(`[data-smp="${s.id}"]`); if(smp) smp.textContent=pcf(imp>0?rs/imp:0);
+    const sme=q(`[data-sme="${s.id}"]`); if(sme) sme.textContent=eur0.format(rs);
+    const scs=q(`[data-scs="${s.id}"]`); if(scs) scs.textContent=eur0.format(cs);
+    const scu=q(`[data-scu="${s.id}"]`); if(scu) scu.textContent=eur2.format(num(s.q)>0?cs/num(s.q):0);
+    const qpc=q(`[data-qpc="${s.id}"]`); if(qpc) qpc.textContent=pcf(cs>0?quotaOf(p,s)/cs:0);
+    const qu=quotaOf(p,s); [["qmp",pcf(qu>0?(f-1)/f:0)],["qme",eur0.format(qu*(f-1))],["qpr",eur0.format(qu*f)]].forEach(([k2,v])=>{ const el=q(`[data-${k2}="${s.id}"]`); if(el) el.textContent=v; });
+    s.righe.forEach(r=>{ const a=q(`[data-rimp="${r.id}"]`); if(a) a.textContent=eur0.format(rImp(r));
+      const rp=q(`[data-rpc="${r.id}"]`); if(rp) rp.textContent=pcf(isCosto(r)&&cs>0?rImp(r)/cs:0);
       const c=rImp(r), costo=isCosto(r), pr=costo?c*f:c, me=costo?(r.tipo==="ore"?pr:c*(f-1)):null;
-      const e1=q(`[data-rmp="${r.id}"]`); if(e1) e1.textContent=costo?(pr>0?pcf(me/pr):"—"):"—";
-      const e2=q(`[data-rme="${r.id}"]`); if(e2) e2.textContent=costo?eur2.format(me):"—";
-      const e3=q(`[data-rpr="${r.id}"]`); if(e3) e3.textContent=eur2.format(pr); });
+      const e1=q(`[data-rmp="${r.id}"]`); if(e1) e1.textContent=pcf(costo&&pr>0?me/pr:0);
+      const e2=q(`[data-rme="${r.id}"]`); if(e2) e2.textContent=eur0.format(costo?me:0);
+      const e3=q(`[data-rpr="${r.id}"]`); if(e3) e3.textContent=eur0.format(pr); });
   });
 }
 function trova(el){
