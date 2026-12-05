@@ -650,7 +650,8 @@ select option,select optgroup{ color:var(--ink); background-color:var(--surface)
 .pv-st{ list-style:none; padding:0; margin:6px 0; } .pv-st li{ display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px solid var(--line); font-size:15px; }
 #pzDrawer h4{ margin:16px 0 6px; font-size:18px; }
 @media (max-width:980px){ .sec>summary .sb.pv{ grid-column:2/-1; } }
-#lavSugHost .sugg{ position:static !important; width:auto !important; margin-top:6px; box-shadow:none; max-height:320px; }
+#lavSugHost .sugg{ position:static !important; width:auto !important; margin-top:6px; box-shadow:none; max-height:320px; overflow-y:auto; overscroll-behavior:contain; }
+.sugg{ overscroll-behavior:contain; }
 
 #drvDlg{ max-width:720px; width:94vw; }
 .drv-opz{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
@@ -1256,7 +1257,7 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl" id="bandLogo"></div>
-    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.28</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.29</p></div>
     <div class="hr"><div class="um">
       <button class="um-btn" id="umBtn" type="button" aria-haspopup="true" aria-label="Il mio account"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg><span class="um-car">▾</span></button>
       <div class="dd-menu um-menu" id="umMenu" hidden role="menu"><p class="dd-h" id="umMail"></p>
@@ -2512,12 +2513,13 @@ SL.addEventListener("input",e=>{ const t=e.target; if(t.dataset.ed!=="nome") ret
   sugMostra(t,acqCerca(t.value,isAcq(r)?r.tipo:null),o=>{ t.value=o.val; scegliAcquisto(r,o.val); }); });
 document.addEventListener("keydown",e=>{
   if(SUG.box.hidden||e.target!==SUG.input) return;
-  if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); SUG.sel=(SUG.sel+(e.key==="ArrowDown"?1:-1)+SUG.items.length)%SUG.items.length; SUG.box.querySelectorAll(".sg").forEach((el,i)=>el.classList.toggle("on",i===SUG.sel)); }
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); SUG.sel=(SUG.sel+(e.key==="ArrowDown"?1:-1)+SUG.items.length)%SUG.items.length; SUG.box.querySelectorAll(".sg").forEach((el,i)=>{ el.classList.toggle("on",i===SUG.sel); if(i===SUG.sel) el.scrollIntoView({block:"nearest"}); }); }
   else if(e.key==="Enter"){ e.preventDefault(); e.stopPropagation(); sugScegli(SUG.sel); }
   else if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); SUG.box.hidden=true; }
 },true);
-document.addEventListener("focusout",e=>{ if(e.target===SUG.input) setTimeout(()=>{ if(!SUG.box.contains(document.activeElement)) SUG.box.hidden=true; },180); });
-SUG.box.addEventListener("mousedown",e=>{ const el=e.target.closest("[data-si]"); if(!el) return; e.preventDefault(); sugScegli(+el.dataset.si); });
+// se stai usando la tendina (scorri con la rotella o trascini la barra) non si chiude
+document.addEventListener("focusout",e=>{ if(e.target===SUG.input) setTimeout(()=>{ if(SUG.box.matches(":hover")){ if(SUG.input&&document.activeElement!==SUG.input) SUG.input.focus({preventScroll:true}); return; } if(!SUG.box.contains(document.activeElement)) SUG.box.hidden=true; },180); });
+SUG.box.addEventListener("mousedown",e=>{ const el=e.target.closest("[data-si]"); e.preventDefault(); if(el) sugScegli(+el.dataset.si); });
 window.addEventListener("scroll",()=>{ if(!SUG.box.hidden&&SUG.input&&!SUG.input.closest("dialog")) SUG.box.hidden=true; },{passive:true});
 
 // ----- nuova lavorazione, con suggerimenti da altri preventivi e dal prezzario -----
