@@ -991,6 +991,60 @@ body.in-sez .band-logo{ height:44px; }
 dialog{ border:2px solid var(--tape) !important; box-shadow:0 18px 50px rgba(0,0,0,.45); }
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) dialog{ border-color:#6FC3CB !important; } :root:not([data-theme="light"]) dialog::backdrop{ background:rgba(0,0,0,.72); } :root:not([data-theme="light"]) .dd-menu{ border-color:#6FC3CB; } :root:not([data-theme="light"]) .tip{ border-color:#1F6F78; } }
 :root[data-theme="dark"] dialog{ border-color:#6FC3CB !important; } :root[data-theme="dark"] dialog::backdrop{ background:rgba(0,0,0,.72); } :root[data-theme="dark"] .dd-menu{ border-color:#6FC3CB; }
+/* v1.23: barra a tutta larghezza */
+.topbar .ed-tools:not([hidden]){ display:contents !important; }
+.topbar{ gap:10px !important; }
+.topbar .ed-tools .ed-sep{ flex:1 1 0 !important; min-width:10px; width:auto !important; }
+/* seconda fascia: totale, costi, margine */
+.stat-bar{ display:flex; gap:10px; margin:2px 0 8px; }
+.stb{ height:var(--hb); display:flex; align-items:center; gap:10px; padding:0 16px; border-radius:10px; border:2px solid var(--line); background:var(--surface); white-space:nowrap; }
+.stb span{ font-size:15px; font-weight:700; opacity:.85; } .stb b{ font-family:var(--display); font-size:22px; } .stb small{ font-size:15px; font-weight:700; }
+.stb-cos{ background:#8E3B2E; border-color:#8E3B2E; color:#fff; }
+.stb-mar{ background:linear-gradient(180deg,#F7E3A3,#E9C766); border-color:#B8860B; color:#3A2A00; }
+.prev-head{ display:none !important; } #filtInfo{ display:none !important; }
+/* una griglia sola per lavorazioni, elementi e intestazioni */
+:root{ --cols:44px minmax(0,1fr) 66px 74px 92px 92px 54px 62px 86px 98px 86px 86px; }
+.bar2.reorder .sec-cols.g,#secList.reorder .sec>summary.g,.bar2 .sec-cols.g,#secList .g{ display:grid !important; grid-template-columns:var(--cols) !important; gap:8px !important; align-items:center; }
+.bar2 .sec-cols.g{ padding:0 18px !important; font-size:13px; font-weight:700; color:var(--ink-soft); }
+.g .n,.g .v{ text-align:right; white-space:nowrap; } .g .c{ text-align:center; }
+#secList .g[hidden]{ display:none !important; }
+#secList .sec>summary.g{ padding:10px 16px !important; position:relative; }
+#secList .sec>summary.g::after{ content:none !important; display:none !important; }
+#secList .sbody{ padding:0 0 12px !important; }
+#secList .rw.g{ padding:5px 16px !important; margin:0 !important; background:transparent !important; border-radius:0 !important; border:0 !important; }
+#secList .rw.g+.rw.g{ border-top:1px solid var(--line) !important; }
+#secList .g .v{ font-size:15px; font-weight:600; } #secList .g .pr{ font-weight:800; font-size:16px; } #secList summary .pr{ font-size:18px; }
+#secList .sec .sn{ justify-self:center; }
+#secList .ti-btn{ justify-self:center; width:36px; height:36px; font-size:21px; }
+.nm{ display:flex; align-items:center; gap:6px; min-width:0; }
+.nm .flag{ flex:none; } .nm .st{ min-width:0; font-size:20px !important; }
+.chev{ flex:none; width:10px; height:10px; border-right:3px solid var(--ink); border-bottom:3px solid var(--ink); transform:rotate(-45deg); margin:0 4px 0 2px; transition:transform .15s; }
+details[open]>summary .chev{ transform:rotate(45deg); margin-top:-4px; }
+#secList .g input,#secList .g select{ height:38px; padding:4px 6px !important; font-size:16px !important; border:2px solid var(--line); border-radius:8px; background:var(--surface); min-width:0; width:100%; }
+#secList .g input.num{ text-align:right; }
+#secList .nome-wrap{ height:38px; } #secList .nome-wrap input{ border:0 !important; height:100%; }
+#secList .sb{ display:flex; justify-content:center; align-items:center; gap:4px; } #secList .sb .bdg{ font-size:12px; padding:2px 6px; }
+#secList .sb .pz-btn{ width:30px; height:30px; padding:0; font-size:16px; }
+.rb{ justify-self:center; width:38px; height:38px; border-radius:8px; border:2px solid var(--line); background:var(--surface); cursor:pointer; display:grid; place-items:center; font-size:17px; padding:0; color:var(--ink); }
+.rb:hover{ border-color:var(--ink); } .rb.del{ background:#D62828; border-color:#D62828; color:#fff; } .rb.del:hover{ background:#B71C1C; }
+.rb.del svg{ width:18px; height:18px; }
+#secList .rw-ind .qn{ grid-column:2/6 !important; font-style:italic; color:var(--ink-soft); font-size:15px; }
+.grip{ position:absolute; left:-1px; top:50%; transform:translateY(-50%); font-size:22px !important; }
+.bar2.reorder .sec-cols.g::before{ content:none !important; display:none !important; }
+/* descrizione */
+#secList .tbox{ margin:0 16px 8px !important; display:flex; align-items:center; gap:10px; padding:6px 6px 6px 0; }
+#secList .tbox .ttext{ flex:1; padding:6px 14px !important; }
+#secList .tbox .ttext.vuoto{ color:var(--ink-soft); }
+#secList .tbox.aperto{ display:block; padding:10px; }
+.ia-sq{ flex:none; width:var(--hb); height:var(--hb); border-radius:10px; border:0; background:var(--tape); color:#FFD54A; font-size:22px; cursor:pointer; position:static !important; transform:none !important; }
+.ia-sq:hover{ filter:brightness(1.12); }
+/* aggiunta elementi ed eliminazione */
+#secList .rw-add{ display:flex; align-items:center; gap:8px; margin:10px 16px 0 !important; }
+#secList .rw-add .tb-fill{ flex:1; }
+.add-sq{ height:var(--hb); min-width:58px; border-radius:10px; border:2px solid var(--line); background:var(--surface); cursor:pointer; font-size:20px; display:inline-flex; align-items:center; justify-content:center; gap:2px; color:var(--ink); padding:0 8px; }
+.add-sq b{ font-size:20px; } .add-sq:hover{ border-color:var(--ink); }
+.del-lav{ height:var(--hb); padding:0 18px; border-radius:10px; border:0; background:#D62828; color:#fff; font-weight:800; font-size:17px; display:inline-flex; align-items:center; gap:10px; cursor:pointer; }
+.del-lav:hover{ background:#B71C1C; } .del-lav svg{ width:20px; height:20px; }
 </style>
 </head>
 <body>
@@ -1095,7 +1149,7 @@ dialog{ border:2px solid var(--tape) !important; box-shadow:0 18px 50px rgba(0,0
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl" id="bandLogo"></div>
-    <div class="hc"><h1 class="brand" id="brandNome">SB Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.22</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome">SB Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.23</p></div>
     <div class="hr"></div>
   </div>
 </div>
@@ -1104,6 +1158,7 @@ dialog{ border:2px solid var(--tape) !important; box-shadow:0 18px 50px rgba(0,0
   <div class="vista-bar" id="vistaBar"><span class="vista-ico">👁</span><span class="vista-txt">Stai guardando <b id="vistaNome"></b><small>sola lettura: qui non si modifica niente</small></span><button class="btn vista-btn" id="vistaTorna">↩ Torna alla compilazione</button></div>
   <div class="ed-tools" id="edTools" hidden>
     <button class="btn sq ghost back-btn" data-pback="menu" data-tip-t="Preventivi" data-tip-d="Esci da questo preventivo e torna al menu dei preventivi." aria-label="Preventivi"><span class="bk-ar">‹</span><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><path d="M6 15a3 3 0 0 1 3-3h15l5 6h26a3 3 0 0 1 3 3v6H6z" fill="#E8A33B"/><path d="M6 24h52v26a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#F6C453"/><rect x="22" y="32" width="20" height="14" rx="2" fill="#fff" opacity=".9"/><path d="M26 37h12M26 41h8" stroke="#E8A33B" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+    <span class="ed-sep"></span>
     <button class="btn sq ghost hist" id="histUndo" data-tip-t="Indietro" data-tip-d="Annulla l'ultima modifica (Ctrl+Z)." aria-label="Indietro" disabled>↶</button>
     <button class="btn sq ghost hist" id="histRedo" data-tip-t="Avanti" data-tip-d="Rifà la modifica che hai annullato (Ctrl+Y)." aria-label="Avanti" disabled>↷</button>
     <span class="save-slot" id="saveSlotPrev"></span>
@@ -1158,8 +1213,13 @@ dialog{ border:2px solid var(--tape) !important; box-shadow:0 18px 50px rgba(0,0
   <button class="btn sq save-btn" id="saveBtn" data-tip-t="Salva" data-tip-d="Salva le modifiche nel tuo account (Ctrl+S). Se esci senza salvare, il programma te lo chiede." aria-label="Salva">💾</button>
 </div>
 <div class="bar2" id="prevBar2" hidden>
-  <p class="filt-info" id="filtInfo"></p>
-  <div class="sec-cols"><span></span><span></span><span>Lavorazione</span><span>Importo</span><span>Peso</span><span>Prezzario ER</span><span>Ultimo prev.</span><span>Marg. %</span><span>Marg. €</span><span></span></div>
+  <div class="stat-bar" id="statBar">
+    <div class="stb stb-tot" data-tip-t="Totale del preventivo" data-tip-d="Quello che chiedi al cliente, IVA esclusa."><span>Totale</span><b id="sbTot">0 €</b></div>
+    <div class="stb stb-cos" data-tip-t="Costi" data-tip-d="Materiali, servizi e costi indiretti del cantiere. Le tue ore di lavoro non sono un costo: restano a te."><span>Costi</span><b id="sbCos">0 €</b></div>
+    <div class="stb stb-mar" data-tip-t="Margine" data-tip-d="Totale meno costi: quello che ti resta, ore di lavoro comprese."><span>Margine</span><b id="sbMar">0 €</b><small id="sbMarP"></small></div>
+  </div>
+  <p class="filt-info" id="filtInfo" hidden></p>
+  <div class="sec-cols g"><span class="c">N°</span><span>Lavorazione / elemento</span><span class="c">U.M.</span><span class="n">Q.tà</span><span class="n">Costo unit.</span><span class="n">Costo</span><span class="n">Peso</span><span class="n">Marg. %</span><span class="n">Marg. €</span><span class="n">Prezzo</span><span class="c">Prezzario ER</span><span class="c">Ultimo prev.</span></div>
 </div></div></header>
 
 <main id="panelHome" class="home">
@@ -2027,50 +2087,50 @@ function cambiata(s){
 function secHtml(s,i,open){
   const tb=TBOX.has(s.id), testo=(s.desc||"").trim();
   return `<details class="sec ${s.flag?"flagged":""}" data-sid="${s.id}" ${open?"open":""}>
-    <summary><span class="grip" aria-hidden="true">⠿</span><span class="sn">${i+1}</span><button class="flag ${s.flag?"on":""}" data-act="flag" title="${s.flag?"Togli la bandierina":"Metti una bandierina per ricordarti di ripassarla"}" aria-pressed="${!!s.flag}"><span aria-hidden="true">🚩</span></button><span class="st" title="${open?"Clicca per cambiare il nome":""}"><span class="st-t">${esc(s.titolo||"Senza nome")}</span></span>
-      <span class="si" data-simp="${s.id}"></span>
-      <span class="pct"><b data-spct="${s.id}"></b></span>
+    <summary class="g"><span class="grip" aria-hidden="true">⠿</span><span class="sn">${i+1}</span>
+      <span class="nm"><button class="flag ${s.flag?"on":""}" data-act="flag" title="${s.flag?"Togli la bandierina":"Metti una bandierina per ricordarti di ripassarla"}" aria-pressed="${!!s.flag}"><span aria-hidden="true">🚩</span></button><span class="chev" aria-hidden="true"></span><span class="st" title="${open?"Clicca per cambiare il nome":""}"><span class="st-t">${esc(s.titolo||"Senza nome")}</span></span></span>
+      <span class="cum">${umSelect(s.um||"","sum")}</span>
+      <input data-ed="sq" class="num" inputmode="decimal" value="${esc(s.q||"")}" placeholder="—" aria-label="Quantità della lavorazione">
+      <span class="v" data-scu="${s.id}"></span>
+      <span class="v" data-scs="${s.id}"></span>
+      <span class="v pc" data-spct="${s.id}"></span>
+      <span class="v" data-smp="${s.id}"></span>
+      <span class="v sme" data-sme="${s.id}"></span>
+      <b class="v pr" data-simp="${s.id}"></b>
       <span class="sb"><span data-sbdg="${s.id}"></span><button class="pz-btn" data-act="prezz" title="Visualizza prezzario">📖</button></span>
-      <span class="sb pv"><span data-spv="${s.id}"></span><button class="pz-btn" data-act="prec" title="Confronta con i preventivi passati">📋</button></span>
-      <span class="sm" data-smp="${s.id}"></span><span class="sm sme" data-sme="${s.id}"></span></summary>
+      <span class="sb pv"><span data-spv="${s.id}"></span><button class="pz-btn" data-act="prec" title="Confronta con i preventivi passati">📋</button></span></summary>
     <div class="sbody">
       <div class="tbox ${tb?"aperto":""}">
         ${tb?`<textarea data-ed="sdesc" placeholder="Testo che il cliente legge nella stampa…">${esc(s.desc||"")}</textarea>
-             <div class="tbox-bar"><button class="icon-btn" data-act="tbox">▲ Riduci</button><button class="btn ai-btn" data-act="ia">✨ Descrivi la lavorazione per l'IA</button></div>`
-           :`<div class="ttext ${testo?"":"vuoto"}" data-act="tbox" title="Clicca per leggere e modificare">${testo?esc(testo):"Nessun testo per il cliente. Clicca qui per scriverlo, oppure fatti aiutare dall'IA →"}</div>
-             <button class="btn ai-btn" data-act="ia">✨ Descrivi la lavorazione per l'IA</button>`}
+             <div class="tbox-bar"><button class="icon-btn" data-act="tbox">▲ Riduci</button><button class="ia-sq" data-act="ia" data-tip-t="Descrizione con l'IA" data-tip-d="Detta o scrivi due appunti: l'IA li trasforma nel testo per il cliente.">✨</button></div>`
+           :`<div class="ttext ${testo?"":"vuoto"}" data-act="tbox" title="Clicca per leggere e modificare">${testo?esc(testo):"Inserisci descrizione"}</div>
+             <button class="ia-sq" data-act="ia" data-tip-t="Descrizione con l'IA" data-tip-d="Detta o scrivi due appunti: l'IA li trasforma nel testo per il cliente.">✨</button>`}
       </div>
-      <div class="rw-head"><span></span><span>Elemento</span><span>U.M.</span><span>Quantità</span><span>Costo unit.</span><span>Costo</span><span>Marg. %</span><span>Marg. €</span><span>Prezzo</span><span></span></div>
       ${s.righe.map(r=>rigaHtml(r)).join("")}
-      <div class="rw rw-ind" data-quota-row="${s.id}" ${indTot(cur())>0?"":"hidden"}>
-        <span class="ti">🚚</span><span class="qn">Copertura costi indiretti cantiere</span><span class="ri" data-squota="${s.id}"></span><span class="rm" data-qmp="${s.id}"></span><span class="rm" data-qme="${s.id}"></span><span class="ri rp" data-qpr="${s.id}"></span><span></span>
+      <div class="rw g rw-ind" data-quota-row="${s.id}" ${indTot(cur())>0?"":"hidden"}>
+        <span class="ti">🚚</span><span class="qn">Copertura costi indiretti cantiere</span><span class="v" data-squota="${s.id}"></span><span class="v pc" data-qpc="${s.id}"></span><span class="v" data-qmp="${s.id}"></span><span class="v" data-qme="${s.id}"></span><span class="v pr" data-qpr="${s.id}"></span><span></span><span></span>
       </div>
       <div class="rw-add">
-        <button class="icon-btn" data-act="add" data-t="mat">🧱 + Materiale</button>
-        <button class="icon-btn" data-act="add" data-t="serv">🛠 + Servizio</button>
-        <button class="icon-btn" data-act="add" data-t="ore">⏱ + Ore di lavoro</button>
-      </div>
-      <div class="rw-foot">
-        <span class="lq"><span>Quantità della lavorazione</span><input data-ed="sq" class="num" inputmode="decimal" value="${esc(s.q||"")}" placeholder="—" aria-label="Quantità della lavorazione">${umSelect(s.um||"","sum")}
-          <span class="lpu" data-spu="${s.id}"></span></span>
-        <span class="rw-tot"><span class="rw-costi" data-scosti="${s.id}"></span>Prezzo lavorazione <b data-stot="${s.id}"></b>
-          ${cambiata(s)?'<button class="icon-btn" data-act="ripristina" title="Rimetti com\'era nel preventivo originale">↺</button>':""}
-          <button class="icon-btn del-sez" data-act="delSez" title="Togli la lavorazione" aria-label="Togli la lavorazione">${BIN}</button></span>
+        <button class="add-sq" data-act="add" data-t="mat" data-tip-t="Materiale" data-tip-d="Aggiunge un materiale: scrivi il nome e lo cerchi tra quelli acquistati."><b>+</b>🧱</button>
+        <button class="add-sq" data-act="add" data-t="serv" data-tip-t="Servizio" data-tip-d="Aggiunge un servizio (noli, trasporti, lavori di altre ditte)."><b>+</b>🛠️</button>
+        <button class="add-sq" data-act="add" data-t="ore" data-tip-t="Ore di lavoro" data-tip-d="Aggiunge le ore di lavoro, al costo orario della tua ditta."><b>+</b>⏱️</button>
+        <span class="tb-fill"></span>
+        ${cambiata(s)?'<button class="icon-btn" data-act="ripristina" title="Rimetti com\'era nel preventivo originale">↺</button>':""}
+        <button class="del-lav" data-act="delSez">${BIN}<span>Elimina lavorazione</span></button>
       </div>
     </div></details>`;
 }
 function rigaHtml(r){
-  const nota=isAcq(r)?(forzato(r)?"prezzo tuo":(r.snap?"fattura del "+dataIt(r.snap.data):(r.nome?"non negli acquisti":"")))
-            :r.tipo==="ore"?(forzato(r)?"prezzo tuo":(r.snap?"da Costi ditta":"compila Costi ditta")):"";
   const pv=forzato(r)?r.p:(r.snap?fmtN(r.snap.prezzo,2):"");
-  return `<div class="rw" data-rid="${r.id}">
+  return `<div class="rw g" data-rid="${r.id}">
     <button class="ti ti-btn" type="button" data-act="tipo" title="${TIPO[r.tipo]}: clicca per cambiare tipo" aria-label="Tipo: ${TIPO[r.tipo]}, cambia">${ICO[r.tipo]}</button>
-    <span class="nome-wrap"><input data-ed="nome" id="nm_${r.id}" value="${esc(r.nome)}" autocomplete="off" placeholder="${r.tipo==="ore"?"Ore di lavoro":r.tipo==="mat"?"Scrivi per cercare tra i materiali acquistati…":r.tipo==="serv"?"Scrivi per cercare tra i servizi acquistati…":"Scrivi, o cerca negli acquisti…"}" aria-label="Elemento"><button class="mic mic-s" type="button" data-mic-for="nm_${r.id}" aria-label="Detta">${MIC}</button></span>
+    <span class="nome-wrap"><input data-ed="nome" id="nm_${r.id}" value="${esc(r.nome)}" autocomplete="off" placeholder="${r.tipo==="ore"?"Ore di lavoro":r.tipo==="mat"?"Cerca tra i materiali…":r.tipo==="serv"?"Cerca tra i servizi…":"Scrivi o cerca…"}" aria-label="Elemento"><button class="mic mic-s" type="button" data-mic-for="nm_${r.id}" aria-label="Detta">${MIC}</button></span>
     ${umSelect(r.um)}
     <input data-ed="q" class="num" inputmode="decimal" value="${esc(r.q)}" placeholder="0" aria-label="Quantità">
-    <span class="pz-cell"><input data-ed="p" class="num" inputmode="decimal" value="${esc(pv)}" placeholder="0" aria-label="Costo unitario">${nota?`<small data-rnota="${r.id}">${esc(nota)}</small>`:""}</span>
-    <span class="ri" data-rimp="${r.id}"></span><span class="rm" data-rmp="${r.id}"></span><span class="rm" data-rme="${r.id}"></span><span class="ri rp" data-rpr="${r.id}"></span>
-    <button class="icon-btn x" data-act="delRiga" aria-label="Togli la riga">✕</button>
+    <input data-ed="p" class="num" inputmode="decimal" value="${esc(pv)}" placeholder="0" aria-label="Costo unitario">
+    <span class="v" data-rimp="${r.id}"></span><span class="v pc" data-rpc="${r.id}"></span><span class="v" data-rmp="${r.id}"></span><span class="v" data-rme="${r.id}"></span><span class="v pr" data-rpr="${r.id}"></span>
+    <button class="rb dup" data-act="dupRiga" data-tip-t="Duplica" data-tip-d="Crea subito sotto una copia identica di questo elemento.">📑</button>
+    <button class="rb del" data-act="delRiga" data-tip-t="Elimina" data-tip-d="Toglie questo elemento dalla lavorazione.">${BIN}</button>
   </div>`;
 }
 function righeDaAggiornare(p){ const out=[]; p.sezioni.forEach(s=>s.righe.forEach(r=>{ const nv=nuovoPrezzo(r); if(nv) out.push({s,r,nv}); })); return out; }
@@ -2088,6 +2148,9 @@ function aggiornaNumeri(){
   document.getElementById("pvRimDi").textContent=(tot?Math.round(rim/tot*100)+"% del totale · ":"")+`di cui ore ${eur0.format(ore)} + margine d'impresa ${eur0.format(mi)}`+(nv>0?" · escluse le voci a prezzo":"");
   const pcf=x=>x==null?"—":(x*100).toLocaleString("it-IT",{maximumFractionDigits:x<0.1?1:0})+"%";
   if(typeof margNumeri==="function") margNumeri();
+  { const cos=p.sezioni.reduce((a,s)=>a+costiSez(s)-s.righe.filter(r=>r.tipo==="ore"&&isCosto(r)).reduce((b,r)=>b+rImp(r),0)+quotaOf(p,s),0), mar=tot-cos;
+    document.getElementById("sbTot").textContent=eur0.format(tot); document.getElementById("sbCos").textContent=eur0.format(cos);
+    document.getElementById("sbMar").textContent=eur0.format(mar); document.getElementById("sbMarP").textContent=tot>0?pcf(mar/tot):""; }
   const q=x=>SL.querySelector(x);
   p.sezioni.forEach(s=>{
     const e1=q(`[data-simp="${s.id}"]`); if(!e1) return;
@@ -2103,9 +2166,12 @@ function aggiornaNumeri(){
     const rs=rimaneOf(p,s), cs=costiSez(s)+quotaOf(p,s), conCosti=cs>0;
     const smp=q(`[data-smp="${s.id}"]`); if(smp) smp.textContent=conCosti&&imp>0?pcf(rs/imp):"—";
     const sme=q(`[data-sme="${s.id}"]`); if(sme) sme.textContent=conCosti?eur0.format(rs):"—";
-    const scos=q(`[data-scosti="${s.id}"]`); if(scos) scos.textContent=conCosti?`Costi ${eur2.format(cs)} · Margine ${eur2.format(rs)} · `:"";
+    const scs=q(`[data-scs="${s.id}"]`); if(scs) scs.textContent=conCosti?eur0.format(cs):"—";
+    const scu=q(`[data-scu="${s.id}"]`); if(scu) scu.textContent=conCosti&&num(s.q)>0?eur2.format(cs/num(s.q)):"—";
+    const qpc=q(`[data-qpc="${s.id}"]`); if(qpc) qpc.textContent=cs>0&&quotaOf(p,s)>0?pcf(quotaOf(p,s)/cs):"";
     const qu=quotaOf(p,s); [["qmp",qu>0?pcf((f-1)/f):""],["qme",qu>0?eur2.format(qu*(f-1)):""],["qpr",qu>0?eur2.format(qu*f):""]].forEach(([k2,v])=>{ const el=q(`[data-${k2}="${s.id}"]`); if(el) el.textContent=v; });
     s.righe.forEach(r=>{ const a=q(`[data-rimp="${r.id}"]`); if(a) a.textContent=eur2.format(rImp(r));
+      const rp=q(`[data-rpc="${r.id}"]`); if(rp) rp.textContent=isCosto(r)&&cs>0?pcf(rImp(r)/cs):"—";
       const c=rImp(r), costo=isCosto(r), pr=costo?c*f:c, me=costo?(r.tipo==="ore"?pr:c*(f-1)):null;
       const e1=q(`[data-rmp="${r.id}"]`); if(e1) e1.textContent=costo?(pr>0?pcf(me/pr):"—"):"—";
       const e2=q(`[data-rme="${r.id}"]`); if(e2) e2.textContent=costo?eur2.format(me):"—";
@@ -2118,6 +2184,9 @@ function trova(el){
   return {p,s,r};
 }
 const SL=document.getElementById("secList");
+SL.addEventListener("click",e=>{ if(e.target.closest("summary")&&e.target.matches("input,select")) e.preventDefault(); },true);
+["keydown","keyup"].forEach(ev=>SL.addEventListener(ev,e=>{ const t=e.target; if(!t.matches||!t.matches("summary input,summary select")) return;
+  if(e.key===" "||e.key==="Enter"){ e.preventDefault(); if(ev==="keydown"&&e.key===" "&&t.tagName==="INPUT"){ t.setRangeText(" ",t.selectionStart,t.selectionEnd,"end"); t.dispatchEvent(new Event("input",{bubbles:true})); } } },true));
 SL.addEventListener("toggle",e=>{ const d=e.target; if(!d.matches||!d.matches("details.sec")) return; if(d.open) APERTE.add(d.dataset.sid); else APERTE.delete(d.dataset.sid); },true);
 SL.addEventListener("input",e=>{
   const t=e.target, ed=t.dataset.ed; if(!ed) return;
@@ -2154,7 +2223,7 @@ SL.addEventListener("click",async e=>{
   const act=b.dataset.act, {p,s,r}=trova(b);
   if(act==="prezz"){ e.preventDefault(); e.stopPropagation(); apriPrezzario(s); return; }
   if(act==="prec"){ e.preventDefault(); e.stopPropagation(); apriPrecedente(s); return; }
-  if(VISTA&&["flag","add","delRiga","delSez","ia","ripristina"].includes(act)) return;
+  if(VISTA&&["flag","add","delRiga","dupRiga","delSez","ia","ripristina"].includes(act)) return;
   if(act==="flag"){ e.preventDefault(); e.stopPropagation(); s.flag=!s.flag; save(); renderPrev(); return; }
   if(act==="ia"){ iaApri(s); return; }
   if(act==="tbox"){ if(TBOX.has(s.id)) TBOX.delete(s.id); else TBOX.add(s.id); renderPrev(); const ta=SL.querySelector(`[data-sid="${s.id}"] textarea[data-ed="sdesc"]`); if(ta) ta.focus(); return; }
@@ -2165,7 +2234,8 @@ SL.addEventListener("click",async e=>{
     save(); renderPrev(); const el=SL.querySelector(`[data-rid="${nr.id}"] input[data-ed="${t==="ore"?"q":"nome"}"]`); if(el) el.focus(); return; }
   if(act==="tipo"){ e.preventDefault(); e.stopPropagation(); apriMenuTipo(b,r); return; }
   if(act==="delRiga"){ if(!(await ask("Tolgo «"+(r.nome||"questa riga")+"»?","Togli","Annulla",true))) return; s.righe=s.righe.filter(x=>x!==r); save(); renderPrev(); return; }
-  if(act==="delSez"){ if(!(await ask("Tolgo tutta la lavorazione «"+(s.titolo||"")+"»?","Togli","Annulla",true))) return; p.sezioni=p.sezioni.filter(x=>x!==s); save(); renderPrev(); return; }
+  if(act==="dupRiga"){ const c=JSON.parse(JSON.stringify(r)); c.id=uid(); s.righe.splice(s.righe.indexOf(r)+1,0,c); save(); renderPrev(); return; }
+  if(act==="delSez"){ if(!(await ask("Sei sicuro di voler eliminare la lavorazione «"+(s.titolo||"senza nome")+"»?","Elimina","Annulla",true))) return; p.sezioni=p.sezioni.filter(x=>x!==s); save(); renderPrev(); return; }
   if(act==="ripristina"){ const o=ESEMPIO.sezioni[s.orig]; if(!o) return;
     if(!(await ask("Rimetto «"+s.titolo+"» com'era nel preventivo originale?","Rimetti","Annulla"))) return;
     s.titolo=o.titolo; s.desc=o.desc; s.righe=JSON.parse(JSON.stringify(o.righe)).map(x=>{ x.id=uid(); x.p=String(x.p).replace(".",","); x.q=String(x.q).replace(".",","); return x; });
@@ -2887,7 +2957,7 @@ function tornaACompilazione(){
 function bloccaVista(){ // niente si può modificare
   const ed=document.getElementById("prevEd");
   ed.querySelectorAll("input,select,textarea").forEach(e=>{ e.disabled=true; });
-  ed.querySelectorAll('[data-act="flag"],[data-act="add"],[data-act="delRiga"],[data-act="delSez"],[data-act="ia"],[data-act="ripristina"],[data-act="tipo"],[data-ind],.ind-del,#indAdd,#addSez,#reordBtn,.mic').forEach(b=>{ b.disabled=true; });
+  ed.querySelectorAll('[data-act="flag"],[data-act="add"],[data-act="delRiga"],[data-act="dupRiga"],[data-act="delSez"],[data-act="ia"],[data-act="ripristina"],[data-act="tipo"],[data-ind],.ind-del,#indAdd,#addSez,#reordBtn,.mic').forEach(b=>{ b.disabled=true; });
 }
 document.getElementById("vistaTorna").onclick=tornaACompilazione;
 
