@@ -1071,6 +1071,49 @@ details[open]>summary .chev{ transform:rotate(45deg); margin-top:-4px; }
 .cmp .bdg.na,.cmp .bdg.pv-na{ border:1.5px solid var(--line); color:var(--ink-soft); font-weight:700; }
 .cmp:hover .bdg{ filter:brightness(1.1); box-shadow:0 0 0 2px var(--focus); }
 #secList .rb{ justify-self:center !important; }
+/* v1.26 */
+:root{ --wmax:1290px; --cols:44px minmax(0,1fr) repeat(10,84px) 30px; }
+.topbar,.bar2,#panelPrev,.tape-inner{ max-width:var(--wmax) !important; }
+/* banda sempre alta uguale */
+.tape-inner.head3,body.in-sez .tape-inner.head3,body.in-prev-ed .tape-inner.head3{ height:84px; padding-top:0 !important; padding-bottom:0 !important; align-items:center !important; }
+.brand,body.in-sez .brand,body.in-prev-ed .brand{ font-size:30px !important; line-height:1.1 !important; white-space:nowrap; }
+.head3 .sub{ font-size:15px !important; margin:3px 0 0 !important; }
+.pi-t{ font-size:30px !important; } .pi-sub{ font-size:15px !important; margin-top:3px !important; }
+.band-logo,body.in-sez .band-logo{ height:54px !important; cursor:pointer; }
+.sb-y{ color:#E3A72F; } .lp-nome{ white-space:nowrap; font-size:clamp(24px,3vw,44px) !important; }
+.um{ position:relative; }
+.um-btn{ display:flex; align-items:center; gap:4px; height:48px; padding:0 10px 0 11px; border-radius:24px; border:2px solid rgba(255,255,255,.7); background:rgba(255,255,255,.12); color:#fff; cursor:pointer; }
+.um-btn:hover{ background:rgba(255,255,255,.25); } .um-car{ font-size:14px; }
+.um-menu{ left:auto !important; right:0; top:calc(100% + 8px) !important; }
+.um-i{ grid-template-columns:30px 1fr !important; } .um-badge{ background:#D62828; color:#fff; border-radius:10px; padding:0 7px; font-size:13px; }
+.um-badge:empty{ display:none; }
+#umMail:empty{ display:none; } #umMail{ text-transform:none !important; letter-spacing:0 !important; }
+/* home: via la fila di pulsanti, riquadri più grandi */
+main.home .drv-bar{ display:none !important; }
+main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big{ min-height:max(440px,calc(100vh - 190px)) !important; }
+.dd-i[hidden]{ display:none !important; }
+/* descrizione su una riga */
+#secList .tbox{ padding:3px 3px 3px 0 !important; min-height:0; }
+#secList .tbox .ttext{ white-space:nowrap !important; overflow:hidden; text-overflow:ellipsis; max-height:none !important; -webkit-mask-image:none !important; mask-image:none !important; padding:4px 12px !important; font-size:16px; line-height:1.5; }
+#secList .tbox .ia-sq{ width:34px; height:34px; font-size:17px; border-radius:8px; }
+#secList .tbox.aperto .ia-sq{ width:var(--hb); height:var(--hb); }
+/* freccia di apertura a destra */
+.chev-c{ display:grid; place-items:center; width:30px; height:30px; justify-self:center; }
+#secList .chev{ margin:0 !important; transform:rotate(45deg); width:11px; height:11px; margin-top:-5px !important; }
+#secList details[open]>summary .chev{ transform:rotate(-135deg); margin-top:4px !important; }
+#secList summary:hover .chev-c{ background:var(--surface-2); border-radius:50%; }
+/* fascia costi / margine / importo a tutta larghezza */
+.stat-bar{ gap:12px !important; }
+.stg{ display:flex; align-items:stretch; }
+.stg .stb{ border-top-right-radius:0; border-bottom-right-radius:0; }
+.stc{ height:var(--hb); display:flex; align-items:center; gap:5px; padding:0 11px; white-space:nowrap; font-size:15px; border:2px solid; border-left:0; }
+.stc b{ font-size:16px; } .stc[hidden]{ display:none !important; }
+.stg .stc:last-child{ border-top-right-radius:10px; border-bottom-right-radius:10px; }
+.stc.cos{ background:#C98A7E; border-color:#8E3B2E; color:#fff; } .stc.cos+.stc.cos{ border-left:1px solid rgba(255,255,255,.35); }
+.stc.mar{ background:#FBEFC8; border-color:#B8860B; color:#3A2A00; } .stc.mar+.stc.mar{ border-left:1px solid rgba(184,134,11,.4); }
+.pct-ic{ font-style:normal; font-weight:800; background:#D4A72C; color:#fff; border-radius:50%; width:20px; height:20px; display:inline-grid; place-items:center; font-size:12px; }
+.stb-tot{ flex:1; justify-content:space-between; }
+.stb-tot span{ font-size:16px !important; }
 </style>
 </head>
 <body>
@@ -1079,7 +1122,7 @@ details[open]>summary .chev{ transform:rotate(45deg); margin-top:-4px; }
   <section class="lp-brand">
     <div class="lp-inner">
       <svg class="lp-logo" role="img" aria-label="Logo SB Gestionale Preventivi" xmlns="http://www.w3.org/2000/svg" viewBox="396 480 1255 1106"><path fill="#FFFFFF" d="M426 1437L429 1556L1621 1553L1621 1438L1612 1434L1015 1388ZM1223 1237L1226 1366L1467 1386L1546 1300L1546 1280L1541 1276L1231 1234ZM824 1237L817 1234L503 1277L501 1390L511 1393L821 1366ZM1003 1210L860 1231L861 1361L906 1359L919 1351L1003 1254ZM627 1147L618 1145L504 1165L501 1240L625 1225ZM1044 1037L1042 1168L1185 1191L1186 1064ZM1003 1037L861 1064L861 1191L1005 1169ZM725 930L719 928L504 980L501 1006L589 1080L721 1055L725 1051ZM1005 966L908 884L763 917L760 1044L767 1046L1002 999ZM625 806L501 844L502 946L627 914ZM1043 863L1044 998L1379 1066L1410 1091L1423 1125L1423 1190L1410 1223L1545 1241L1544 1112L1518 1061L1478 1020L1519 985L1533 958L1532 838L1405 801L1415 835L1414 901L1403 924L1378 938L1353 936L1050 861ZM1045 688L1043 819L1186 857L1186 731ZM1005 690L998 688L863 730L860 813L869 814L1002 778ZM1322 614L1325 739L1535 802L1534 779L1454 659L1333 614ZM725 614L719 612L582 663L503 778L501 805L512 805L723 738ZM1043 511L1042 608L1046 650L1280 724L1287 722L1284 596ZM1004 511L763 596L760 722L767 724L1003 649Z"/><path fill="#E3A72F" d="M970 1348L970 1353L1029 1348L1186 1361L1187 1231L1044 1210L1041 1267Z"/></svg>
-      <div class="lp-nome"><span class="lp-sb">SB</span> Gestionale Preventivi</div>
+      <div class="lp-nome"><span class="sb-y">SB</span> Gestionale Preventivi</div>
       <p class="lp-motto">Fondamenta solide per il tuo preventivo.</p>
     </div>
   </section>
@@ -1175,8 +1218,15 @@ details[open]>summary .chev{ transform:rotate(45deg); margin-top:-4px; }
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl" id="bandLogo"></div>
-    <div class="hc"><h1 class="brand" id="brandNome">SB Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.25</p></div>
-    <div class="hr"></div>
+    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.26</p></div>
+    <div class="hr"><div class="um">
+      <button class="um-btn" id="umBtn" type="button" aria-haspopup="true" aria-label="Il mio account"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg><span class="um-car">▾</span></button>
+      <div class="dd-menu um-menu" id="umMenu" hidden role="menu"><p class="dd-h" id="umMail"></p>
+        <button class="dd-i um-i" data-um="dittaBtn" role="menuitem"><span class="dd-ic">⚙️</span><span>La mia ditta</span></button>
+        <button class="dd-i um-i" data-um="impVecchio" role="menuitem"><span class="dd-ic">📥</span><span>Importa dati</span></button>
+        <button class="dd-i um-i" data-um="adminBtn" id="umAdmin" hidden role="menuitem"><span class="dd-ic">🛡️</span><span>Amministrazione <b class="um-badge" id="umBadge"></b></span></button>
+        <button class="dd-i um-i" data-um="esciBtn" role="menuitem"><span class="dd-ic">🚪</span><span>Esci</span></button>
+      </div></div></div>
   </div>
 </div>
 <div class="topbar-wrap" id="topbarWrap"><div class="topbar" id="topbar" hidden>
@@ -1240,12 +1290,22 @@ details[open]>summary .chev{ transform:rotate(45deg); margin-top:-4px; }
 </div>
 <div class="bar2" id="prevBar2" hidden>
   <div class="stat-bar" id="statBar">
-    <div class="stb stb-cos" data-tip-t="Costi" data-tip-d="Materiali, servizi e costi indiretti del cantiere. Le tue ore di lavoro non sono un costo: restano a te."><span>Costi</span><b id="sbCos">0 €</b></div>
-    <div class="stb stb-mar" data-tip-t="Margine" data-tip-d="Totale meno costi: quello che ti resta, ore di lavoro comprese."><span>Margine</span><b id="sbMar">0 €</b><small id="sbMarP"></small></div>
-    <div class="stb stb-tot" data-tip-t="Totale del preventivo" data-tip-d="Quello che chiedi al cliente, IVA esclusa."><span>Totale</span><b id="sbTot">0 €</b></div>
+    <div class="stg">
+      <div class="stb stb-cos" data-tip-t="Costi" data-tip-d="Tutti i costi del preventivo, comprese le tue ore di lavoro al costo orario."><span>Costi</span><b id="sbCos">0 €</b></div>
+      <div class="stc cos" id="scMat" data-tip-t="Materiali" data-tip-d="Di cui costo dei materiali.">🧱 <b>0 €</b></div>
+      <div class="stc cos" id="scServ" data-tip-t="Servizi" data-tip-d="Di cui servizi esterni: noli, trasporti, altre ditte.">🛠️ <b>0 €</b></div>
+      <div class="stc cos" id="scInd" hidden data-tip-t="Costi indiretti" data-tip-d="Di cui costi indiretti del cantiere.">🚚 <b>0 €</b></div>
+      <div class="stc cos" id="scOre" data-tip-t="Ore di lavoro" data-tip-d="Di cui le tue ore al costo orario: è un costo solo sulla carta, perché quei soldi restano a te.">(⏱️ <b>0 €</b>)</div>
+    </div>
+    <div class="stg">
+      <div class="stb stb-mar" data-tip-t="Margine" data-tip-d="Quello che ti resta: margine d'impresa più il valore delle tue ore."><span>Margine</span><b id="sbMar">0 €</b><small id="sbMarP"></small></div>
+      <div class="stc mar" id="scImp" data-tip-t="Margine d'impresa" data-tip-d="Di cui margine d'impresa, la percentuale che metti sopra ai costi."><i class="pct-ic">%</i> <b>0 €</b></div>
+      <div class="stc mar" id="scOreM" data-tip-t="Dalle ore di lavoro" data-tip-d="Di cui il valore delle tue ore di lavoro, che restano a te.">⏱️ <b>0 €</b></div>
+    </div>
+    <div class="stb stb-tot" data-tip-t="Importo preventivo" data-tip-d="Quello che chiedi al cliente, IVA esclusa."><span>Importo preventivo</span><b id="sbTot">0 €</b></div>
   </div>
   <p class="filt-info" id="filtInfo" hidden></p>
-  <div class="sec-cols g"><span class="c">N°</span><span>Lavorazione / elemento</span><span class="c hb">U.M.</span><span class="n hb">Q.tà</span><span class="n hb">Costo unit.</span><span class="n v cs">Costo</span><span class="n hb">Peso</span><span class="n v sme">Margine</span><span class="n hg">Marg. %</span><span class="n v pr">Prezzo</span><span class="c">Prezzario ER</span><span class="c">Ultimo prev.</span></div>
+  <div class="sec-cols g"><span class="c">N°</span><span>Lavorazione / elemento</span><span class="c hb">U.M.</span><span class="n hb">Q.tà</span><span class="n hb">Costo unit.</span><span class="n v cs">Costo</span><span class="n hb">Peso</span><span class="n v sme">Margine</span><span class="n hg">Marg. %</span><span class="n v pr">Prezzo</span><span class="c">Prezzario ER</span><span class="c">Ultimo prev.</span><span></span></div>
 </div></div></header>
 
 <main id="panelHome" class="home">
@@ -2064,7 +2124,7 @@ document.getElementById("inTitolo").addEventListener("keydown",e=>{ if(e.key==="
 document.getElementById("piEdit").onclick=()=>{ const p=cur(); if(!p||VISTA) return;
   apriInfo(p,d=>{ Object.assign(p,d); save(); aggiornaTestata(); aggiornaNumeri(); }); };
 function aggiornaTestata(){ const p=cur(), ed=!!p&&PV==="ed"&&!document.getElementById("panelPrev").hidden;
-  document.getElementById("brandNome").hidden=ed; document.getElementById("prevId").hidden=!ed; if(!ed) return;
+  document.getElementById("brandNome").hidden=ed; document.getElementById("subTit").hidden=ed; document.getElementById("prevId").hidden=!ed; if(!ed) return;
   document.getElementById("piTit").textContent=p.titolo||"Senza titolo";
   document.getElementById("piSub").textContent=[p.cliente,p.indirizzo,p.data?dataIt(p.data):""].filter(Boolean).join(" · ");
   document.getElementById("piEdit").hidden=!!VISTA; }
@@ -2114,7 +2174,7 @@ function secHtml(s,i,open){
   const tb=TBOX.has(s.id), testo=(s.desc||"").trim();
   return `<details class="sec ${s.flag?"flagged":""}" data-sid="${s.id}" ${open?"open":""}>
     <summary class="g"><span class="grip" aria-hidden="true">⠿</span><span class="sn">${i+1}</span>
-      <span class="nm"><button class="flag ${s.flag?"on":""}" data-act="flag" title="${s.flag?"Togli la bandierina":"Metti una bandierina per ricordarti di ripassarla"}" aria-pressed="${!!s.flag}"><span aria-hidden="true">🚩</span></button><span class="chev" aria-hidden="true"></span><span class="st" title="${open?"Clicca per cambiare il nome":""}"><span class="st-t">${esc(s.titolo||"Senza nome")}</span></span></span>
+      <span class="nm"><button class="flag ${s.flag?"on":""}" data-act="flag" title="${s.flag?"Togli la bandierina":"Metti una bandierina per ricordarti di ripassarla"}" aria-pressed="${!!s.flag}"><span aria-hidden="true">🚩</span></button><span class="st" title="${open?"Clicca per cambiare il nome":""}"><span class="st-t">${esc(s.titolo||"Senza nome")}</span></span></span>
       <span class="cum">${umSelect(s.um||"","sum")}</span>
       <input data-ed="sq" class="num" inputmode="decimal" value="${esc(s.q||"")}" placeholder="0" aria-label="Quantità della lavorazione">
       <span class="v cu" data-scu="${s.id}"></span>
@@ -2124,7 +2184,8 @@ function secHtml(s,i,open){
       <span class="v pm" data-smp="${s.id}"></span>
       <b class="v pr" data-simp="${s.id}"></b>
       <button class="cmp" type="button" data-act="prezz" data-sbdg="${s.id}" data-tip-t="Prezzario ER" data-tip-d="Confronto col prezzario dell'Emilia-Romagna. Clicca per aprirlo."></button>
-      <button class="cmp" type="button" data-act="prec" data-spv="${s.id}" data-tip-t="Ultimo preventivo" data-tip-d="Confronto con l'ultima volta che hai fatto questa lavorazione. Clicca per vedere i preventivi passati."></button></summary>
+      <button class="cmp" type="button" data-act="prec" data-spv="${s.id}" data-tip-t="Ultimo preventivo" data-tip-d="Confronto con l'ultima volta che hai fatto questa lavorazione. Clicca per vedere i preventivi passati."></button>
+      <span class="chev-c" aria-hidden="true"><span class="chev"></span></span></summary>
     <div class="sbody">
       <div class="tbox ${tb?"aperto":""}">
         ${tb?`<textarea data-ed="sdesc" placeholder="Testo che il cliente legge nella stampa…">${esc(s.desc||"")}</textarea>
@@ -2134,7 +2195,7 @@ function secHtml(s,i,open){
       </div>
       ${s.righe.map(r=>rigaHtml(r)).join("")}
       <div class="rw g rw-ind" data-quota-row="${s.id}" ${indTot(cur())>0?"":"hidden"}>
-        <span class="ti">🚚</span><span class="qn">Copertura costi indiretti cantiere</span><span class="v cs" data-squota="${s.id}"></span><span class="v pc" data-qpc="${s.id}"></span><span class="v sme" data-qme="${s.id}"></span><span class="v pm" data-qmp="${s.id}"></span><span class="v pr" data-qpr="${s.id}"></span><span></span><span></span>
+        <span class="ti">🚚</span><span class="qn">Copertura costi indiretti cantiere</span><span class="v cs" data-squota="${s.id}"></span><span class="v pc" data-qpc="${s.id}"></span><span class="v sme" data-qme="${s.id}"></span><span class="v pm" data-qmp="${s.id}"></span><span class="v pr" data-qpr="${s.id}"></span><span></span><span></span><span></span>
       </div>
       <div class="rw-add">
         <button class="add-sq" data-act="add" data-t="mat" data-tip-t="Materiale" data-tip-d="Aggiunge un materiale: scrivi il nome e lo cerchi tra quelli acquistati."><b>+</b>🧱</button>
@@ -2150,13 +2211,13 @@ function rigaHtml(r){
   const pv=forzato(r)?r.p:(r.snap?fmtN(r.snap.prezzo,2):"");
   return `<div class="rw g" data-rid="${r.id}">
     <button class="ti ti-btn" type="button" data-act="tipo" title="${TIPO[r.tipo]}: clicca per cambiare tipo" aria-label="Tipo: ${TIPO[r.tipo]}, cambia">${ICO[r.tipo]}</button>
-    <span class="nome-wrap"><input data-ed="nome" id="nm_${r.id}" value="${esc(r.nome)}" autocomplete="off" placeholder="${r.tipo==="ore"?"Ore di lavoro":r.tipo==="mat"?"Cerca tra i materiali…":r.tipo==="serv"?"Cerca tra i servizi…":"Scrivi o cerca…"}" aria-label="Elemento"><button class="mic mic-s" type="button" data-mic-for="nm_${r.id}" aria-label="Detta">${MIC}</button></span>
+    <span class="nome-wrap"><input data-ed="nome" id="nm_${r.id}" value="${esc(r.nome)}" autocomplete="off" placeholder="${r.tipo==="ore"?"Ore di lavoro":r.tipo==="mat"?"Cerca tra i materiali…":r.tipo==="serv"?"Cerca tra i servizi…":"Scrivi o cerca…"}" aria-label="Elemento"></span>
     ${umSelect(r.um)}
     <input data-ed="q" class="num" inputmode="decimal" value="${esc(r.q)}" placeholder="0" aria-label="Quantità">
     <input data-ed="p" class="num" inputmode="decimal" value="${esc(pv)}" placeholder="0" aria-label="Costo unitario">
     <span class="v cs" data-rimp="${r.id}"></span><span class="v pc" data-rpc="${r.id}"></span><span class="v sme" data-rme="${r.id}"></span><span class="v pm" data-rmp="${r.id}"></span><span class="v pr" data-rpr="${r.id}"></span>
     <button class="rb dup" data-act="dupRiga" data-tip-t="Duplica" data-tip-d="Crea subito sotto una copia identica di questo elemento.">📑</button>
-    <button class="rb del" data-act="delRiga" data-tip-t="Elimina" data-tip-d="Toglie questo elemento dalla lavorazione.">${BIN}</button>
+    <button class="rb del" data-act="delRiga" data-tip-t="Elimina" data-tip-d="Toglie questo elemento dalla lavorazione.">${BIN}</button><span></span>
   </div>`;
 }
 function righeDaAggiornare(p){ const out=[]; p.sezioni.forEach(s=>s.righe.forEach(r=>{ const nv=nuovoPrezzo(r); if(nv) out.push({s,r,nv}); })); return out; }
@@ -2174,9 +2235,13 @@ function aggiornaNumeri(){
   document.getElementById("pvRimDi").textContent=(tot?Math.round(rim/tot*100)+"% del totale · ":"")+`di cui ore ${eur0.format(ore)} + margine d'impresa ${eur0.format(mi)}`+(nv>0?" · escluse le voci a prezzo":"");
   const pcf=x=>x==null||!isFinite(x)?"0%":(x*100).toLocaleString("it-IT",{maximumFractionDigits:x<0.1?1:0})+"%";
   if(typeof margNumeri==="function") margNumeri();
-  { const cos=p.sezioni.reduce((a,s)=>a+costiSez(s)-s.righe.filter(r=>r.tipo==="ore"&&isCosto(r)).reduce((b,r)=>b+rImp(r),0)+quotaOf(p,s),0), mar=tot-cos;
+  { const per=t=>p.sezioni.reduce((a,s)=>a+s.righe.filter(r=>r.tipo===t&&isCosto(r)).reduce((b,r)=>b+rImp(r),0),0);
+    const ind=p.sezioni.reduce((a,s)=>a+quotaOf(p,s),0), cos=p.sezioni.reduce((a,s)=>a+costiSez(s),0)+ind, mar=pRimane(p), imp=pMargImpresa(p);
+    const w=(id,v)=>{ document.querySelector("#"+id+" b").textContent=eur0.format(v); };
     document.getElementById("sbTot").textContent=eur0.format(tot); document.getElementById("sbCos").textContent=eur0.format(cos);
-    document.getElementById("sbMar").textContent=eur0.format(mar); document.getElementById("sbMarP").textContent=pcf(tot>0?mar/tot:0); }
+    w("scMat",per("mat")); w("scServ",per("serv")); w("scOre",per("ore")); w("scInd",ind); document.getElementById("scInd").hidden=!(ind>0);
+    document.getElementById("sbMar").textContent=eur0.format(mar); document.getElementById("sbMarP").textContent=pcf(tot>0?mar/tot:0);
+    w("scImp",imp); w("scOreM",Math.max(0,mar-imp)); }
   const q=x=>SL.querySelector(x);
   p.sezioni.forEach(s=>{
     const e1=q(`[data-simp="${s.id}"]`); if(!e1) return;
@@ -3538,7 +3603,7 @@ const PANNELLI=["panelHome","panelCosti","panelAcq","panelPrev","panelAdmin"];
 function mostra(id){
   PANNELLI.forEach(x=>document.getElementById(x).hidden=x!==id);
   const home=id==="panelHome";
-  document.getElementById("topbar").hidden=home; document.getElementById("subTit").hidden=!home; document.body.classList.toggle("in-sez",!home); setTimeout(misuraBarra,0); if(id!=="panelPrev"){ document.getElementById("edTools").hidden=true; document.getElementById("prevBar2").hidden=true; document.getElementById("viewTools").hidden=true; document.body.classList.remove("in-prev-ed"); } document.getElementById("costiTools").hidden=id!=="panelCosti"; if(id==="panelCosti") setTimeout(hcReset,0);
+  document.getElementById("topbar").hidden=home;  document.body.classList.toggle("in-sez",!home); setTimeout(misuraBarra,0); if(id!=="panelPrev"){ document.getElementById("edTools").hidden=true; document.getElementById("prevBar2").hidden=true; document.getElementById("viewTools").hidden=true; document.body.classList.remove("in-prev-ed"); } document.getElementById("costiTools").hidden=id!=="panelCosti"; if(id==="panelCosti") setTimeout(hcReset,0);
   if(id==="panelAdmin") renderAdmin();
   aggiornaTestata();
   if(id==="panelPrev"){ if(REORD) setReord(false); vista("menu"); } else if(id==="panelCosti") renderAll(); else if(id==="panelAcq") renderAcq();
@@ -3563,6 +3628,12 @@ document.querySelectorAll("[data-fval]").forEach(b=>b.onclick=()=>{ if(REORD) se
 document.querySelectorAll("[data-fall]").forEach(b=>b.onclick=()=>{ (b.dataset.fall==="prez"?FSET:F2SET).clear(); renderPrev(); });
 document.getElementById("gommaBtn").onclick=()=>{ chiudiMenu(); PORD="stampa"; FSET.clear(); F2SET.clear(); REORD=false; document.getElementById("reordBtn").setAttribute("aria-pressed",false); APERTE.clear(); TBOX.clear(); renderPrev(); };
 (function(){ const s=document.querySelector(".lp-logo"), d=document.getElementById("bandLogo"); if(s&&d){ const c=s.cloneNode(true); c.classList.remove("lp-logo"); c.classList.add("band-logo"); c.removeAttribute("id"); d.appendChild(c); } })();
+document.getElementById("umBtn").onclick=e=>{ e.stopPropagation(); const m=document.getElementById("umMenu"), apri=m.hidden; chiudiMenu(); m.hidden=!apri;
+  document.getElementById("umAdmin").hidden=document.getElementById("adminBtn").hidden; document.getElementById("umBadge").textContent=document.getElementById("admBadge").textContent;
+  let em=""; try{ em=(CL.user&&CL.user.email)||""; }catch(x){} document.getElementById("umMail").textContent=em; };
+document.getElementById("umMenu").addEventListener("click",e=>{ e.stopPropagation(); const b=e.target.closest("[data-um]"); if(!b) return; chiudiMenu(); const t=document.getElementById(b.dataset.um);
+  if(b.dataset.um==="adminBtn") esci(()=>t.click()); else t.click(); });
+document.getElementById("bandLogo").addEventListener("click",()=>{ if(document.getElementById("panelHome").hidden) document.getElementById("goHome").click(); });
 function piazzaSalva(){ const b=document.getElementById("saveBtn"), ed=!document.getElementById("edTools").hidden, co=!document.getElementById("costiTools").hidden;
   const dove=ed?document.getElementById("saveSlotPrev"):co?document.getElementById("saveSlotCosti"):document.getElementById("topbar");
   if(b.parentNode!==dove) dove.appendChild(b); }
