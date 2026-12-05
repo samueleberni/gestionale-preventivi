@@ -1062,6 +1062,15 @@ details[open]>summary .chev{ transform:rotate(45deg); margin-top:-4px; }
 #secList .rb{ justify-self:end !important; }
 #secList .rw-ind .qn{ grid-column:2/6 !important; }
 .stb-tot{ background:#fff !important; color:#14222A !important; }
+/* v1.25: intestazioni centrate, percentuali a sinistra in corsivo, confronti come pulsanti tondi */
+.bar2 .sec-cols.g>span{ text-align:center !important; }
+#secList .g .v.pc,#secList .g .v.pm{ text-align:left !important; font-style:italic; padding-left:2px; }
+#secList .tbox{ margin:6px 24px 10px !important; }
+.cmp{ justify-self:center; width:78px; height:30px; padding:0; border:0; border-radius:15px; background:transparent; cursor:pointer; display:block; }
+.cmp .bdg{ display:flex !important; align-items:center; justify-content:center; width:100%; height:100%; padding:0 !important; border-radius:15px; font-size:13px !important; box-sizing:border-box; }
+.cmp .bdg.na,.cmp .bdg.pv-na{ border:1.5px solid var(--line); color:var(--ink-soft); font-weight:700; }
+.cmp:hover .bdg{ filter:brightness(1.1); box-shadow:0 0 0 2px var(--focus); }
+#secList .rb{ justify-self:center !important; }
 </style>
 </head>
 <body>
@@ -1166,7 +1175,7 @@ details[open]>summary .chev{ transform:rotate(45deg); margin-top:-4px; }
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl" id="bandLogo"></div>
-    <div class="hc"><h1 class="brand" id="brandNome">SB Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.24</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome">SB Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.25</p></div>
     <div class="hr"></div>
   </div>
 </div>
@@ -2114,8 +2123,8 @@ function secHtml(s,i,open){
       <span class="v sme" data-sme="${s.id}"></span>
       <span class="v pm" data-smp="${s.id}"></span>
       <b class="v pr" data-simp="${s.id}"></b>
-      <span class="sb"><span data-sbdg="${s.id}"></span><button class="pz-btn" data-act="prezz" title="Visualizza prezzario">📖</button></span>
-      <span class="sb pv"><span data-spv="${s.id}"></span><button class="pz-btn" data-act="prec" title="Confronta con i preventivi passati">📋</button></span></summary>
+      <button class="cmp" type="button" data-act="prezz" data-sbdg="${s.id}" data-tip-t="Prezzario ER" data-tip-d="Confronto col prezzario dell'Emilia-Romagna. Clicca per aprirlo."></button>
+      <button class="cmp" type="button" data-act="prec" data-spv="${s.id}" data-tip-t="Ultimo preventivo" data-tip-d="Confronto con l'ultima volta che hai fatto questa lavorazione. Clicca per vedere i preventivi passati."></button></summary>
     <div class="sbody">
       <div class="tbox ${tb?"aperto":""}">
         ${tb?`<textarea data-ed="sdesc" placeholder="Testo che il cliente legge nella stampa…">${esc(s.desc||"")}</textarea>
