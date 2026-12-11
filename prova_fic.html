@@ -115,7 +115,7 @@ $("via").onclick=async()=>{
     // 2) elenco spese
     let ls;
     try{ ls=await chiama(`/c/${c.id}/received_documents?type=expense&per_page=5&sort=-date&fieldset=detailed`,tok); }
-    catch(e){ if(e.status===403){ passo("ko","Manca il permesso «Documenti ricevuti: lettura»","Aggiungilo in Applicazioni collegate → Gestisci → Modifica permessi."); fine("permesso"); return; }
+    catch(e){ if(e.status===403){ passo("ko","Manca il permesso per leggere le spese","Messaggio di Fatture in Cloud: «"+e.message+"». Controlla in Applicazioni collegate → Gestisci → Modifica permessi."); R.erroreFIC=e.message; fine("permesso"); return; }
       passo("ko","Errore nel leggere le spese",e.message); fine("errore"); return; }
     const docs=(ls&&ls.data)||[]; R.spese={totale:ls&&ls.total,lette:docs.length,campi:chiavi(docs[0])};
     if(!docs.length){ passo("warn","Nessuna spesa trovata","L'account non ha fatture di acquisto registrate."); fine("vuoto"); return; }
