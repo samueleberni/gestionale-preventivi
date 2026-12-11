@@ -1153,6 +1153,23 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
 .mg-in2:disabled{ opacity:.55; background:var(--surface-2); border-style:dashed; cursor:not-allowed; font-weight:600; }
 #margBox .aiuto{ margin:10px 16px 0; }
 #secList details.sec[open]>summary.g{ padding-bottom:5px !important; } #secList .tbox{ margin:8px 24px 6px !important; }
+/* v1.30: Fatture in Cloud e descrizioni collegate */
+.fic-box{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:space-between; margin:10px 0 4px; padding:12px 16px; border-radius:12px; background:var(--surface-2); font-size:16px; }
+.fic-box.ok{ background:#E3F4EA; } .fic-box.err{ background:#FCE4E4; }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .fic-box.ok{ background:#173A29; } :root:not([data-theme="light"]) .fic-box.err{ background:#4A1D1D; } }
+:root[data-theme="dark"] .fic-box.ok{ background:#173A29; } :root[data-theme="dark"] .fic-box.err{ background:#4A1D1D; }
+.fic-box span{ flex:1; min-width:260px; }
+.fic-stato{ margin:6px 0; font-weight:700; color:var(--tape); }
+.dub-bar{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:space-between; margin:10px 0; padding:12px 16px; border-radius:12px; background:#FFF3D6; border:2px solid #E3A72F; color:#3A2A00; }
+.dub-bar span{ flex:1; min-width:260px; }
+.dub-dlg{ max-width:620px; } .dub-l{ margin:12px 0 4px; color:var(--ink-soft); font-size:15px; }
+.dub-c{ padding:10px 14px; border-radius:10px; background:var(--surface-2); font-size:18px; } .dub-c small{ display:block; font-size:14px; color:var(--ink-soft); margin-top:2px; }
+.dub-dlg h3 small{ font-size:14px; color:var(--ink-soft); font-weight:600; margin-left:8px; }
+.fic-dlg{ max-width:620px; } .fic-passi{ padding-left:20px; margin:8px 0 12px; } .fic-passi li{ margin:5px 0; } .fic-lab{ font-weight:700; display:block; margin-bottom:4px; }
+#ficTok{ width:100%; height:44px; font-size:16px; padding:0 10px; border:2px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); }
+.adm-fic{ display:block; margin-top:6px; font-size:13px; font-weight:700; padding:4px 10px; border-radius:8px; border:1.5px dashed var(--line); background:transparent; color:var(--ink-soft); cursor:pointer; }
+.adm-fic.on{ border-style:solid; border-color:var(--ok,#1E9E5A); color:var(--ok,#1E9E5A); } .adm-fic.err{ border-color:#D62828; color:#D62828; }
+.acq .d small{ font-style:italic; }
 </style>
 </head>
 <body>
@@ -1257,7 +1274,7 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl" id="bandLogo"></div>
-    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.29</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.30</p></div>
     <div class="hr"><div class="um">
       <button class="um-btn" id="umBtn" type="button" aria-haspopup="true" aria-label="Il mio account"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg><span class="um-car">▾</span></button>
       <div class="dd-menu um-menu" id="umMenu" hidden role="menu"><p class="dd-h" id="umMail"></p>
@@ -1409,9 +1426,12 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
   <section class="step card">
     <div class="card-head">
       <h2>Acquisti</h2>
-      <label class="btn primary file-btn">Importa le fatture<input type="file" id="fatFile" accept=".zip,.xml,.p7m" multiple hidden></label>
+      <label class="btn ghost file-btn" title="Zip o file XML delle fatture elettroniche, da qualsiasi gestionale">Importa zip XML<input type="file" id="fatFile" accept=".zip,.xml,.p7m" multiple hidden></label>
     </div>
-    <p class="card-sub" id="acqInfo">Da Fatture in Cloud: fatture di acquisto → «Esporta solo XML in Zip», poi importa qui il file.</p>
+    <div class="fic-box" id="ficBox"></div>
+    <p class="fic-stato" id="ficStato" role="status" hidden></p>
+    <div class="dub-bar" id="dubBar" hidden><span>⚠️ <b id="dubTxt"></b>. Dimmi se sono lo stesso articolo, così i prezzi si aggiornano nel posto giusto.</span><button class="btn primary" id="dubBtn">Controlla</button></div>
+    <p class="card-sub" id="acqInfo"></p>
     <div class="msg" id="fatMsg" role="status"></div>
     <div id="acqTools" hidden>
       <div class="acq-tools">
@@ -1579,6 +1599,25 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
   <div class="um-list" id="umList"></div>
   <div class="um-add"><div class="inwrap"><input id="umNew" placeholder="Nuova unità, es. mq" autocomplete="off"></div><button class="btn primary" id="umAdd">Aggiungi</button></div>
   <div class="btns" style="margin-top:16px"><button class="btn ghost" id="umClose">Fatto</button></div>
+</dialog>
+<dialog id="dubDlg" class="agg-dlg dub-dlg">
+  <h3>È lo stesso articolo? <small id="dubN"></small></h3>
+  <p class="dub-l">Nella fattura è arrivata questa descrizione nuova:</p><div class="dub-c" id="dubA"></div>
+  <p class="dub-l">Assomiglia a questo articolo che hai già:</p><div class="dub-c" id="dubB"></div>
+  <p class="nota">Se rispondi <b>sì</b>, d'ora in poi le fatture con la descrizione nuova aggiornano il prezzo dell'articolo che hai già, e i preventivi ti avvisano quando cambia.</p>
+  <div class="btns" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" id="dubSi">Sì, è lo stesso</button><button class="btn ghost" id="dubNo">No, sono diversi</button><button class="btn ghost" id="dubDopo">Decido dopo</button></div>
+</dialog>
+<dialog id="ficDlg" class="agg-dlg fic-dlg">
+  <h3>Fatture in Cloud · <span id="ficDlgChi"></span></h3>
+  <ol class="fic-passi">
+    <li>Dall'account <b>Fatture in Cloud</b> dell'utente: Impostazioni → <b>Applicazioni collegate</b> → <b>Collega una nuova applicazione</b>, con il <b>Client ID</b> dell'app (Impostazioni → Sviluppatore).</li>
+    <li>Scegli l'azienda e dai <b>Lettura</b> solo su <b>Fatture ricevute</b> e <b>Fornitori</b>.</li>
+    <li>Copia il <b>token</b> e incollalo qui.</li>
+  </ol>
+  <label for="ficTok" class="fic-lab">Token</label>
+  <input id="ficTok" type="password" autocomplete="off" spellcheck="false" placeholder="Incolla il token">
+  <p class="msg" id="ficMsg" role="status"></p>
+  <div class="btns" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn primary" id="ficSalva">Verifica e collega</button><button class="btn ghost danger" id="ficTogli" hidden>Scollega</button><button class="btn ghost" id="ficChiudi">Chiudi</button></div>
 </dialog>
 <dialog id="aggDialog" class="agg-dlg">
   <h3>Aggiorna i prezzi del preventivo</h3>
@@ -1896,7 +1935,7 @@ function leggiFattura(x){
     const gen=tag(body,"DatiGeneraliDocumento");
     const righe=tags(body,"DettaglioLinee").map(l=>{
       const q=parseFloat(tx(l,"Quantita"))||0, pt=parseFloat(tx(l,"PrezzoTotale"))||0, pu=parseFloat(tx(l,"PrezzoUnitario"))||0;
-      return {desc:tx(l,"Descrizione").replace(/\s+/g," ").trim(),um:tx(l,"UnitaMisura"),q,prezzo:q>0&&pt?pt/q:pu};
+      return {desc:tx(l,"Descrizione").replace(/\s+/g," ").trim(),um:tx(l,"UnitaMisura"),q,prezzo:q>0&&pt?pt/q:pu,cod:tx(tag(l,"CodiceArticolo"),"CodiceValore")};
     });
     return {ced,ces,data:tx(gen,"Data"),num:tx(gen,"Numero"),tipo:tx(gen,"TipoDocumento"),righe};
   });
@@ -1927,29 +1966,130 @@ async function importa(list){
   if(!tutte.length){ fatMsg.className="msg err"; fatMsg.textContent="Non ho trovato fatture nel file. In Fatture in Cloud scegli «Esporta solo XML in Zip»."; return; }
   const cnt={}; tutte.forEach(f=>cnt[f.ces.piva]=(cnt[f.ces.piva]||0)+1);
   const io=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
-  let nuove=0, gia=0, emesse=0;
-  tutte.forEach(f=>{
-    if(f.ces.piva!==io){ emesse++; return; }
-    if(f.tipo==="TD04") return; // note di credito: non sono prezzi d'acquisto
-    const key=f.ced.piva+"|"+f.num+"|"+f.data;
-    const vista=!!S.fattureViste[key]; if(vista) gia++; else { nuove++; S.fattureViste[key]=1; }
-    f.righe.forEach(r=>{
-      if(!r.desc||!(r.prezzo>0)) return;
-      const senzaQ=!(r.q>0), u=senzaQ?"a corpo":umTesto(r.um), k=(r.desc.toLowerCase()+"|"+u);
-      const serv=senzaQ||!r.um||/^(h|ore|ora|corpo|a corpo|forf|ac)\b/i.test(String(r.um).trim());
-      const o=S.acquisti[k]||(S.acquisti[k]={desc:r.desc,um:u,prezzo:0,data:"",forn:"",n:0,tipo:serv?"serv":"mat"});
-      if(!o.tipo) o.tipo=serv?"serv":"mat";
-      if(!vista||!o.n) o.n++;
-      if(f.data>=o.data){ o.data=f.data; o.prezzo=Math.round(r.prezzo*10000)/10000; o.forn=f.ced.nome; }
-    });
-  });
-  S.acqAgg=Date.now(); S.acqN=Object.keys(S.fattureViste).length;
+  const {nuove,gia,emesse}=registraFatture(tutte,io);
   save(); renderAcq();
   fatMsg.className="msg";
   fatMsg.textContent=`Lette ${nuove} ${nuove===1?"fattura nuova":"fatture nuove"}`+(gia?`, ${gia} c'erano già`:"")+(emesse?`, ${emesse} fatte da te (lasciate fuori)`:"")+(bad?`, ${bad} file non letti`:"")+"."
   archiviate.then(n=>{ if(n) fatMsg.textContent+=` Ho messo ${n===1?"il file":"i "+n+" file"} anche su Google Drive, in «${DRV.h.name} › Fatture».`; });
 }
 document.getElementById("fatFile").onchange=e=>{ if(e.target.files.length) importa([...e.target.files]); e.target.value=""; };
+// ===== Acquisti: articoli, descrizioni collegate e Fatture in Cloud =====
+S.acqAlias=S.acqAlias||{}; S.acqDubbi=S.acqDubbi||{};
+// 1) pulizia delle descrizioni: maiuscole, punteggiatura, "0/4" = "0-4", ordine delle parole
+function normDesc(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/(\d),(\d)/g,"$1.$2").replace(/(\d)\s*[\/\-x×]\s*(\d)/g,"$1 $2")
+  .replace(/(\d)([a-z])/g,"$1 $2").replace(/([a-z])(\d)/g,"$1 $2").replace(/[^a-z0-9.]+/g," ").replace(/\.(?!\d)|(?<!\d)\./g," ").replace(/\s+/g," ").trim(); }
+const ACQ_STOP=new Set(["d","diam","di","da","in","per","con","e","a","il","la","le","lo","gli","del","della","dei","al","x","cad","pz","nr"]);
+const acqTok=n=>n.split(" ").filter(w=>w&&!ACQ_STOP.has(w));
+const CK_MEMO=new Map(); const chiaveDesc=t=>{ t=String(t||""); let c=CK_MEMO.get(t); if(c===undefined){ c=acqTok(normDesc(t)).sort().join(" "); if(CK_MEMO.size>20000) CK_MEMO.clear(); CK_MEMO.set(t,c); } return c; };
+const pivaN=p=>String(p||"").toUpperCase().replace(/\s/g,"").replace(/^IT(?=\d{11}$)/,"");
+// 3) somiglianza (senza IA): stessi numeri e parole compatibili, anche abbreviate
+function parCompat(w,x){ if(w===x) return true; const m=Math.min(w.length,x.length); if(m<3) return false; let i=0; while(i<m&&w[i]===x[i]) i++; return i===m||(i>=4&&i>=m-2); }
+function acqSimile(a,b){ const na=normDesc(a), nb=normDesc(b); if(na===nb) return 1;
+  const num=n=>acqTok(n).filter(w=>/\d/.test(w)).sort().join(" "); if(num(na)!==num(nb)) return 0;
+  const par=n=>acqTok(n).filter(w=>!/\d/.test(w)); const pa=par(na), pb=par(nb); if(!pa.length||!pb.length) return 0;
+  const tri=n=>{ const s=" "+n+" ", t=new Set(); for(let i=0;i<s.length-2;i++) t.add(s.slice(i,i+3)); return t; };
+  const A=tri(pa.join(" ")), B=tri(pb.join(" ")); let c0=0; A.forEach(x=>{ if(B.has(x)) c0++; }); const d=2*c0/((A.size+B.size)||1);
+  const [c,l]=pa.length<=pb.length?[pa,pb]:[pb,pa]; let ok=0; c.forEach(w=>{ if(l.some(x=>parCompat(w,x))) ok++; }); const cop=ok/c.length;
+  return cop>=0.75?Math.max(d,0.6+0.4*cop*Math.min(1,c.length/l.length+0.3)):d*0.8; }
+let ACQ_IDX=null, ACQ_NUOVI=[];
+function acqIdx(){ if(ACQ_IDX) return ACQ_IDX; const m=new Map();
+  Object.entries(S.acquisti).forEach(([k,o])=>[o.desc,...(o.alias||[])].forEach(d=>{ const c="d:"+chiaveDesc(d)+"|"+o.um; if(!m.has(c)) m.set(c,k); })); return ACQ_IDX=m; }
+function acqRegistra(f,r,u,serv,vista){
+  const ck=r.cod?("c:"+pivaN(f.ced.piva)+"|"+String(r.cod).trim().toLowerCase()):null, nk="d:"+chiaveDesc(r.desc)+"|"+u;
+  const via=x=>x&&S.acqAlias[x]&&S.acquisti[S.acqAlias[x]]?S.acqAlias[x]:null;
+  let k=via(ck)||via(nk)||acqIdx().get(nk)||null; // 2) prima il codice del fornitore, poi la descrizione pulita
+  if(!k){ k=r.desc.toLowerCase()+"|"+u; if(!S.acquisti[k]){ S.acquisti[k]={desc:r.desc,um:u,prezzo:0,data:"",forn:"",n:0,tipo:serv?"serv":"mat"}; ACQ_NUOVI.push(k); } acqIdx().set(nk,k); }
+  S.acqAlias[nk]=k; if(ck) S.acqAlias[ck]=k;
+  const o=S.acquisti[k]; if(!o.tipo) o.tipo=serv?"serv":"mat";
+  if(r.desc.toLowerCase()!==o.desc.toLowerCase()&&!(o.alias||[]).some(a=>a.toLowerCase()===r.desc.toLowerCase())) o.alias=[...(o.alias||[]),r.desc].slice(-30);
+  if(!vista||!o.n) o.n++;
+  if(f.data>=o.data){ o.data=f.data; o.prezzo=Math.round(r.prezzo*10000)/10000; o.forn=f.ced.nome; }
+}
+function acqCercaDubbi(nuovi){ if(!nuovi.length) return;
+  const pref=d=>[...new Set(acqTok(normDesc(d)).filter(w=>!/\d/.test(w)&&w.length>=3).map(w=>w.slice(0,4)))];
+  const ix=new Map(), nuoviSet=new Set(nuovi), aggiungi=k=>{ const o=S.acquisti[k]; if(o) pref(o.desc).forEach(p=>{ if(!ix.has(p)) ix.set(p,[]); ix.get(p).push(k); }); };
+  Object.keys(S.acquisti).forEach(k=>{ if(!nuoviSet.has(k)) aggiungi(k); });
+  nuovi.forEach(k=>{ const o=S.acquisti[k]; if(!o) return; let best=null, bs=0;
+    new Set(pref(o.desc).flatMap(p=>ix.get(p)||[])).forEach(c=>{ const b=S.acquisti[c]; if(!b||c===k||b.um!==o.um) return; const s=acqSimile(o.desc,b.desc); if(s>bs){ bs=s; best=c; } });
+    if(best&&bs>=0.85) S.acqDubbi[k]={c:best,s:Math.round(bs*100)/100}; aggiungi(k); }); }
+function registraFatture(tutte,io){ let nuove=0, gia=0, emesse=0; ACQ_IDX=null; ACQ_NUOVI=[];
+  [...tutte].sort((a,b)=>String(a.data).localeCompare(String(b.data))).forEach(f=>{ // dalla più vecchia: il nome dell'articolo resta quello usato per primo
+    if(io&&f.ces.piva!==io){ emesse++; return; }
+    if(f.tipo==="TD04") return; // note di credito: non sono prezzi d'acquisto
+    const key=pivaN(f.ced.piva)+"|"+f.num+"|"+f.data;
+    const vista=!!S.fattureViste[key]; if(vista) gia++; else { nuove++; S.fattureViste[key]=1; }
+    f.righe.forEach(r=>{
+      if(!r.desc||!(r.prezzo>0)) return; // righe descrittive (es. "DDT n. …") e omaggi
+      const senzaQ=!(r.q>0), u=senzaQ?"a corpo":umTesto(r.um);
+      const serv=senzaQ||!r.um||/^(h|ore|ora|corpo|a corpo|forf|ac)\b/i.test(String(r.um).trim());
+      acqRegistra(f,r,u,serv,vista);
+    });
+  });
+  acqCercaDubbi(ACQ_NUOVI);
+  S.acqAgg=Date.now(); S.acqN=Object.keys(S.fattureViste).length;
+  return {nuove,gia,emesse}; }
+function acqUnisci(kn,ko){ const a=S.acquisti[kn], b=S.acquisti[ko]; if(!a||!b) return;
+  Object.keys(S.acqAlias).forEach(x=>{ if(S.acqAlias[x]===kn) S.acqAlias[x]=ko; });
+  b.alias=[...new Set([...(b.alias||[]),a.desc,...(a.alias||[])])].filter(d=>d.toLowerCase()!==b.desc.toLowerCase()).slice(-30);
+  b.n=(b.n||0)+(a.n||0); if(a.data>b.data){ b.data=a.data; b.prezzo=a.prezzo; b.forn=a.forn; }
+  S.preventivi.forEach(p=>(p.sezioni||[]).forEach(s=>s.righe.forEach(r=>{ if((r.nome||"").toLowerCase()===a.desc.toLowerCase()) r.nome=b.desc; })));
+  delete S.acquisti[kn]; delete S.acqTipo[kn]; delete S.acqDubbi[kn];
+  Object.values(S.acqDubbi).forEach(d=>{ if(d.c===kn) d.c=ko; }); ACQ_IDX=null; }
+function dubbiAperti(){ return Object.entries(S.acqDubbi).filter(([k,d])=>S.acquisti[k]&&S.acquisti[d.c]&&k!==d.c); }
+const dubD=document.getElementById("dubDlg");
+function dubMostra(){ const L=dubbiAperti(); if(!L.length){ dubD.close(); renderAcq(); toast("Fatto: nessuna descrizione da controllare"); return; }
+  const [k,d]=L[0], a=S.acquisti[k], b=S.acquisti[d.c];
+  document.getElementById("dubN").textContent=`${L.length===1?"Ultima":"1 di "+L.length}`;
+  const riga=o=>`<b>${esc(o.desc)}</b><small>${eur2.format(o.prezzo)} ${esc(o.um)} · ${esc(o.forn||"")} · ${dataIt(o.data)}</small>`;
+  document.getElementById("dubA").innerHTML=riga(a); document.getElementById("dubB").innerHTML=riga(b);
+  dubD.dataset.k=k; if(!dubD.open) dubD.showModal(); }
+document.getElementById("dubSi").onclick=()=>{ const k=dubD.dataset.k, d=S.acqDubbi[k]; if(d) acqUnisci(k,d.c); save(); dubMostra(); };
+document.getElementById("dubNo").onclick=()=>{ delete S.acqDubbi[dubD.dataset.k]; save(); dubMostra(); };
+document.getElementById("dubDopo").onclick=()=>{ dubD.close(); renderAcq(); };
+document.getElementById("dubBtn").onclick=()=>dubMostra();
+// ----- Fatture in Cloud: il collegamento lo fa l'amministratore, l'app scarica da sola -----
+const PONTE_FIC=(window.GP_CONFIG&&GP_CONFIG.ponteFic)||"https://script.google.com/macros/s/AKfycbz5kKk-vP8_YLvnqvUSvZjZGJnZgG9SGTkePX6cY-567RmB8mQHaWg8wnsqt51QQT01/exec";
+const FIC={tok:null,az:null,nome:"",letto:false,run:false,stato:""};
+async function ponteFic(tok,dati){ let r; try{ r=await fetch(PONTE_FIC,{method:"POST",body:JSON.stringify(Object.assign({tok},dati))}); }catch(e){ const x=new Error("Non riesco a raggiungere il ponte verso Fatture in Cloud"); x.status=0; throw x; }
+  const j=await r.json(); if(!(j.status>=200&&j.status<300)){ const x=new Error((j.body&&j.body.error&&(j.body.error.message||j.body.error.code))||j.errore||("errore "+j.status)); x.status=j.status; throw x; } return j.body; }
+async function ficLeggi(){ FIC.letto=true; if(!CL.user) return; try{ const d=await CL.db.collection("fic").doc(CL.user.uid).get(); if(d.exists){ const x=d.data(); FIC.tok=x.tok||null; FIC.az=x.az||null; FIC.nome=x.azNome||""; } }catch(e){} }
+function ficDaDoc(d){ const e=d.entity||{}; return {ced:{piva:pivaN(e.vat_number||e.tax_code||e.name||""),nome:e.name||""},ces:{piva:""},num:String(d.invoice_number||d.id),data:String(d.date||"").slice(0,10),tipo:"FIC",
+  righe:(d.items_list||[]).map(i=>({desc:String(i.name||"").replace(/\s+/g," ").trim(),um:i.measure||"",q:Number(i.qty)||0,prezzo:Number(i.net_price)||0,cod:i.code||""}))}; }
+function ficStato(t){ FIC.stato=t; const el=document.getElementById("ficStato"); if(el){ el.textContent=t; el.hidden=!t; } }
+async function ficAggiorna(manuale){
+  if(FIC.run) return; if(!FIC.letto) await ficLeggi(); if(!FIC.tok){ if(manuale) toast("Fatture in Cloud non è collegato"); return; }
+  FIC.run=true; renderFic(); const daZero=!S.ficUlt; ficStato(daZero?"Scarico le fatture da Fatture in Cloud…":"Cerco fatture nuove su Fatture in Cloud…");
+  try{
+    if(!FIC.az){ const c=await ponteFic(FIC.tok,{path:"/user/companies"}); const a=((c.data&&c.data.companies)||[])[0]; if(!a) throw new Error("nessuna azienda"); FIC.az=a.id; FIC.nome=a.name||""; }
+    const soglia=S.ficUlt?new Date(new Date(S.ficUlt).getTime()-45*864e5).toISOString().slice(0,10):""; // 45 giorni indietro: fatture registrate in ritardo
+    const tutte=[]; let page=1, last=1, tot=0;
+    do{ const j=await ponteFic(FIC.tok,{path:`/c/${FIC.az}/received_documents?type=expense&fieldset=detailed&per_page=100&sort=-date&page=${page}`});
+      const docs=j.data||[]; last=j.last_page||1; tot=j.total||0; docs.forEach(d=>tutte.push(ficDaDoc(d)));
+      if(daZero) ficStato(`Scarico le fatture da Fatture in Cloud… ${int0.format(Math.min(tutte.length,tot))} di ${int0.format(tot)}`);
+      if(!docs.length||(soglia&&String(docs[docs.length-1].date||"")<soglia)) break; page++; } while(page<=last);
+    const res=registraFatture(tutte,null);
+    S.ficUlt=tutte.reduce((m,f)=>f.data>m?f.data:m,S.ficUlt||""); S.ficAgg=Date.now(); S.ficErr="";
+    if(DIRTY){ setDirty(); } else { saveNow(); cloudSalva().catch(()=>{}); }
+    ficStato(""); const nd=dubbiAperti().length;
+    if(res.nuove) toast(`Da Fatture in Cloud: ${res.nuove===1?"1 fattura nuova":res.nuove+" fatture nuove"}`+(nd?` · ${nd} descrizioni da controllare in Acquisti`:""));
+    else if(manuale) toast("Nessuna fattura nuova su Fatture in Cloud");
+    try{ CL.db.collection("uso").doc(CL.user.uid).set({ficErr:"",ficAgg:FV().serverTimestamp()},{merge:true}); }catch(x){}
+    if(PV==="ed"&&cur()) renderPrev();
+  }catch(e){ S.ficErr=e.status===401?"token":e.status===403?"permesso":"rete"; ficStato("");
+    if(manuale) toast(S.ficErr==="rete"?"Fatture in Cloud non risponde: riprova più tardi":"Il collegamento con Fatture in Cloud non funziona più");
+    try{ CL.db.collection("uso").doc(CL.user.uid).set({ficErr:S.ficErr+": "+String(e.message||"").slice(0,120)},{merge:true}); }catch(x){} }
+  finally{ FIC.run=false; renderFic(); if(!document.getElementById("panelAcq").hidden) renderAcq(); }
+}
+async function ficAvvio(){ await ficLeggi(); renderFic(); if(FIC.tok&&Date.now()-(S.ficAgg||0)>12*36e5) ficAggiorna(false); }
+function renderFic(){ const el=document.getElementById("ficBox"); if(!el) return;
+  if(FIC.tok){ const quando=S.ficAgg?new Date(S.ficAgg):null, oggi=quando&&quando.toDateString()===new Date().toDateString();
+    el.className="fic-box "+(S.ficErr&&S.ficErr!=="rete"?"err":"ok");
+    el.innerHTML=S.ficErr&&S.ficErr!=="rete"?`<span>⚠️ Il collegamento con <b>Fatture in Cloud</b> non funziona più (token revocato o permessi cambiati): chiedi all'amministratore di ricollegarlo.</span>`
+      :`<span>🔗 Collegato a <b>Fatture in Cloud</b>${FIC.nome?" ("+esc(FIC.nome)+")":""}${quando?` · aggiornato ${oggi?"oggi alle "+quando.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"il "+quando.toLocaleDateString("it-IT")}`:""}. Le fatture nuove arrivano da sole quando apri l'app.</span>
+        <button class="btn ghost" id="ficAgg" ${FIC.run?"disabled":""}>${FIC.run?"Aggiorno…":"↻ Aggiorna ora"}</button>`;
+    const b=document.getElementById("ficAgg"); if(b) b.onclick=()=>ficAggiorna(true); }
+  else { el.className="fic-box"; el.innerHTML=`<span>Con <b>Fatture in Cloud</b> le fatture di acquisto possono arrivare da sole: chiedi all'amministratore di collegare il tuo account. Con altri gestionali, per ora, il collegamento automatico non c'è: carica qui lo zip delle fatture elettroniche (XML).</span>`; }
+  ficStato(FIC.stato); }
 let ORD="nome", ATIPO="tutti";
 S.acqTipo=S.acqTipo||{};
 const tipoAcq=(k,o)=>S.acqTipo[k]||o.tipo||"mat";
@@ -1963,10 +2103,11 @@ document.querySelectorAll("[data-ord]").forEach(b=>b.onclick=()=>{ ORD=b.dataset
 document.getElementById("acqCerca").oninput=()=>renderAcq();
 function renderAcq(){
   const lista=Object.entries(S.acquisti).map(([k,o])=>Object.assign({k,t:tipoAcq(k,o)},o));
+  renderFic(); { const nd=dubbiAperti().length, b=document.getElementById("dubBar"); b.hidden=!nd; document.getElementById("dubTxt").textContent=nd===1?"1 descrizione nuova assomiglia a un articolo che hai già":`${nd} descrizioni nuove assomigliano ad articoli che hai già`; }
   document.getElementById("acqTools").hidden=!lista.length;
   document.getElementById("acqInfo").textContent=lista.length
     ? `${int0.format(lista.length)} prodotti da ${int0.format(S.acqN)} fatture · aggiornato il ${new Date(S.acqAgg).toLocaleDateString("it-IT")}.`
-    : "Da Fatture in Cloud: fatture di acquisto → «Esporta solo XML in Zip», poi importa qui il file.";
+    : "Ancora nessun acquisto.";
   if(!lista.length){ document.getElementById("acqRows").innerHTML=""; return; }
   const q=(document.getElementById("acqCerca").value||"").toLowerCase().trim();
   let r=lista.filter(o=>(ATIPO==="tutti"||o.t===ATIPO)&&(!q||q.split(/\s+/).every(w=>(o.desc+" "+o.forn).toLowerCase().includes(w))));
@@ -1974,7 +2115,7 @@ function renderAcq(){
   const tot=r.length; r=r.slice(0,300);
   document.getElementById("acqRows").innerHTML=r.map(o=>`<div class="acq">
       <button class="tp" data-tk="${esc(o.k)}" title="${o.t==="mat"?"Materiale: clicca per segnarlo come servizio":"Servizio: clicca per segnarlo come materiale"}">${o.t==="mat"?"🧱":"🛠"}</button>
-      <div class="d">${esc(o.desc)}</div>
+      <div class="d">${esc(o.desc)}${(o.alias||[]).length?`<small title="${esc(o.alias.join("\n"))}">anche come: ${esc(o.alias.slice(0,2).join(" · "))}${o.alias.length>2?" e altre "+(o.alias.length-2):""}</small>`:""}</div>
       <div class="p">${eur2.format(o.prezzo)} <small>${esc(o.um)}</small></div>
       <div class="w">${dataIt(o.data)}<small>${esc(o.forn)}</small></div></div>`).join("")
     +(tot>300?`<p class="more">Ne vedi 300 su ${int0.format(tot)}: scrivi nella ricerca per trovare gli altri.</p>`:"")
@@ -2017,7 +2158,9 @@ const cur=()=>S.preventivi.find(p=>p.id===S.prevCur)||null;
 const n2=v=>{ const r=Math.round(v*100)/100; return fmtN(r,Number.isInteger(r)?0:2); };
 const annoP=p=>p&&p.data?(+String(p.data).slice(0,4)||ANNO_OGGI):ANNO_OGGI;
 function prezzoOra(){ return calc(costiPer(annoP(cur()))).costoOra; } // le ore entrano nei preventivi al costo: il guadagno lo dà il margine d'impresa
-function ultimo(nome){ if(!nome) return null; const k=nome.toLowerCase(); const e=Object.entries(S.acquisti).find(([,o])=>o.desc.toLowerCase()===k); return e?Object.assign({k:e[0],t:tipoAcq(e[0],e[1])},e[1]):null; }
+function ultimo(nome){ if(!nome) return null; const k=nome.toLowerCase(); let e=Object.entries(S.acquisti).find(([,o])=>o.desc.toLowerCase()===k);
+  if(!e&&typeof chiaveDesc==="function"){ const c=chiaveDesc(nome); e=Object.entries(S.acquisti).find(([,o])=>chiaveDesc(o.desc)===c||(o.alias||[]).some(a=>chiaveDesc(a)===c)); } // anche le descrizioni collegate
+  return e?Object.assign({k:e[0],t:tipoAcq(e[0],e[1])},e[1]):null; }
 const isAcq=r=>r.tipo==="mat"||r.tipo==="serv";
 const forzato=r=>r.p!==""&&r.p!==undefined&&r.p!==null;
 function rPrezzo(r){ if(forzato(r)) return num(r.p); if(r.snap) return r.snap.prezzo; return 0; }
@@ -3591,19 +3734,22 @@ async function renderAdmin(){
   const el=document.getElementById("admBody"); el.innerHTML='<p class="more">Carico…</p>';
   try{
     const [rq,ac,us]=await Promise.all(["richieste","accessi","uso"].map(c=>CL.db.collection(c).get()));
+    const FI={}; let ficOk=true; try{ (await CL.db.collection("fic").get()).docs.forEach(d=>FI[d.id]=d.data()); }catch(e){ ficOk=false; } ADM_FIC=FI;
     const R={},A={},U={}; rq.docs.forEach(d=>R[d.id]=d.data()); ac.docs.forEach(d=>A[d.id]=d.data()); us.docs.forEach(d=>U[d.id]=d.data());
     const attesa=Object.entries(R).filter(([id,r])=>r.stato==="in attesa"&&!A[id]);
     const utenti=Object.entries(A).filter(([id,a])=>a.stato==="attivo"||a.stato==="sospeso").sort((a,b)=>(a[1].email||"").localeCompare(b[1].email||""));
     const rifiutate=Object.entries(R).filter(([id,r])=>r.stato==="rifiutata");
     document.getElementById("admBadge").textContent=attesa.length?attesa.length:"";
-    el.innerHTML=`
+    el.innerHTML=(ficOk?"":`<p class="msg err">Per collegare Fatture in Cloud agli utenti va aggiunta una regola in Firestore (collezione «fic»): vedi le istruzioni della versione 1.30.</p>`)+`
       <section class="adm-sez"><h3>Richieste in attesa <span class="adm-n">${attesa.length}</span></h3>
         ${attesa.length?attesa.map(([id,r])=>`<div class="adm-req"><div><b>${esc(r.email)}</b>${r.nome?` · ${esc(r.nome)}`:""}<small>richiesta del ${fmtTs(r.richiesta)}</small></div>
           <div class="adm-btns"><button class="btn primary" data-adm-ok="${id}">✓ Accetta</button><button class="btn ghost" data-adm-no="${id}">Rifiuta</button></div></div>`).join(""):'<p class="more">Nessuna richiesta da approvare.</p>'}</section>
       <section class="adm-sez"><h3>Utenti <span class="adm-n">${utenti.length}</span></h3>
         <div class="adm-tab"><div class="adm-h"><span>Utente</span><span>Abilitato</span><span>Accessi</span><span>Ultimo accesso</span><span>Preventivi</span><span>Salvataggi</span><span>Ultimo salvataggio</span><span>Dati</span></div>
         ${utenti.map(([id,a])=>{ const u=U[id]||{}; const me=a.admin;
-          return `<div class="adm-r"><span><b>${esc(a.email||u.email||id)}</b><small>${esc(u.ditta||"")}${me?" · amministratore":""}</small></span>
+          const fi=FI[id];
+          return `<div class="adm-r"><span><b>${esc(a.email||u.email||id)}</b><small>${esc(u.ditta||"")}${me?" · amministratore":""}</small>
+              ${ficOk?`<button class="adm-fic ${fi?"on":""} ${fi&&u.ficErr?"err":""}" data-adm-fic="${id}" data-email="${esc(a.email||u.email||"")}">${fi?(u.ficErr?"⚠️ Fatture in Cloud: da ricollegare":"🔗 Fatture in Cloud"+(fi.azNome?" · "+esc(fi.azNome):"")):"＋ Collega Fatture in Cloud"}</button>`:""}</span>
             <span><label class="tgl ${me?"dis":""}"><input type="checkbox" data-adm-tgl="${id}" ${a.stato==="attivo"?"checked":""} ${me?"disabled":""}><i></i></label></span>
             <span>${u.accessi||0}</span><span>${fmtTs(u.ultimoAccesso)}</span><span>${u.preventivi??"—"}</span><span>${u.salvataggi||0}</span><span>${fmtTs(u.ultimoSalvataggio)}</span><span>${u.kb!=null?u.kb+" KB":"—"}</span></div>`; }).join("")}</div></section>
       ${rifiutate.length?`<details class="adm-sez"><summary>Richieste rifiutate (${rifiutate.length})</summary>${rifiutate.map(([id,r])=>`<div class="adm-req"><div><b>${esc(r.email)}</b><small>del ${fmtTs(r.richiesta)}</small></div><div class="adm-btns"><button class="btn ghost" data-adm-ok="${id}">Accetta comunque</button></div></div>`).join("")}</details>`:""}`;
@@ -3623,6 +3769,23 @@ document.getElementById("admBody").addEventListener("click",async e=>{
 document.getElementById("admBody").addEventListener("change",async e=>{ const t=e.target.closest("[data-adm-tgl]"); if(!t) return;
   const id=t.dataset.admTgl; try{ await CL.db.collection("accessi").doc(id).set({stato:t.checked?"attivo":"sospeso"},{merge:true}); toast(t.checked?"Utente abilitato":"Utente sospeso: non può più entrare"); }catch(err){ t.checked=!t.checked; toast("Non riesco a salvare la modifica"); } });
 document.getElementById("admAggiorna").onclick=()=>renderAdmin();
+let ADM_FIC={}; const ficD=document.getElementById("ficDlg");
+document.getElementById("admBody").addEventListener("click",e=>{ const b=e.target.closest("[data-adm-fic]"); if(!b) return; const id=b.dataset.admFic;
+  ficD.dataset.uid=id; document.getElementById("ficDlgChi").textContent=b.dataset.email||id; document.getElementById("ficTok").value="";
+  const fi=ADM_FIC[id]; document.getElementById("ficTogli").hidden=!fi; const m=document.getElementById("ficMsg");
+  m.className="msg"; m.textContent=fi?`Collegato${fi.azNome?" a «"+fi.azNome+"»":""}. Per cambiarlo incolla un token nuovo.`:""; ficD.showModal(); document.getElementById("ficTok").focus(); });
+document.getElementById("ficChiudi").onclick=()=>ficD.close();
+document.getElementById("ficSalva").onclick=async()=>{ const tok=document.getElementById("ficTok").value.trim(), m=document.getElementById("ficMsg"), id=ficD.dataset.uid; if(!tok){ document.getElementById("ficTok").focus(); return; }
+  const bt=document.getElementById("ficSalva"); bt.disabled=true; m.className="msg"; m.textContent="Verifico il token…";
+  try{ const c=await ponteFic(tok,{path:"/user/companies"}); const a=((c.data&&c.data.companies)||[])[0]; if(!a) throw new Error("Il token non ha nessuna azienda collegata.");
+    try{ await ponteFic(tok,{path:`/c/${a.id}/received_documents?type=expense&per_page=1`}); }catch(e){ if(e.status===403) throw new Error("Manca il permesso di lettura su «Fatture ricevute»."); throw e; }
+    await CL.db.collection("fic").doc(id).set({tok,az:a.id,azNome:a.name||"",collegato:FV().serverTimestamp()});
+    try{ await CL.db.collection("uso").doc(id).set({ficErr:""},{merge:true}); }catch(x){}
+    ficD.close(); toast("Fatture in Cloud collegato"+(a.name?" a «"+a.name+"»":"")); if(id===CL.user.uid){ FIC.letto=false; ficAvvio(); } renderAdmin(); }
+  catch(e){ m.className="msg err"; m.textContent=e.status===401?"Token non valido: ricopialo tutto intero.":(e.message||"Non riesco a verificare il token."); }
+  finally{ bt.disabled=false; } };
+document.getElementById("ficTogli").onclick=async()=>{ const id=ficD.dataset.uid; if(!(await ask("Scollego Fatture in Cloud da questo utente? Le fatture già scaricate restano.","Scollega","Annulla",true))) return;
+  try{ await CL.db.collection("fic").doc(id).delete(); ficD.close(); toast("Scollegato"); if(id===CL.user.uid){ FIC.tok=null; renderFic(); } renderAdmin(); }catch(e){ toast("Non riesco a scollegare: "+(e.message||"errore")); } };
 
 // ----- avvio -----
 async function cloudAvvio(){
@@ -3644,7 +3807,7 @@ async function cloudAvvio(){
     if(j&&j.rev>mio){ localStorage.setItem(LS_KEY,JSON.stringify(j.dati)); localStorage.setItem(LS_REV,String(j.rev)); location.reload(); return; }
     CL.rev=j?j.rev:0; CL.salvato=j?j.salvato:null; LG.hidden=true; cloudInfo(); aggiornaNomeDitta();
     if(localStorage.getItem(LS_DASALV)){ localStorage.removeItem(LS_DASALV); const r=await cloudSalva(); toast(r.ok?"Dati importati e salvati nel tuo account":"Dati importati: premi Salva per metterli nel tuo account"); }
-    registraUso("accesso");
+    registraUso("accesso"); ficAvvio();
     if(isAdmin()){ document.getElementById("adminBtn").hidden=false; CL.db.collection("richieste").where("stato","==","in attesa").get().then(s=>{ const n=s.docs.length; document.getElementById("admBadge").textContent=n?n:""; }).catch(()=>{}); }
     if(!S.ditta||!S.ditta.nome) apriDitta(true);
   });
