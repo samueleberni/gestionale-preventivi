@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova Fatture in Cloud</title>
+<meta name="robots" content="noindex">
+<style>
+:root{ --tape:#1F6F78; --scuro:#134B53; --chiaro:#DCEFF0; --ink:#14222A; --soft:#5A6B73; --bg:#F4F7F8; --card:#fff; --line:#D5DEE1; --ok:#1E9E5A; --ko:#D62828; --warn:#C77700; }
+@media (prefers-color-scheme:dark){ :root{ --ink:#E8EEF0; --soft:#9DB0B7; --bg:#0F1A1F; --card:#17262D; --line:#2C3E46; --chiaro:#1B3A40; } }
+*{ box-sizing:border-box; }
+body{ margin:0; background:var(--bg); color:var(--ink); font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+header{ background:var(--tape); color:#fff; padding:18px 16px; text-align:center; }
+header h1{ margin:0; font-size:26px; } header p{ margin:4px 0 0; opacity:.9; font-size:15px; }
+main{ max-width:860px; margin:0 auto; padding:20px 16px 60px; }
+.card{ background:var(--card); border:2px solid var(--line); border-radius:14px; padding:18px; margin-bottom:16px; }
+h2{ margin:0 0 10px; font-size:20px; }
+ol{ margin:0; padding-left:22px; } li{ margin:6px 0; }
+code{ background:var(--chiaro); padding:1px 6px; border-radius:6px; font-size:15px; }
+label{ font-weight:700; display:block; margin-bottom:6px; }
+input{ width:100%; height:46px; font-size:16px; padding:0 12px; border:2px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); }
+input:focus{ outline:none; border-color:var(--tape); }
+.row{ display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+button{ height:46px; padding:0 20px; border-radius:10px; border:0; background:var(--tape); color:#fff; font-size:17px; font-weight:700; cursor:pointer; }
+button.ghost{ background:transparent; color:var(--ink); border:2px solid var(--line); }
+button:disabled{ opacity:.5; cursor:wait; }
+.step{ display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-top:1px solid var(--line); }
+.step:first-child{ border-top:0; }
+.ico{ flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-weight:800; color:#fff; background:var(--soft); }
+.ok .ico{ background:var(--ok); } .ko .ico{ background:var(--ko); } .warn .ico{ background:var(--warn); }
+.step b{ display:block; } .step small{ color:var(--soft); display:block; }
+table{ width:100%; border-collapse:collapse; font-size:14px; margin-top:6px; }
+th,td{ text-align:left; padding:5px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+th{ color:var(--soft); font-weight:700; } td.n{ text-align:right; white-space:nowrap; }
+.verdetto{ font-size:18px; font-weight:700; padding:14px; border-radius:12px; background:var(--chiaro); }
+.nota{ color:var(--soft); font-size:14px; }
+pre{ white-space:pre-wrap; word-break:break-word; font-size:12px; background:var(--chiaro); padding:10px; border-radius:10px; max-height:260px; overflow:auto; }
+</style>
+</head>
+<body>
+<header><h1>Prova collegamento Fatture in Cloud</h1><p>Solo lettura · il codice non viene salvato da nessuna parte</p></header>
+<main>
+  <section class="card">
+    <h2>Prima di iniziare (una volta sola, dall'account Fatture in Cloud)</h2>
+    <ol>
+      <li><b>Crea l'app:</b> Impostazioni → <b>Sviluppatore</b> → <b>Nuova app</b>. Nome: <code>SB Gestionale Preventivi</code>, lasciala <b>privata</b>. Come metodo di autenticazione scegli il <b>token manuale</b> e salva. Nella pagina dell'app compare il <b>Client ID</b>: copialo.</li>
+      <li><b>Collega l'app:</b> Impostazioni → <b>Applicazioni collegate</b> → <b>Collega una nuova applicazione</b>. Incolla il Client ID, scegli l'azienda (Berni Claudio Srl) e come permesso dai solo <b>Documenti ricevuti: lettura</b>.</li>
+      <li>Copia il <b>token</b> (il codice lungo) che compare alla fine e incollalo qui sotto.</li>
+    </ol>
+    <p class="nota">Il token dà solo il permesso di <b>leggere</b> le spese: con questo nessuno può cambiare o cancellare niente. Finita la prova puoi revocarlo dalla stessa pagina "Applicazioni collegate".</p>
+  </section>
+
+  <section class="card">
+    <label for="tok">Token di Fatture in Cloud</label>
+    <input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="Incolla qui il token">
+    <div class="row"><button id="via">Avvia la prova</button><button class="ghost" id="mostra" type="button">Mostra / nascondi</button></div>
+  </section>
+
+  <section class="card" id="esito" hidden>
+    <h2>Risultato</h2>
+    <div id="passi"></div>
+    <div id="tabella"></div>
+    <p class="verdetto" id="verdetto" hidden></p>
+    <div class="row" id="copiaRiga" hidden><button id="copia">Copia il riepilogo per Claude</button></div>
+    <p class="nota" id="copiaNota" hidden>Il riepilogo contiene solo come sono fatti i dati (nomi dei campi, numero di righe e un esempio di riga), non il token. Incollalo nella chat.</p>
+    <pre id="rep" hidden></pre>
+  </section>
+</main>
+<script>
+const API="https://api-v2.fattureincloud.it";
+const $=id=>document.getElementById(id);
+const R={origine:location.origin,quando:new Date().toISOString(),passi:[]};
+$("mostra").onclick=()=>{ const t=$("tok"); t.type=t.type==="password"?"text":"password"; };
+function passo(stato,titolo,dett){ const d=document.createElement("div"); d.className="step "+stato; d.innerHTML=`<span class="ico">${stato==="ok"?"✓":stato==="ko"?"✕":"!"}</span><div><b></b><small></small></div>`;
+  d.querySelector("b").textContent=titolo; d.querySelector("small").textContent=dett||""; $("passi").appendChild(d); R.passi.push({stato,titolo,dett:dett||""}); }
+async function chiama(path,tok){
+  let r; try{ r=await fetch(API+path,{headers:{Authorization:"Bearer "+tok,Accept:"application/json"}}); }
+  catch(e){ const x=new Error("rete"); x.cors=true; throw x; }
+  let j=null; try{ j=await r.json(); }catch(e){}
+  if(!r.ok){ const x=new Error((j&&j.error&&(j.error.message||j.error.code))||("HTTP "+r.status)); x.status=r.status; throw x; }
+  return j;
+}
+const eur=v=>v==null?"":Number(v).toLocaleString("it-IT",{style:"currency",currency:"EUR"});
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function chiavi(o){ return o&&typeof o==="object"?Object.keys(o).sort():[]; }
+$("via").onclick=async()=>{
+  const tok=$("tok").value.trim(); if(!tok){ $("tok").focus(); return; }
+  $("via").disabled=true; $("passi").innerHTML=""; $("tabella").innerHTML=""; $("verdetto").hidden=true; $("esito").hidden=false; R.passi=[]; delete R.esempio;
+  try{
+    // 1) collegamento dal browser + aziende
+    let az;
+    try{ az=await chiama("/user/companies",tok); }
+    catch(e){
+      if(e.cors){ passo("ko","Il browser non riesce a collegarsi a Fatture in Cloud","Il loro server non accetta chiamate dirette da una pagina web. Servirà il «ponte» con Google Apps Script."); fine("serve-ponte"); return; }
+      if(e.status===401){ passo("ko","Token non valido","Ricopialo da Impostazioni → Applicazioni collegate, tutto intero."); fine("token"); return; }
+      passo("ko","Errore nel leggere le aziende",e.message); fine("errore"); return;
+    }
+    passo("ok","Il browser si collega direttamente a Fatture in Cloud","Niente ponte: tutto può girare dentro l'app.");
+    const list=(az&&az.data&&az.data.companies)||[];
+    R.aziende=list.length; if(!list.length){ passo("ko","Nessuna azienda collegata al token","In «Applicazioni collegate» controlla di aver scelto l'azienda."); fine("azienda"); return; }
+    const c=list[0]; passo("ok","Azienda trovata: "+(c.name||c.id),list.length>1?("Ce ne sono "+list.length+": uso la prima."):"");
+    // 2) elenco spese
+    let ls;
+    try{ ls=await chiama(`/c/${c.id}/received_documents?type=expense&per_page=5&sort=-date&fieldset=detailed`,tok); }
+    catch(e){ if(e.status===403){ passo("ko","Manca il permesso «Documenti ricevuti: lettura»","Aggiungilo in Applicazioni collegate → Gestisci → Modifica permessi."); fine("permesso"); return; }
+      passo("ko","Errore nel leggere le spese",e.message); fine("errore"); return; }
+    const docs=(ls&&ls.data)||[]; R.spese={totale:ls&&ls.total,lette:docs.length,campi:chiavi(docs[0])};
+    if(!docs.length){ passo("warn","Nessuna spesa trovata","L'account non ha fatture di acquisto registrate."); fine("vuoto"); return; }
+    passo("ok",`Lette le ultime ${docs.length} spese`,ls.total?`In tutto ce ne sono ${ls.total}.`:"");
+    // 3) dettaglio di ogni spesa: righe?
+    const det=[];
+    for(const d of docs){ try{ const x=await chiama(`/c/${c.id}/received_documents/${d.id}?fieldset=detailed`,tok); det.push(x.data); }catch(e){ det.push(Object.assign({},d,{_err:e.message})); } }
+    const conRighe=det.filter(d=>Array.isArray(d.items_list)&&d.items_list.length);
+    const conAll=det.filter(d=>d.attachment_url||d.e_invoice);
+    R.dettaglio={campi:chiavi(det[0]),conRighe:conRighe.length,conAllegato:det.filter(d=>d.attachment_url).length,elettroniche:det.filter(d=>d.e_invoice).length,
+      campiRiga:conRighe.length?chiavi(conRighe[0].items_list[0]):[], esempioRiga:conRighe.length?(({name,code,measure,qty,net_price})=>({name,code,measure,qty,net_price}))(conRighe[0].items_list[0]):null,
+      righePerSpesa:det.map(d=>Array.isArray(d.items_list)?d.items_list.length:null)};
+    $("tabella").innerHTML=`<table><tr><th>Data</th><th>Fornitore</th><th class="n">Imponibile</th><th class="n">Righe</th><th>Prima riga</th></tr>${det.map(d=>{ const it=(d.items_list||[])[0];
+      return `<tr><td>${esc(d.date)}</td><td>${esc(d.entity&&d.entity.name)}</td><td class="n">${eur(d.amount_net)}</td><td class="n">${Array.isArray(d.items_list)?d.items_list.length:"—"}</td><td>${it?esc(it.name)+(it.qty!=null?` · ${esc(it.qty)} ${esc(it.measure||"")}`:"")+(it.net_price!=null?` · ${eur(it.net_price)}`:""):'<span class="nota">nessuna riga</span>'}</td></tr>`; }).join("")}</table>`;
+    if(conRighe.length) passo("ok",`Le righe delle fatture arrivano (${conRighe.length} spese su ${det.length})`,"Descrizione, quantità, unità di misura e prezzo: quello che serve agli Acquisti.");
+    else passo("warn","Le spese arrivano senza righe, solo con il totale",conAll.length?"C'è però il file della fattura elettronica: provo a leggere le righe da lì.":"E non c'è il file della fattura elettronica.");
+    // 4) se mancano le righe: si riesce a scaricare il file della fattura?
+    const conUrl=det.find(d=>d.attachment_url);
+    if(!conRighe.length&&conUrl){
+      try{ const r=await fetch(conUrl.attachment_url); const t=await r.text(); R.allegato={ok:r.ok,tipo:r.headers.get("content-type"),xml:/<FatturaElettronica|DettaglioLinee/i.test(t),byte:t.length};
+        if(r.ok&&R.allegato.xml) passo("ok","Il file XML della fattura si scarica e ha le righe","Le righe si possono prendere dal file della fattura elettronica.");
+        else passo("warn","Il file della fattura si scarica ma non è un XML leggibile",R.allegato.tipo||""); }
+      catch(e){ R.allegato={ok:false,cors:true}; passo("ko","Il file della fattura non si scarica dal browser","Per questo pezzo servirà il «ponte»."); }
+    }
+    fine(conRighe.length?"tutto-ok":(R.allegato&&R.allegato.xml?"righe-da-xml":"righe-mancanti"));
+  } finally { $("via").disabled=false; }
+};
+function fine(esito){ R.esito=esito;
+  const V={ "tutto-ok":"Ottimo: si può fare tutto dentro l'app, senza ponte e senza passaggi a mano.", "righe-da-xml":"Si può fare tutto dall'app: le righe si leggono dal file XML della fattura.",
+    "righe-mancanti":"Collegamento ok, ma le righe non arrivano: guardiamo insieme il riepilogo.", "serve-ponte":"Serve il ponte con Google Apps Script: si fa, gratis, ed è invisibile per l'utente.",
+    "token":"Il token non va: ricopialo e riprova.", "permesso":"Manca il permesso di lettura dei documenti ricevuti.", "azienda":"Il token non ha un'azienda collegata.", "vuoto":"Nessuna spesa da leggere.", "errore":"Qualcosa non è andato: manda il riepilogo a Claude." };
+  $("verdetto").textContent=V[esito]||esito; $("verdetto").hidden=false; $("copiaRiga").hidden=false; $("copiaNota").hidden=false;
+  $("rep").textContent=JSON.stringify(R,null,1); $("rep").hidden=false; }
+$("copia").onclick=async()=>{ const t=$("rep").textContent; try{ await navigator.clipboard.writeText(t); $("copia").textContent="Copiato ✓"; }catch(e){ const s=getSelection(), rg=document.createRange(); rg.selectNodeContents($("rep")); s.removeAllRanges(); s.addRange(rg); $("copia").textContent="Selezionato: premi Ctrl+C"; } setTimeout(()=>$("copia").textContent="Copia il riepilogo per Claude",2500); };
+</script>
+</body>
+</html>
