@@ -53,6 +53,9 @@ pre{ white-space:pre-wrap; word-break:break-word; font-size:12px; background:var
   <section class="card">
     <label for="tok">Token di Fatture in Cloud</label>
     <input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="Incolla qui il token">
+    <label for="ponte" style="margin-top:14px">Indirizzo del ponte (Google Apps Script)</label>
+    <input id="ponte" type="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec" value="https://script.google.com/macros/s/AKfycbz5kKk-vP8_YLvnqvUSvZjZGJnZgG9SGTkePX6cY-567RmB8mQHaWg8wnsqt51QQT01/exec">
+    <p class="nota" style="margin:6px 0 0">Lascialo vuoto per provare il collegamento diretto. Con il ponte, le chiamate passano dallo script di Google.</p>
     <div class="row"><button id="via">Avvia la prova</button><button class="ghost" id="mostra" type="button">Mostra / nascondi</button></div>
   </section>
 
@@ -73,7 +76,16 @@ const R={origine:location.origin,quando:new Date().toISOString(),passi:[]};
 $("mostra").onclick=()=>{ const t=$("tok"); t.type=t.type==="password"?"text":"password"; };
 function passo(stato,titolo,dett){ const d=document.createElement("div"); d.className="step "+stato; d.innerHTML=`<span class="ico">${stato==="ok"?"✓":stato==="ko"?"✕":"!"}</span><div><b></b><small></small></div>`;
   d.querySelector("b").textContent=titolo; d.querySelector("small").textContent=dett||""; $("passi").appendChild(d); R.passi.push({stato,titolo,dett:dett||""}); }
+const PONTE=()=>$("ponte").value.trim();
+async function viaPonte(dati){
+  let r; try{ r=await fetch(PONTE(),{method:"POST",body:JSON.stringify(dati)}); }catch(e){ const x=new Error("ponte"); x.ponte=true; throw x; }
+  let j=null; try{ j=await r.json(); }catch(e){ const x=new Error("Il ponte non ha risposto in modo leggibile (controlla «Chi ha accesso: Chiunque»)"); x.ponte=true; throw x; }
+  return j;
+}
 async function chiama(path,tok){
+  if(PONTE()){ const j=await viaPonte({tok,path});
+    if(!(j.status>=200&&j.status<300)){ const x=new Error((j.body&&j.body.error&&(j.body.error.message||j.body.error.code))||j.errore||("HTTP "+j.status)); x.status=j.status; throw x; }
+    return j.body; }
   let r; try{ r=await fetch(API+path,{headers:{Authorization:"Bearer "+tok,Accept:"application/json"}}); }
   catch(e){ const x=new Error("rete"); x.cors=true; throw x; }
   let j=null; try{ j=await r.json(); }catch(e){}
@@ -91,11 +103,12 @@ $("via").onclick=async()=>{
     let az;
     try{ az=await chiama("/user/companies",tok); }
     catch(e){
+      if(e.ponte){ passo("ko","Il ponte non risponde",e.message==="ponte"?"Controlla l'indirizzo (deve finire con /exec) e che sia pubblicato con «Chi ha accesso: Chiunque».":e.message); fine("ponte-ko"); return; }
       if(e.cors){ passo("ko","Il browser non riesce a collegarsi a Fatture in Cloud","Il loro server non accetta chiamate dirette da una pagina web. Servirà il «ponte» con Google Apps Script."); fine("serve-ponte"); return; }
       if(e.status===401){ passo("ko","Token non valido","Ricopialo da Impostazioni → Applicazioni collegate, tutto intero."); fine("token"); return; }
       passo("ko","Errore nel leggere le aziende",e.message); fine("errore"); return;
     }
-    passo("ok","Il browser si collega direttamente a Fatture in Cloud","Niente ponte: tutto può girare dentro l'app.");
+    R.ponte=!!PONTE(); passo("ok",PONTE()?"Il ponte si collega a Fatture in Cloud":"Il browser si collega direttamente a Fatture in Cloud",PONTE()?"Le chiamate passano dallo script di Google: funziona.":"Niente ponte: tutto può girare dentro l'app.");
     const list=(az&&az.data&&az.data.companies)||[];
     R.aziende=list.length; if(!list.length){ passo("ko","Nessuna azienda collegata al token","In «Applicazioni collegate» controlla di aver scelto l'azienda."); fine("azienda"); return; }
     const c=list[0]; passo("ok","Azienda trovata: "+(c.name||c.id),list.length>1?("Ce ne sono "+list.length+": uso la prima."):"");
@@ -122,17 +135,20 @@ $("via").onclick=async()=>{
     // 4) se mancano le righe: si riesce a scaricare il file della fattura?
     const conUrl=det.find(d=>d.attachment_url);
     if(!conRighe.length&&conUrl){
-      try{ const r=await fetch(conUrl.attachment_url); const t=await r.text(); R.allegato={ok:r.ok,tipo:r.headers.get("content-type"),xml:/<FatturaElettronica|DettaglioLinee/i.test(t),byte:t.length};
-        if(r.ok&&R.allegato.xml) passo("ok","Il file XML della fattura si scarica e ha le righe","Le righe si possono prendere dal file della fattura elettronica.");
-        else passo("warn","Il file della fattura si scarica ma non è un XML leggibile",R.allegato.tipo||""); }
-      catch(e){ R.allegato={ok:false,cors:true}; passo("ko","Il file della fattura non si scarica dal browser","Per questo pezzo servirà il «ponte»."); }
+      try{ let ok,tipo,t; R.allegatoHost=(conUrl.attachment_url.match(/^https?:\/\/([^\/?#]+)/)||[])[1];
+        if(PONTE()){ const j=await viaPonte({tok,url:conUrl.attachment_url}); ok=j.status>=200&&j.status<300; tipo=j.tipo||j.errore; t=j.base64?atob(j.base64):""; }
+        else { const r=await fetch(conUrl.attachment_url); ok=r.ok; tipo=r.headers.get("content-type"); t=await r.text(); }
+        R.allegato={ok,tipo,xml:/<[\w:]*FatturaElettronica|DettaglioLinee/i.test(t),byte:t.length};
+        if(ok&&R.allegato.xml) passo("ok","Il file XML della fattura si scarica e ha le righe","Le righe si possono prendere dal file della fattura elettronica.");
+        else passo("warn",ok?"Il file della fattura si scarica ma non è un XML leggibile":"Il file della fattura non si scarica",String(R.allegato.tipo||"")); }
+      catch(e){ R.allegato={ok:false,cors:!PONTE(),err:String(e.message||e)}; passo("ko","Il file della fattura non si scarica"+(PONTE()?"":" dal browser"),PONTE()?String(e.message||e):"Per questo pezzo servirà il «ponte»."); }
     }
     fine(conRighe.length?"tutto-ok":(R.allegato&&R.allegato.xml?"righe-da-xml":"righe-mancanti"));
   } finally { $("via").disabled=false; }
 };
 function fine(esito){ R.esito=esito;
-  const V={ "tutto-ok":"Ottimo: si può fare tutto dentro l'app, senza ponte e senza passaggi a mano.", "righe-da-xml":"Si può fare tutto dall'app: le righe si leggono dal file XML della fattura.",
-    "righe-mancanti":"Collegamento ok, ma le righe non arrivano: guardiamo insieme il riepilogo.", "serve-ponte":"Serve il ponte con Google Apps Script: si fa, gratis, ed è invisibile per l'utente.",
+  const V={ "tutto-ok":PONTE()?"Ottimo: con il ponte si può fare tutto in automatico.":"Ottimo: si può fare tutto dentro l'app, senza ponte e senza passaggi a mano.", "righe-da-xml":"Si può fare tutto dall'app: le righe si leggono dal file XML della fattura.",
+    "righe-mancanti":"Collegamento ok, ma le righe non arrivano: guardiamo insieme il riepilogo.", "ponte-ko":"Il ponte non risponde: controlla come l'hai pubblicato.", "serve-ponte":"Serve il ponte con Google Apps Script: si fa, gratis, ed è invisibile per l'utente.",
     "token":"Il token non va: ricopialo e riprova.", "permesso":"Manca il permesso di lettura dei documenti ricevuti.", "azienda":"Il token non ha un'azienda collegata.", "vuoto":"Nessuna spesa da leggere.", "errore":"Qualcosa non è andato: manda il riepilogo a Claude." };
   $("verdetto").textContent=V[esito]||esito; $("verdetto").hidden=false; $("copiaRiga").hidden=false; $("copiaNota").hidden=false;
   $("rep").textContent=JSON.stringify(R,null,1); $("rep").hidden=false; }
