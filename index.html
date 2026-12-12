@@ -1186,6 +1186,31 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
 .acq-head .asc::after{ content:" ▲"; font-size:10px; } .acq-head .desc::after{ content:" ▼"; font-size:10px; }
 .acq .f{ font-size:15px; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 @media (max-width:760px){ .acq-head{ display:none !important; } .acq{ grid-template-columns:44px 1fr auto !important; } .acq .w,.acq .f{ grid-column:2/-1; } }
+/* v1.33: titoli su una riga anche con la freccina dell'ordinamento */
+.acq-head>span,.bar2 .sec-cols.g>span{ white-space:nowrap; }
+.sec-cols .asc::after,.sec-cols .desc::after,.acq-head .asc::after,.acq-head .desc::after{ position:absolute; margin-left:3px; line-height:inherit; }
+.acq-head>span{ position:relative; height:24px; line-height:24px; }
+.acq-head .asc::after,.acq-head .desc::after{ top:0; }
+.bar2 .sec-cols.g>span{ position:relative; }
+/* v1.34: filtri Acquisti stile Power BI, categoria, varie */
+#acqTb .ed-sep{ flex:1 1 0 !important; min-width:10px; }
+.acq-head,.acq{ grid-template-columns:44px minmax(0,1fr) 210px 160px 130px 220px !important; }
+.acq .c{ font-size:15px; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.acq-tit{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; justify-content:flex-start !important; } .acq-tit .card-sub{ margin:0; }
+.af-menu{ width:300px; padding:8px; } .af-menu input{ width:100%; height:38px; margin:0 0 6px; padding:0 10px; font-size:15px; border:2px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); box-sizing:border-box; }
+.af-menu input[hidden]{ display:none; }
+.af-list{ max-height:300px; overflow-y:auto; overscroll-behavior:contain; border-top:1px solid var(--line); margin-top:4px; padding-top:4px; }
+.af-i{ display:grid; grid-template-columns:22px 1fr; gap:8px; align-items:center; width:100%; text-align:left; background:none; border:0; border-radius:7px; padding:6px 8px; font-size:15px; cursor:pointer; color:inherit; }
+.af-i:hover{ background:var(--surface-2); } .af-i span:last-child{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.af-all{ font-weight:700; }
+.af-i[aria-checked=true] .dd-ck{ background:var(--tape); border-color:var(--tape); }
+.af-i[aria-checked=true] .dd-ck::after{ content:""; position:absolute; left:4px; top:0; width:5px; height:10px; border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(45deg); }
+.dub-dlg{ max-width:980px; width:calc(100vw - 32px); }
+.dub-list{ max-height:60vh; overflow-y:auto; display:grid; gap:8px; margin-top:10px; }
+.dub-r{ display:grid; grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) auto; gap:10px; align-items:center; padding:8px; border:1.5px solid var(--line); border-radius:10px; }
+.dub-r .dub-c{ font-size:15px; padding:6px 10px; } .dub-r .dub-c small{ font-size:13px; } .dub-eq{ text-align:center; font-weight:800; color:var(--ink-soft); }
+.dub-b{ display:flex; gap:6px; } .dub-b .btn{ height:38px; padding:0 14px; }
+@media (max-width:760px){ .dub-r{ grid-template-columns:1fr; } .dub-eq{ display:none; } }
 </style>
 </head>
 <body>
@@ -1290,7 +1315,7 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl" id="bandLogo"></div>
-    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.32</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.34</p></div>
     <div class="hr"><div class="um">
       <button class="um-btn" id="umBtn" type="button" aria-haspopup="true" aria-label="Il mio account"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg><span class="um-car">▾</span></button>
       <div class="dd-menu um-menu" id="umMenu" hidden role="menu"><p class="dd-h" id="umMail"></p>
@@ -1353,14 +1378,12 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
     <label class="btn sq ghost" id="acqZip" data-tip-t="Importa zip XML" data-tip-d="Carica lo zip (o i file XML) delle fatture elettroniche: serve per chi non usa Fatture in Cloud." aria-label="Importa zip XML">📥<input type="file" id="fatFile" accept=".zip,.xml,.p7m" multiple hidden></label>
     <button class="btn sq ghost" id="dubBtn" hidden data-tip-t="Descrizioni da controllare" data-tip-d="Descrizioni nuove che assomigliano ad articoli che hai già: dimmi se sono lo stesso articolo." aria-label="Descrizioni da controllare">⚠️<span class="cnt" id="dubCnt"></span></button>
     <span class="ed-sep"></span>
-    <div class="acq-cerca"><input id="acqCerca" placeholder="Cerca un prodotto o un fornitore…" autocomplete="off" aria-label="Cerca"><button class="mic" type="button" data-mic-for="acqCerca" aria-label="Detta">MIC</button></div>
-    <span class="ed-sep"></span>
-    <div class="dd"><button class="btn sq ghost" id="acqTipoBtn" aria-haspopup="true" data-tip-t="Materiali o servizi" data-tip-d="Mostra solo i materiali o solo i servizi." aria-label="Materiali o servizi"><svg viewBox="0 0 26 26" width="24" height="24" aria-hidden="true"><path d="M3 5h20l-7.5 9v6.5l-5 2.5v-9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button>
-      <div class="dd-menu" id="acqTipoMenu" hidden role="menu"><p class="dd-h">Tipo</p>
-        <button class="dd-i" data-afall role="menuitemcheckbox"><span class="dd-ck" aria-hidden="true"></span><span class="dd-ic"></span><span>Seleziona tutto</span></button>
-        <button class="dd-i" data-atipo="mat" role="menuitemcheckbox"><span class="dd-ck" aria-hidden="true"></span><span class="dd-ic">🧱</span><span>Materiali</span></button>
-        <button class="dd-i" data-atipo="serv" role="menuitemcheckbox"><span class="dd-ck" aria-hidden="true"></span><span class="dd-ic">🛠️</span><span>Servizi</span></button>
-      </div></div>
+    <div class="dd"><button class="btn sq ghost af-btn" data-af="forn" aria-haspopup="true" data-tip-t="Fornitore" data-tip-d="Mostra solo i prodotti comprati da certi fornitori." aria-label="Fornitore">🏭</button></div>
+    <div class="dd"><button class="btn sq ghost af-btn" data-af="anno" aria-haspopup="true" data-tip-t="Anno" data-tip-d="Mostra solo i prodotti comprati in certi anni." aria-label="Anno">📅</button></div>
+    <div class="dd"><button class="btn sq ghost af-btn" data-af="mese" aria-haspopup="true" data-tip-t="Mese" data-tip-d="Mostra solo i prodotti comprati in certi mesi." aria-label="Mese">🗓️</button></div>
+    <div class="dd"><button class="btn sq ghost af-btn" data-af="prod" aria-haspopup="true" data-tip-t="Prodotto" data-tip-d="Scegli uno o più prodotti." aria-label="Prodotto">📦</button></div>
+    <div class="dd"><button class="btn sq ghost af-btn" data-af="tipo" aria-haspopup="true" data-tip-t="Tipo" data-tip-d="Materiali, servizi o varie." aria-label="Tipo">🧰</button></div>
+    <div class="dd"><button class="btn sq ghost af-btn" data-af="cat" aria-haspopup="true" data-tip-t="Categoria" data-tip-d="Intonaci, massetti, inerti… tutti i prodotti di una famiglia." aria-label="Categoria">🗂️</button></div>
     <span class="ed-sep"></span>
     <button class="btn sq gomma" id="acqGomma" data-tip-t="Pulisci" data-tip-d="Toglie ricerca, filtri e ordinamenti." aria-label="Pulisci"><svg viewBox="0 0 26 26" width="25" height="25" aria-hidden="true"><path d="M3.5 16.5L14 6a2.2 2.2 0 0 1 3.1 0l4.4 4.4a2.2 2.2 0 0 1 0 3.1L13 22H8.6z" fill="#fff"/><path d="M3.5 16.5l5.5 5.5" stroke="#B71C1C" stroke-width="1.6"/><path d="M8.2 11.8l6 6" stroke="#F4A7A7" stroke-width="2.4"/><path d="M12 22.5h11" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
@@ -1375,7 +1398,8 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
 </div>
 <div class="bar2 acq-bar2" id="acqBar2" hidden>
   <p class="fic-stato" id="ficStato" role="status" hidden></p>
-  <div class="acq-head"><span></span><span data-asort="nome">Prodotto o servizio</span><span data-asort="prezzo">Ultimo prezzo</span><span data-asort="data">Ultimo acquisto</span><span data-asort="forn">Fornitore</span></div>
+  <div class="acq-head"><span></span><span data-asort="nome">Prodotto o servizio</span><span data-asort="cat">Categoria</span><span data-asort="prezzo">Ultimo prezzo</span><span data-asort="data">Ultimo acquisto</span><span data-asort="forn">Fornitore</span></div>
+  <div class="dd-menu af-menu" id="afMenu" hidden role="dialog"><p class="dd-h" id="afTit"></p><input id="afCerca" placeholder="Cerca…" autocomplete="off"><button class="af-i af-all" id="afAll"><span class="dd-ck"></span><span>Seleziona tutto</span></button><div class="af-list" id="afList"></div></div>
 </div>
 <div class="bar2" id="prevBar2" hidden>
   <div class="stat-bar" id="statBar">
@@ -1463,10 +1487,9 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
 
 <main id="panelAcq" class="solo wide" hidden>
   <section class="step card">
-    <div class="card-head">
-      <h2>Acquisti</h2>
+    <div class="card-head acq-tit">
+      <h2>Acquisti</h2><span class="card-sub" id="acqInfo"></span>
     </div>
-    <p class="card-sub" id="acqInfo"></p>
     <div class="msg" id="fatMsg" role="status"></div>
     <div id="acqLista">
       <div class="rows" id="acqRows"></div>
@@ -1622,11 +1645,10 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
   <div class="btns" style="margin-top:16px"><button class="btn ghost" id="umClose">Fatto</button></div>
 </dialog>
 <dialog id="dubDlg" class="agg-dlg dub-dlg">
-  <h3>È lo stesso articolo? <small id="dubN"></small></h3>
-  <p class="dub-l">Nella fattura è arrivata questa descrizione nuova:</p><div class="dub-c" id="dubA"></div>
-  <p class="dub-l">Assomiglia a questo articolo che hai già:</p><div class="dub-c" id="dubB"></div>
-  <p class="nota">Se rispondi <b>sì</b>, d'ora in poi le fatture con la descrizione nuova aggiornano il prezzo dell'articolo che hai già, e i preventivi ti avvisano quando cambia.</p>
-  <div class="btns" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" id="dubSi">Sì, è lo stesso</button><button class="btn ghost" id="dubNo">No, sono diversi</button><button class="btn ghost" id="dubDopo">Decido dopo</button></div>
+  <h3>Sono gli stessi articoli? <small id="dubN"></small></h3>
+  <p class="nota">A sinistra la descrizione nuova arrivata in fattura, a destra l'articolo che hai già a cui assomiglia. Con <b>Stesso</b> le fatture con la descrizione nuova aggiorneranno l'articolo che hai già, e i preventivi ti avviseranno quando cambia.</p>
+  <div class="dub-list" id="dubList"></div>
+  <div class="btns" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn ghost" id="dubDopo">Chiudi (decido dopo)</button></div>
 </dialog>
 <dialog id="ficDlg" class="agg-dlg fic-dlg">
   <h3>Fatture in Cloud · <span id="ficDlgChi"></span></h3>
@@ -2015,7 +2037,7 @@ function acqSimile(a,b){ const na=normDesc(a), nb=normDesc(b); if(na===nb) retur
 let ACQ_IDX=null, ACQ_NUOVI=[];
 function acqIdx(){ if(ACQ_IDX) return ACQ_IDX; const m=new Map();
   Object.entries(S.acquisti).forEach(([k,o])=>[o.desc,...(o.alias||[])].forEach(d=>{ const c="d:"+chiaveDesc(d)+"|"+o.um; if(!m.has(c)) m.set(c,k); })); return ACQ_IDX=m; }
-function acqRegistra(f,r,u,serv,vista){
+function acqRegistra(f,r,u,serv,vista,fk){
   const ck=r.cod?("c:"+pivaN(f.ced.piva)+"|"+String(r.cod).trim().toLowerCase()):null, nk="d:"+chiaveDesc(r.desc)+"|"+u;
   const via=x=>x&&S.acqAlias[x]&&S.acquisti[S.acqAlias[x]]?S.acqAlias[x]:null;
   let k=via(ck)||via(nk)||acqIdx().get(nk)||null; // 2) prima il codice del fornitore, poi la descrizione pulita
@@ -2025,6 +2047,8 @@ function acqRegistra(f,r,u,serv,vista){
   if(r.desc.toLowerCase()!==o.desc.toLowerCase()&&!(o.alias||[]).some(a=>a.toLowerCase()===r.desc.toLowerCase())) o.alias=[...(o.alias||[]),r.desc].slice(-30);
   if(!vista||!o.n) o.n++;
   if(f.data>=o.data){ o.data=f.data; o.prezzo=Math.round(r.prezzo*10000)/10000; o.forn=f.ced.nome; }
+  // storico: una voce per fattura (serve ai filtri per fornitore, anno e mese)
+  if(!o.storia) o.storia=[]; if(!o.storia.some(x=>x.k===fk)){ o.storia.push({k:fk,d:f.data,p:Math.round(r.prezzo*10000)/10000,f:f.ced.nome,q:r.q||0}); if(o.storia.length>200) o.storia.sort((a,b)=>a.d<b.d?1:-1).length=200; }
 }
 function acqCercaDubbi(nuovi){ if(!nuovi.length) return;
   const pref=d=>[...new Set(acqTok(normDesc(d)).filter(w=>!/\d/.test(w)&&w.length>=3).map(w=>w.slice(0,4)))];
@@ -2043,7 +2067,7 @@ function registraFatture(tutte,io){ let nuove=0, gia=0, emesse=0; ACQ_IDX=null; 
       if(!r.desc||!(r.prezzo>0)) return; // righe descrittive (es. "DDT n. …") e omaggi
       const senzaQ=!(r.q>0), u=senzaQ?"a corpo":umTesto(r.um);
       const serv=senzaQ||!r.um||/^(h|ore|ora|corpo|a corpo|forf|ac)\b/i.test(String(r.um).trim());
-      acqRegistra(f,r,u,serv,vista);
+      acqRegistra(f,r,u,serv,vista,key);
     });
   });
   acqCercaDubbi(ACQ_NUOVI);
@@ -2053,19 +2077,20 @@ function acqUnisci(kn,ko){ const a=S.acquisti[kn], b=S.acquisti[ko]; if(!a||!b) 
   Object.keys(S.acqAlias).forEach(x=>{ if(S.acqAlias[x]===kn) S.acqAlias[x]=ko; });
   b.alias=[...new Set([...(b.alias||[]),a.desc,...(a.alias||[])])].filter(d=>d.toLowerCase()!==b.desc.toLowerCase()).slice(-30);
   b.n=(b.n||0)+(a.n||0); if(a.data>b.data){ b.data=a.data; b.prezzo=a.prezzo; b.forn=a.forn; }
+  b.storia=[...(b.storia||[]),...(a.storia||[]).filter(x=>!(b.storia||[]).some(y=>y.k===x.k))];
   S.preventivi.forEach(p=>(p.sezioni||[]).forEach(s=>s.righe.forEach(r=>{ if((r.nome||"").toLowerCase()===a.desc.toLowerCase()) r.nome=b.desc; })));
   delete S.acquisti[kn]; delete S.acqTipo[kn]; delete S.acqDubbi[kn];
   Object.values(S.acqDubbi).forEach(d=>{ if(d.c===kn) d.c=ko; }); ACQ_IDX=null; }
 function dubbiAperti(){ return Object.entries(S.acqDubbi).filter(([k,d])=>S.acquisti[k]&&S.acquisti[d.c]&&k!==d.c); }
 const dubD=document.getElementById("dubDlg");
-function dubMostra(){ const L=dubbiAperti(); if(!L.length){ dubD.close(); renderAcq(); toast("Fatto: nessuna descrizione da controllare"); return; }
-  const [k,d]=L[0], a=S.acquisti[k], b=S.acquisti[d.c];
-  document.getElementById("dubN").textContent=`${L.length===1?"Ultima":"1 di "+L.length}`;
+function dubMostra(){ const L=dubbiAperti(); if(!L.length){ if(dubD.open) dubD.close(); renderAcq(); toast("Fatto: nessuna descrizione da controllare"); return; }
+  document.getElementById("dubN").textContent=`${L.length} da controllare`;
   const riga=o=>`<b>${esc(o.desc)}</b><small>${eur2.format(o.prezzo)} ${esc(o.um)} · ${esc(o.forn||"")} · ${dataIt(o.data)}</small>`;
-  document.getElementById("dubA").innerHTML=riga(a); document.getElementById("dubB").innerHTML=riga(b);
-  dubD.dataset.k=k; if(!dubD.open) dubD.showModal(); }
-document.getElementById("dubSi").onclick=()=>{ const k=dubD.dataset.k, d=S.acqDubbi[k]; if(d) acqUnisci(k,d.c); save(); dubMostra(); };
-document.getElementById("dubNo").onclick=()=>{ delete S.acqDubbi[dubD.dataset.k]; save(); dubMostra(); };
+  document.getElementById("dubList").innerHTML=L.slice(0,150).map(([k,d])=>`<div class="dub-r" data-dk="${esc(k)}"><div class="dub-c">${riga(S.acquisti[k])}</div><span class="dub-eq">≈</span><div class="dub-c">${riga(S.acquisti[d.c])}</div>
+    <div class="dub-b"><button class="btn primary" data-dub="si">Stesso</button><button class="btn ghost" data-dub="no">Diverso</button></div></div>`).join("")+(L.length>150?`<p class="nota">Ne vedi 150 su ${L.length}: finiti questi compaiono gli altri.</p>`:"");
+  if(!dubD.open) dubD.showModal(); }
+document.getElementById("dubList").addEventListener("click",e=>{ const b=e.target.closest("[data-dub]"); if(!b) return; const k=b.closest("[data-dk]").dataset.dk, d=S.acqDubbi[k];
+  if(b.dataset.dub==="si"&&d) acqUnisci(k,d.c); else delete S.acqDubbi[k]; save(); dubMostra(); });
 document.getElementById("dubDopo").onclick=()=>{ dubD.close(); renderAcq(); };
 document.getElementById("dubBtn").onclick=()=>dubMostra();
 // ----- Fatture in Cloud: il collegamento lo fa l'amministratore, l'app scarica da sola -----
@@ -2082,14 +2107,14 @@ async function ficAggiorna(manuale){
   FIC.run=true; renderFic(); const daZero=!S.ficUlt; ficStato(daZero?"Scarico le fatture da Fatture in Cloud…":"Cerco fatture nuove su Fatture in Cloud…");
   try{
     if(!FIC.az){ const c=await ponteFic(FIC.tok,{path:"/user/companies"}); const a=((c.data&&c.data.companies)||[])[0]; if(!a) throw new Error("nessuna azienda"); FIC.az=a.id; FIC.nome=a.name||""; }
-    const soglia=S.ficUlt?new Date(new Date(S.ficUlt).getTime()-45*864e5).toISOString().slice(0,10):""; // 45 giorni indietro: fatture registrate in ritardo
+    if(!S.acqStoriaV1){ S.ficUlt=""; } const daZero2=!S.ficUlt; const soglia=S.ficUlt?new Date(new Date(S.ficUlt).getTime()-45*864e5).toISOString().slice(0,10):""; // 45 giorni indietro: fatture registrate in ritardo
     const tutte=[]; let page=1, last=1, tot=0;
     do{ const j=await ponteFic(FIC.tok,{path:`/c/${FIC.az}/received_documents?type=expense&fieldset=detailed&per_page=100&sort=-date&page=${page}`});
       const docs=j.data||[]; last=j.last_page||1; tot=j.total||0; docs.forEach(d=>tutte.push(ficDaDoc(d)));
-      if(daZero) ficStato(`Scarico le fatture da Fatture in Cloud… ${int0.format(Math.min(tutte.length,tot))} di ${int0.format(tot)}`);
+      if(daZero||daZero2) ficStato(`Scarico le fatture da Fatture in Cloud… ${int0.format(Math.min(tutte.length,tot))} di ${int0.format(tot)}`);
       if(!docs.length||(soglia&&String(docs[docs.length-1].date||"")<soglia)) break; page++; } while(page<=last);
     const res=registraFatture(tutte,null);
-    S.ficUlt=tutte.reduce((m,f)=>f.data>m?f.data:m,S.ficUlt||""); S.ficAgg=Date.now(); S.ficErr="";
+    S.ficUlt=tutte.reduce((m,f)=>f.data>m?f.data:m,S.ficUlt||""); S.ficAgg=Date.now(); S.ficErr=""; S.acqStoriaV1=1;
     if(DIRTY){ setDirty(); } else { saveNow(); cloudSalva().catch(()=>{}); }
     ficStato(""); const nd=dubbiAperti().length;
     if(res.nuove) toast(`Da Fatture in Cloud: ${res.nuove===1?"1 fattura nuova":res.nuove+" fatture nuove"}`+(nd?` · ${nd} descrizioni da controllare in Acquisti`:""));
@@ -2112,42 +2137,98 @@ function renderFic(){ const b=document.getElementById("acqFic"); if(!b) return;
     rotto?"Il collegamento con Fatture in Cloud non funziona più (token revocato o permessi cambiati): chiedi all'amministratore di ricollegarlo.":
     `Collegato${FIC.nome?" a «"+FIC.nome+"»":""}${q?", aggiornato "+q:""}. Le fatture nuove arrivano da sole quando apri l'app: premi per controllare subito.`;
   ficStato(FIC.stato); }
-let ORD="nome", ODIR=1, ATIPO=new Set();
+let ORD="nome", ODIR=1;
+const AF={forn:new Set(),anno:new Set(),mese:new Set(),prod:new Set(),tipo:new Set(),cat:new Set()}; let AF_APERTO=null;
+const MESI=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
+const storiaDi=o=>(o.storia&&o.storia.length)?o.storia:[{d:o.data,p:o.prezzo,f:o.forn}];
+function afOpzioni(id){ const L=Object.entries(S.acquisti), s=new Map(), add=(v,lab)=>{ if(v!==""&&v!=null&&!s.has(v)) s.set(v,lab||v); };
+  if(id==="forn") L.forEach(([,o])=>storiaDi(o).forEach(x=>add(x.f||"")));
+  if(id==="anno") L.forEach(([,o])=>storiaDi(o).forEach(x=>add(String(x.d||"").slice(0,4))));
+  if(id==="mese") MESI.forEach((m,i)=>add(String(i+1).padStart(2,"0"),m));
+  if(id==="prod") L.forEach(([,o])=>add(o.desc));
+  if(id==="tipo") Object.entries(TIPO_ACQ).forEach(([k,[ic,t]])=>add(k,ic+" "+t));
+  if(id==="cat") L.forEach(([k,o])=>add(catAcq(k,o)));
+  let a=[...s.entries()]; if(id==="anno") a.sort((x,y)=>y[0].localeCompare(x[0])); else if(id!=="mese"&&id!=="tipo") a.sort((x,y)=>String(x[1]).localeCompare(String(y[1]),"it",{sensitivity:"base"})); return a; }
+const afMenu=document.getElementById("afMenu");
+function afDisegna(){ const id=AF_APERTO; if(!id) return; const sel=AF[id], q=normDesc(document.getElementById("afCerca").value);
+  const op=afOpzioni(id).filter(([v,l])=>!q||normDesc(l).includes(q));
+  document.getElementById("afAll").setAttribute("aria-checked",!sel.size);
+  document.getElementById("afList").innerHTML=op.slice(0,500).map(([v,l])=>`<button class="af-i" data-v="${esc(v)}" aria-checked="${sel.has(v)}"><span class="dd-ck"></span><span>${esc(l)}</span></button>`).join("")||'<p class="nota" style="margin:8px">Nessuna voce.</p>'; }
+function afApri(btn){ const id=btn.dataset.af; if(AF_APERTO===id&&!afMenu.hidden){ afChiudi(); return; } chiudiMenu(); AF_APERTO=id;
+  document.getElementById("afTit").textContent=btn.dataset.tipT; document.getElementById("afCerca").value=""; document.getElementById("afCerca").hidden=id==="tipo"||id==="mese";
+  btn.parentNode.appendChild(afMenu); afMenu.hidden=false; afDisegna(); allineaMenu(afMenu); if(!document.getElementById("afCerca").hidden) document.getElementById("afCerca").focus(); }
+function afChiudi(){ afMenu.hidden=true; AF_APERTO=null; }
+document.querySelectorAll("[data-af]").forEach(b=>b.onclick=e=>{ e.stopPropagation(); afApri(b); });
+afMenu.addEventListener("click",e=>{ e.stopPropagation(); const it=e.target.closest(".af-i"); if(!it) return; const sel=AF[AF_APERTO];
+  if(it.id==="afAll") sel.clear(); else { const v=it.dataset.v; sel.has(v)?sel.delete(v):sel.add(v); if(sel.size&&sel.size===afOpzioni(AF_APERTO).length) sel.clear(); }
+  afDisegna(); renderAcq(); });
+document.getElementById("afCerca").oninput=afDisegna;
+document.addEventListener("click",()=>{ if(!afMenu.hidden) afChiudi(); }); document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!afMenu.hidden) afChiudi(); });
 S.acqTipo=S.acqTipo||{};
-const tipoAcq=(k,o)=>S.acqTipo[k]||o.tipo||"mat";
-document.querySelectorAll("[data-atipo]").forEach(b=>b.onclick=()=>{ const k=b.dataset.atipo; ATIPO.has(k)?ATIPO.delete(k):ATIPO.add(k); if(ATIPO.size===2) ATIPO.clear(); renderAcq(); });
-document.querySelector("[data-afall]").onclick=()=>{ ATIPO.clear(); renderAcq(); };
-document.getElementById("acqTipoBtn").onclick=e=>{ e.stopPropagation(); const m=document.getElementById("acqTipoMenu"), apri=m.hidden; chiudiMenu(); m.hidden=!apri; };
-document.getElementById("acqTipoMenu").addEventListener("click",e=>e.stopPropagation());
-document.getElementById("acqGomma").onclick=()=>{ chiudiMenu(); ATIPO.clear(); ORD="nome"; ODIR=1; document.getElementById("acqCerca").value=""; renderAcq(); };
+// Categorie di prodotto: regole sulle parole della descrizione (la prima che corrisponde vince)
+const CAT_VARIE=new Set(["Pasti e bevande","Carburante e auto","Ufficio e servizi vari"]);
+const CAT_REGOLE=[
+  ["Pasti e bevande",/\b(pranz|cena|cene|ristor|pizz|panin|bar\b|caffe|colazion|bevand|acqua (minerale|naturale|frizzante)|bibit|birr|vino|vini\b|alimentar|pasto|pasti\b|piadin|tramezz|gelat|snack|cornett|brioch|trattori|osteria|mensa|buono pasto|bistrot|tavola calda|rosticc|supermerc|coperto)/],
+  ["Carburante e auto",/\b(gasolio|benzina|carburant|diesel|adblue|ad blue|gpl\b|lubrificant|olio motore|pneumatic|tagliando|revision|autolavagg|pedagg|autostrad|telepass|parchegg|bollo auto|ricambi auto|carrozzer|officina|gommist)/],
+  ["Ufficio e servizi vari",/\b(telefon|cellular|sim\b|ricarica|internet|fibra|adsl|canone|abbonament|software|licenz|cancelleri|toner|cartucc|risma|posta\b|raccomandat|spedizion|corriere|commercialist|consulenz|assicuraz|polizza|commission|bancari|marca da bollo|fatture in cloud|pec\b|abbigliamento|regalo|omaggio)/],
+  ["Smaltimento rifiuti",/\b(smaltiment|rifiut|macerie|discaric|cassone|scarrabil|conferiment|eternit|amianto|codice cer|cer \d)/],
+  ["Noli e trasporti",/\b(nolo|noli\b|noleg|trasport|autogru|gru\b|piattaform|escavator|miniescav|bobcat|autocarr|facchinagg|consegna|autobetonpompa|pompaggio|pompa cls)/],
+  ["Calcestruzzo",/\b(calcestruzz|cls\b|betoncin|rck|magrone)/],
+  ["Massetti e sottofondi",/\b(massett|sottofond|autolivell|alleggerit|argilla espansa|leca\b)/],
+  ["Inerti",/\b(sabbi|ghiai|pietrisc|stabilizzat|misto\b|granulat|inert|riciclat|tout venant|brecc|stabilizzato)/],
+  ["Malte e intonaci",/\b(malt|intonac|rasant|rasatur|premiscelat|arricci|stabilitur|tonachin|rinzaff|deumidific)/],
+  ["Cementi e leganti",/\b(cement|calce|legant|gesso|scagliol|portland)/],
+  ["Laterizi e blocchi",/\b(mattone|mattoni|forat|blocc|poroton|lateriz|tavell|pignatt|tegol|coppi\b|coppo|bimattone|gasbeton|ytong|siporex|cordol|architrav)/],
+  ["Ferro e reti",/\b(ferro|tondin|elettrosald|staff[ae]\b|b 450|filo cotto|tralicci|armatur|distanziator|rete porta)/],
+  ["Isolanti e impermeabilizzanti",/\b(isolant|polistir|eps\b|xps\b|lana di (roccia|vetro)|guain|membran|impermeab|bitum|cappott|sughero|barriera vapore|freno vapore|tnt\b|geotessil)/],
+  ["Cartongesso",/\b(cartongess|lastra|lastre|montant|guida u|knauf|gyproc|profil[oi] (a c|guida|perimetral))/],
+  ["Pavimenti e rivestimenti",/\b(piastrell|gres\b|ceramic|parquet|laminat|battiscop|zoccolin|collant|adesiv[oi] (per|cementiz)|fugant|soglia|soglie|davanzal|marmo|granito|rivestiment|pavimen|mosaic)/],
+  ["Idraulica e scarichi",/\b(tubo|tubi\b|raccord|pvc\b|pead|pe hd|polipropil|scaric|sifon|pozzett|chiusin|braga|manicott|valvol|rubinett|sanitar|wc\b|lavab|bidet|piatto doccia|boiler|caldaia|radiator|collettor|multistrato)/],
+  ["Elettrico",/\b(cavo|cavi\b|corrugat|scatol|frutto|frutti\b|interrut|presa\b|prese\b|quadro elettr|lampad|faretto|led\b|plafonier|canalin)/],
+  ["Pitture e vernici",/\b(pittur|idropittur|vernic|smalto|tinta|primer|fissativ|impregnant|silossan|tempera|colorant|diluent|acquaragia|antiruggin)/],
+  ["Legname",/\b(legn|tavol[ae]\b|moral|travett|trave\b|travi\b|osb\b|compensat|abete|listell|casserat|cassero|casseri|pannell[oi] (osb|legno|cassero))/],
+  ["Ferramenta e minuteria",/\b(vite|viti\b|tassell|chiod|bullon|dadi\b|rondell|graff|silicon|schiuma|sigillant|nastro|tirant|ancorant|resina|cerniera|ferramenta|fascett|catena|lucchett|stucco)/],
+  ["Attrezzi e utensili",/\b(disco|dischi|punta|punte|cazzuol|frattazz|spatol|secchi|carriol|badil|pala\b|piccone|martell|livell|flessibil|trapan|smerigl|avvitator|betonier|attrezz|utensil|pennell|rullo|rulli\b|scala\b|scale\b|lama\b|lame\b|staggia|miscelator|frusta)/],
+  ["Sicurezza e DPI",/\b(guant|casco|elmett|scarp|mascherin|occhial|cuffi|imbragatur|dpi\b|antinfortun|tuta\b|gilet|segnaletic|transenn|estintor|pronto soccorso)/],
+];
+const CAT_MEMO=new Map();
+function catAuto(desc,tipo){ const n=normDesc(desc); const key=n+"|"+tipo; if(CAT_MEMO.has(key)) return CAT_MEMO.get(key);
+  let c=(CAT_REGOLE.find(([,re])=>re.test(n))||[])[0]; if(!c) c=tipo==="serv"?"Lavori e servizi di terzi":"Altri materiali"; CAT_MEMO.set(key,c); return c; }
+const catAcq=(k,o)=>(S.acqCat&&S.acqCat[k])||catAuto(o.desc,S.acqTipo[k]||o.tipo||"mat");
+const CAT_SERV=new Set(["Noli e trasporti","Smaltimento rifiuti","Lavori e servizi di terzi"]);
+const tipoAcq=(k,o)=>{ if(S.acqTipo[k]) return S.acqTipo[k]; const c=catAcq(k,o); return CAT_VARIE.has(c)?"varie":CAT_SERV.has(c)?"serv":(o.tipo||"mat"); };
+const TIPO_ACQ={mat:["🧱","Materiali"],serv:["🛠️","Servizi"],varie:["🧾","Varie"]};
+document.getElementById("acqGomma").onclick=()=>{ chiudiMenu(); afChiudi(); Object.values(AF).forEach(s=>s.clear()); ORD="nome"; ODIR=1; renderAcq(); };
 document.querySelector("#acqBar2 .acq-head").addEventListener("click",e=>{ const t=e.target.closest("[data-asort]"); if(!t) return; const k=t.dataset.asort;
   if(ORD===k) ODIR=-ODIR; else { ORD=k; ODIR=k==="data"?-1:1; } renderAcq(); });
 document.getElementById("acqFic").onclick=()=>{ if(FIC.tok) ficAggiorna(true); };
 document.getElementById("acqRows").addEventListener("click",e=>{ const b=e.target.closest("[data-tk]"); if(!b) return; const k=b.dataset.tk, o=S.acquisti[k]; if(!o) return;
-  S.acqTipo[k]=tipoAcq(k,o)==="mat"?"serv":"mat"; save(); renderAcq(); });
-document.getElementById("acqCerca").oninput=()=>renderAcq();
+  const t=tipoAcq(k,o); if(t==="varie") return; S.acqTipo[k]=t==="mat"?"serv":"mat"; save(); renderAcq(); });
 function renderAcq(){
   const lista=Object.entries(S.acquisti).map(([k,o])=>Object.assign({k,t:tipoAcq(k,o)},o));
   renderFic(); { const nd=dubbiAperti().length, b=document.getElementById("dubBtn"); b.hidden=!nd; document.getElementById("dubCnt").textContent=nd||"";
     b.dataset.tipD=nd===1?"1 descrizione nuova assomiglia a un articolo che hai già: dimmi se è lo stesso.":`${nd} descrizioni nuove assomigliano ad articoli che hai già: dimmi se sono gli stessi articoli.`; }
-  document.getElementById("acqTipoBtn").classList.toggle("on",ATIPO.size>0);
-  document.querySelectorAll("[data-atipo]").forEach(b=>b.setAttribute("aria-checked",ATIPO.has(b.dataset.atipo))); document.querySelector("[data-afall]").setAttribute("aria-checked",!ATIPO.size);
+  document.querySelectorAll("[data-af]").forEach(b=>b.classList.toggle("on",AF[b.dataset.af].size>0));
   document.querySelectorAll("#acqBar2 [data-asort]").forEach(x=>{ x.classList.toggle("asc",x.dataset.asort===ORD&&ODIR>0); x.classList.toggle("desc",x.dataset.asort===ORD&&ODIR<0); });
   document.getElementById("acqInfo").textContent=lista.length
-    ? `${int0.format(lista.length)} prodotti da ${int0.format(S.acqN)} fatture · aggiornato il ${new Date(S.acqAgg).toLocaleDateString("it-IT")}.`
+    ? `${int0.format(lista.length)} prodotti da ${int0.format(S.acqN)} fatture · aggiornato il ${new Date(S.acqAgg).toLocaleDateString("it-IT")}`
     : "Ancora nessun acquisto.";
   if(!lista.length){ document.getElementById("acqRows").innerHTML=""; return; }
-  const q=(document.getElementById("acqCerca").value||"").toLowerCase().trim();
-  let r=lista.filter(o=>(!ATIPO.size||ATIPO.has(o.t))&&(!q||q.split(/\s+/).every(w=>(o.desc+" "+o.forn).toLowerCase().includes(w))));
-  const cmp={nome:(a,b)=>a.desc.localeCompare(b.desc,"it",{sensitivity:"base"}),prezzo:(a,b)=>a.prezzo-b.prezzo,data:(a,b)=>String(a.data).localeCompare(String(b.data)),forn:(a,b)=>String(a.forn||"").localeCompare(String(b.forn||""),"it",{sensitivity:"base"})}[ORD];
+  const perStoria=AF.forn.size||AF.anno.size||AF.mese.size;
+  let r=[]; lista.forEach(o=>{ o.c=catAcq(o.k,o);
+    if(AF.tipo.size&&!AF.tipo.has(o.t)) return; if(AF.cat.size&&!AF.cat.has(o.c)) return; if(AF.prod.size&&!AF.prod.has(o.desc)) return;
+    if(perStoria){ const e=storiaDi(o).filter(x=>(!AF.forn.size||AF.forn.has(x.f||""))&&(!AF.anno.size||AF.anno.has(String(x.d||"").slice(0,4)))&&(!AF.mese.size||AF.mese.has(String(x.d||"").slice(5,7))));
+      if(!e.length) return; const u=e.reduce((m,x)=>x.d>m.d?x:m,e[0]); r.push(Object.assign({},o,{prezzo:u.p,data:u.d,forn:u.f})); } else r.push(o); });
+  const cmp={nome:(a,b)=>a.desc.localeCompare(b.desc,"it",{sensitivity:"base"}),prezzo:(a,b)=>a.prezzo-b.prezzo,data:(a,b)=>String(a.data).localeCompare(String(b.data)),forn:(a,b)=>String(a.forn||"").localeCompare(String(b.forn||""),"it",{sensitivity:"base"}),cat:(a,b)=>a.c.localeCompare(b.c,"it")}[ORD];
   r.sort((a,b)=>(cmp(a,b)||a.desc.localeCompare(b.desc,"it"))*ODIR);
   const tot=r.length; r=r.slice(0,300);
   document.getElementById("acqRows").innerHTML=r.map(o=>`<div class="acq">
-      <button class="tp" data-tk="${esc(o.k)}" title="${o.t==="mat"?"Materiale: clicca per segnarlo come servizio":"Servizio: clicca per segnarlo come materiale"}">${o.t==="mat"?"🧱":"🛠"}</button>
+      <button class="tp" data-tk="${esc(o.k)}" title="${TIPO_ACQ[o.t][1]}${o.t==="varie"?"":": clicca per cambiare tipo"}">${TIPO_ACQ[o.t][0]}</button>
       <div class="d">${esc(o.desc)}${(o.alias||[]).length?`<small title="${esc(o.alias.join("\n"))}">anche come: ${esc(o.alias.slice(0,2).join(" · "))}${o.alias.length>2?" e altre "+(o.alias.length-2):""}</small>`:""}</div>
+      <div class="c">${esc(o.c)}</div>
       <div class="p">${eur2.format(o.prezzo)} <small>${esc(o.um)}</small></div>
       <div class="w">${dataIt(o.data)}</div><div class="f">${esc(o.forn||"")}</div></div>`).join("")
-    +(tot>300?`<p class="more">Ne vedi 300 su ${int0.format(tot)}: scrivi nella ricerca per trovare gli altri.</p>`:"")
+    +(tot>300?`<p class="more">Ne vedi 300 su ${int0.format(tot)}: usa i filtri per trovare gli altri.</p>`:"")
     +(!tot?`<p class="more">Niente trovato con questi filtri.</p>`:"");
 }
 
@@ -2659,7 +2740,7 @@ function evid(t,q){ const w=q.trim().split(/\s+/).filter(Boolean).map(x=>x.repla
 function acqCerca(q,tipo){
   q=q.toLowerCase().trim(); if(q.length<2) return [];
   const w=q.split(/\s+/);
-  return Object.entries(S.acquisti).filter(([k,o])=>{ if(tipo&&tipoAcq(k,o)!==tipo) return false; const d=o.desc.toLowerCase(); return w.every(x=>d.includes(x)); })
+  return Object.entries(S.acquisti).filter(([k,o])=>{ const tk=tipoAcq(k,o); if(tk==="varie"||(tipo&&tk!==tipo)) return false; const d=o.desc.toLowerCase(); return w.every(x=>d.includes(x)); })
     .sort((a,b)=>{ const as=a[1].desc.toLowerCase().startsWith(q)?0:1, bs=b[1].desc.toLowerCase().startsWith(q)?0:1; return as-bs||b[1].n-a[1].n; }).slice(0,8)
     .map(([k,o])=>({lab:o.desc,info:`${tipoAcq(k,o)==="serv"?"🛠":"🧱"} ${eur2.format(o.prezzo)} ${o.um} · ${dataIt(o.data)}`,val:o.desc}));
 }
@@ -3865,9 +3946,10 @@ document.getElementById("exNo").onclick=()=>{ annulla(); exD.close(); toast("Mod
 document.getElementById("exStay").onclick=()=>{ EXIT_DOPO=null; exD.close(); };
 document.getElementById("saveBtn").onclick=()=>salvaTutto();
 // ----- menu a tendina (ordina e filtri) e gomma -----
+function allineaMenu(m){ if(!m||m.hidden) return; m.style.left=""; m.style.right=""; const r=m.getBoundingClientRect(); if(r.right>document.documentElement.clientWidth-8){ m.style.left="auto"; m.style.right="0"; } }
 function chiudiMenu(tranne){ document.querySelectorAll(".dd-menu").forEach(m=>{ if(m!==tranne) m.hidden=true; }); }
 [["fPrezBtn","fPrezMenu"],["fValBtn","fValMenu"]].forEach(([b,m])=>{ const bb=document.getElementById(b), mm=document.getElementById(m);
-  bb.onclick=e=>{ e.stopPropagation(); const apri=mm.hidden; chiudiMenu(); mm.hidden=!apri; if(apri){ const t=document.querySelector(".tip"); if(t) t.hidden=true; } }; mm.addEventListener("click",e=>e.stopPropagation()); });
+  bb.onclick=e=>{ e.stopPropagation(); const apri=mm.hidden; chiudiMenu(); mm.hidden=!apri; allineaMenu(mm); if(apri){ const t=document.querySelector(".tip"); if(t) t.hidden=true; } }; mm.addEventListener("click",e=>e.stopPropagation()); });
 document.addEventListener("click",()=>chiudiMenu()); document.addEventListener("keydown",e=>{ if(e.key==="Escape") chiudiMenu(); });
 document.querySelectorAll("[data-pord]").forEach(b=>b.onclick=()=>{ if(REORD) setReord(false); PORD=b.dataset.pord; chiudiMenu(); renderPrev(); });
 document.querySelectorAll("[data-fprez]").forEach(b=>b.onclick=()=>{ if(REORD) setReord(false); const k=b.dataset.fprez; FSET.has(k)?FSET.delete(k):FSET.add(k); if(FSET.size===4) FSET.clear(); renderPrev(); });
