@@ -1235,6 +1235,21 @@ details.aq[open] .chev{ transform:rotate(-135deg); margin-top:4px; }
 .aq-st{ padding:4px 16px 10px; } .aq-sth{ margin:6px 0 4px; font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft); }
 .aq-sr{ padding:5px 0; border-top:1px solid var(--line); } .aq-sr .d{ font-size:15px; color:var(--ink-soft); }
 @media (max-width:760px){ :root{ --acols:minmax(0,1fr) auto 24px; } .acq-head.aqg{ display:none !important; } .aqg>.tp,.aqg>.c,.aqg>.w,.aqg>.f{ display:none; } }
+/* v1.36 */
+.sugg .sg{ display:grid !important; grid-template-columns:minmax(0,1fr) 110px 170px; gap:12px; align-items:center; }
+.sugg .sg .sg-n{ min-width:0; } .sugg .sg .sg-d,.sugg .sg .sg-p{ white-space:nowrap; text-align:right; overflow:hidden; text-overflow:ellipsis; }
+#secList .rw.g[data-rid]{ align-items:start !important; padding-top:6px !important; padding-bottom:4px !important; }
+#secList .rw.g[data-rid]>.v{ margin-top:4px; } #secList .rw.g[data-rid]>.v.pc,#secList .rw.g[data-rid]>.v.pm{ margin-top:0; line-height:38px; }
+#secList .rw.g[data-rid]>.ti-btn{ margin-top:1px; }
+.nm-cell,.cu-cell{ display:flex; flex-direction:column; min-width:0; }
+.rw-sub{ display:block; height:16px; line-height:16px; margin-top:3px; font-size:12.5px; color:var(--ink-soft); opacity:.85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cu-cell .rw-sub{ text-align:right; overflow:visible; width:max-content; max-width:none; align-self:flex-end; }
+.sugg{ min-width:min(600px,calc(100vw - 32px)); }
+.pl-s,.pl-cols>span:nth-child(2){ text-align:center; }
+.pl-cols,.pl-row{ grid-template-columns:minmax(0,1fr) 140px 140px 160px !important; }
+.pl-row{ cursor:pointer; } .pl-row:focus-visible{ outline:3px solid var(--tape); outline-offset:2px; }
+.pl-stato{ height:38px; font-size:16px; padding:0 8px; border:2px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); cursor:pointer; }
+.pl-row.chiuso{ opacity:.5; filter:grayscale(1); } .pl-row.chiuso:hover{ opacity:.75; }
 </style>
 </head>
 <body>
@@ -1339,7 +1354,7 @@ details.aq[open] .chev{ transform:rotate(-135deg); margin-top:4px; }
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl" id="bandLogo"></div>
-    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.35</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.36</p></div>
     <div class="hr"><div class="um">
       <button class="um-btn" id="umBtn" type="button" aria-haspopup="true" aria-label="Il mio account"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg><span class="um-car">▾</span></button>
       <div class="dd-menu um-menu" id="umMenu" hidden role="menu"><p class="dd-h" id="umMail"></p>
@@ -1533,7 +1548,7 @@ details.aq[open] .chev{ transform:rotate(-135deg); margin-top:4px; }
   <section id="prevList" hidden>
     <div class="pl-head"><button class="btn ghost" data-pback="menu">‹ Indietro</button><h2>I tuoi preventivi</h2>
       <div class="inwrap pl-cerca"><input id="plCerca" placeholder="Cerca per titolo, cliente o indirizzo…" autocomplete="off"><button class="mic" type="button" data-mic-for="plCerca" aria-label="Detta">MIC</button></div></div>
-    <div class="pl-cols"><span>Preventivo</span><span>Data</span><span>Totale</span></div>
+    <div class="pl-cols"><span>Preventivo</span><span>Stato</span><span>Data</span><span>Totale</span></div>
     <div id="plRows"></div>
   </section>
   <section id="prevEd" hidden>
@@ -2220,6 +2235,7 @@ function catAuto(desc,tipo){ const n=normDesc(desc); const key=n+"|"+tipo; if(CA
   let c=(CAT_REGOLE.find(([,re])=>re.test(n))||[])[0]; if(!c) c=tipo==="serv"?"Lavori e servizi di terzi":"Altri materiali"; CAT_MEMO.set(key,c); return c; }
 const catAcq=(k,o)=>(S.acqCat&&S.acqCat[k])||catAuto(o.desc,S.acqTipo[k]||o.tipo||"mat");
 const CAT_SERV=new Set(["Noli e trasporti","Smaltimento rifiuti","Lavori e servizi di terzi"]);
+const umBreve=u=>{ u=String(u||"").trim(); if(/corpo/i.test(u)) return "a corpo"; u=u.replace(/^\/\s*/,"").replace(/^(al|allo|alla|all'|ai|agli|alle|a|per)\s+/i,"").replace(/^all'/i,""); return u?"/"+u:""; };
 const tipoAcq=(k,o)=>{ if(S.acqTipo[k]) return S.acqTipo[k]; const c=catAcq(k,o); return CAT_VARIE.has(c)?"varie":CAT_SERV.has(c)?"serv":(o.tipo||"mat"); };
 const TIPO_ACQ={mat:["🧱","Materiali"],serv:["🛠️","Servizi"],varie:["🧾","Varie"]};
 document.getElementById("acqGomma").onclick=()=>{ chiudiMenu(); afChiudi(); Object.keys(AF).forEach(k=>AF[k]=null); ACQ_AP.clear(); ORD="nome"; ODIR=1; renderAcq(); };
@@ -2467,12 +2483,17 @@ document.querySelectorAll("[data-pback]").forEach(b=>b.onclick=()=>{ const v=b.d
 document.getElementById("plCerca").oninput=()=>renderLista();
 function renderLista(){
   const q=(document.getElementById("plCerca").value||"").toLowerCase().trim();
-  const l=[...S.preventivi].filter(p=>!q||[p.titolo,p.indirizzo,p.cliente].join(" ").toLowerCase().includes(q)).sort((a,b)=>String(b.data||"").localeCompare(String(a.data||"")));
-  document.getElementById("plRows").innerHTML=l.map(p=>`<button class="pl-row" data-pid="${p.id}">
+  const ch=p=>p.stato==="chiuso"?1:0; // prima gli aperti, poi i chiusi
+  const l=[...S.preventivi].filter(p=>!q||[p.titolo,p.indirizzo,p.cliente].join(" ").toLowerCase().includes(q)).sort((a,b)=>ch(a)-ch(b)||String(b.data||"").localeCompare(String(a.data||"")));
+  document.getElementById("plRows").innerHTML=l.map(p=>`<div class="pl-row ${ch(p)?"chiuso":""}" data-pid="${p.id}" role="button" tabindex="0">
       <span class="pl-t">${esc(p.titolo||"Senza titolo")}<small>${esc([p.cliente,p.indirizzo].filter(Boolean).join(" · "))}</small></span>
-      <span class="pl-d">${dataIt(p.data)}</span><span class="pl-i">${eur0.format(pImp(p))}</span></button>`).join("")||'<p class="more">Nessun preventivo trovato.</p>';
+      <span class="pl-s"><select class="pl-stato" data-st="${p.id}" aria-label="Stato del preventivo"><option value="aperto" ${ch(p)?"":"selected"}>Aperto</option><option value="chiuso" ${ch(p)?"selected":""}>Chiuso</option></select></span>
+      <span class="pl-d">${dataIt(p.data)}</span><span class="pl-i">${eur0.format(pImp(p))}</span></div>`).join("")||'<p class="more">Nessun preventivo trovato.</p>';
 }
-document.getElementById("plRows").onclick=e=>{ const b=e.target.closest("[data-pid]"); if(!b) return; S.prevCur=b.dataset.pid; APERTE.clear(); TBOX.clear(); vista("ed"); };
+document.getElementById("plRows").onclick=e=>{ if(e.target.closest(".pl-s")) return; const b=e.target.closest("[data-pid]"); if(!b) return; S.prevCur=b.dataset.pid; APERTE.clear(); TBOX.clear(); vista("ed"); };
+document.getElementById("plRows").addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.matches(".pl-row")){ e.preventDefault(); e.target.click(); } });
+document.getElementById("plRows").addEventListener("change",e=>{ const s=e.target.closest("[data-st]"); if(!s) return; const p=S.preventivi.find(x=>x.id===s.dataset.st); if(!p) return;
+  p.stato=s.value; save(); renderLista(); toast(s.value==="chiuso"?"Preventivo chiuso":"Preventivo riaperto"); });
 
 // ----- disegno del preventivo -----
 function renderPrev(){
@@ -2546,10 +2567,10 @@ function rigaHtml(r){
   const pv=forzato(r)?r.p:(r.snap?fmtN(r.snap.prezzo,2):"");
   return `<div class="rw g" data-rid="${r.id}">
     <button class="ti ti-btn" type="button" data-act="tipo" title="${TIPO[r.tipo]}: clicca per cambiare tipo" aria-label="Tipo: ${TIPO[r.tipo]}, cambia">${ICO[r.tipo]}</button>
-    <span class="nome-wrap"><input data-ed="nome" id="nm_${r.id}" value="${esc(r.nome)}" autocomplete="off" placeholder="${r.tipo==="ore"?"Ore di lavoro":r.tipo==="mat"?"Cerca tra i materiali…":r.tipo==="serv"?"Cerca tra i servizi…":"Scrivi o cerca…"}" aria-label="Elemento"></span>
+    <span class="nm-cell"><span class="nome-wrap"><input data-ed="nome" id="nm_${r.id}" value="${esc(r.nome)}" autocomplete="off" placeholder="${r.tipo==="ore"?"Ore di lavoro":r.tipo==="mat"?"Cerca tra i materiali…":r.tipo==="serv"?"Cerca tra i servizi…":"Scrivi o cerca…"}" aria-label="Elemento"></span><small class="rw-sub" data-rsubn="${r.id}"></small></span>
     ${umSelect(r.um)}
     <input data-ed="q" class="num" inputmode="decimal" value="${esc(r.q)}" placeholder="0" aria-label="Quantità">
-    <input data-ed="p" class="num" inputmode="decimal" value="${esc(pv)}" placeholder="0" aria-label="Costo unitario">
+    <span class="cu-cell"><input data-ed="p" class="num" inputmode="decimal" value="${esc(pv)}" placeholder="0" aria-label="Costo unitario"><small class="rw-sub" data-rsubp="${r.id}"></small></span>
     <span class="v cs" data-rimp="${r.id}"></span><span class="v pc" data-rpc="${r.id}"></span><span class="v sme" data-rme="${r.id}"></span><span class="v pm" data-rmp="${r.id}"></span><span class="v pr" data-rpr="${r.id}"></span>
     <button class="rb dup" data-act="dupRiga" data-tip-t="Duplica" data-tip-d="Crea subito sotto una copia identica di questo elemento.">📑</button>
     <button class="rb del" data-act="delRiga" data-tip-t="Elimina" data-tip-d="Toglie questo elemento dalla lavorazione.">${BIN}</button><span></span>
@@ -2598,6 +2619,8 @@ function aggiornaNumeri(){
     const qu=quotaOf(p,s); [["qmp",pcf(0)],["qme",eur0.format(0)],["qpr",eur0.format(qu)]].forEach(([k2,v])=>{ const el=q(`[data-${k2}="${s.id}"]`); if(el) el.textContent=v; });
     s.righe.forEach(r=>{ const a=q(`[data-rimp="${r.id}"]`); if(a) a.textContent=eur0.format(rImp(r));
       const rp=q(`[data-rpc="${r.id}"]`); if(rp) rp.textContent=pcf(isCosto(r)&&cs>0?rImp(r)/cs:0);
+      { const sn=q(`[data-rsubn="${r.id}"]`), sp=q(`[data-rsubp="${r.id}"]`), u=(r.tipo==="mat"||r.tipo==="serv")?ultimo(r.nome):null; // ultimo acquisto agganciato
+        if(sn) sn.textContent=u&&u.data?"ultimo acq. "+dataIt(u.data):""; if(sp) sp.textContent=u?`${eur2.format(u.prezzo)} ${umBreve(u.um)}`:""; }
       const c=rImp(r), costo=isCosto(r), pr=costo?c*f:c, me=costo?(r.tipo==="ore"?pr:c*(f-1)):null;
       const e1=q(`[data-rmp="${r.id}"]`); if(e1) e1.textContent=pcf(costo&&pr>0?me/pr:0);
       const e2=q(`[data-rme="${r.id}"]`); if(e2) e2.textContent=eur0.format(costo?me:0);
@@ -2783,12 +2806,12 @@ function acqCerca(q,tipo){
   const w=q.split(/\s+/);
   return Object.entries(S.acquisti).filter(([k,o])=>{ const tk=tipoAcq(k,o); if(tk==="varie"||(tipo&&tk!==tipo)) return false; const d=o.desc.toLowerCase(); return w.every(x=>d.includes(x)); })
     .sort((a,b)=>{ const as=a[1].desc.toLowerCase().startsWith(q)?0:1, bs=b[1].desc.toLowerCase().startsWith(q)?0:1; return as-bs||b[1].n-a[1].n; }).slice(0,8)
-    .map(([k,o])=>({lab:o.desc,info:`${tipoAcq(k,o)==="serv"?"🛠":"🧱"} ${eur2.format(o.prezzo)} ${o.um} · ${dataIt(o.data)}`,val:o.desc}));
+    .map(([k,o])=>({lab:o.desc,c2:dataIt(o.data),c3:`${eur2.format(o.prezzo)} ${umBreve(o.um)}`,val:o.desc}));
 }
 function sugMostra(inp,items,onPick){
   SUG.input=inp; SUG.items=items; SUG.sel=items.length?0:-1; SUG.pick=onPick;
   if(!items.length){ SUG.box.hidden=true; return; }
-  SUG.box.innerHTML=items.map((o,i)=>`<div class="sg ${i===SUG.sel?"on":""}" data-si="${i}" role="option"><span>${o.html||evid(o.lab,inp.value)}</span><small>${esc(o.info||"")}</small></div>`).join("");
+  SUG.box.innerHTML=items.map((o,i)=>`<div class="sg ${i===SUG.sel?"on":""}" data-si="${i}" role="option"><span class="sg-n">${o.html||evid(o.lab,inp.value)}</span>${o.c2!==undefined||o.c3!==undefined?`<small class="sg-d">${esc(o.c2||"")}</small><small class="sg-p">${esc(o.c3||"")}</small>`:`<small class="sg-d"></small><small class="sg-p">${esc(o.info||"")}</small>`}</div>`).join("");
   const r=inp.getBoundingClientRect(), inDlg=inp.closest("dialog");
   if(inp.id==="lavNome"){ const host=document.getElementById("lavSugHost"); if(SUG.box.parentElement!==host) host.appendChild(SUG.box); SUG.box.style.cssText=""; SUG.box.hidden=false; return; }
   if(inDlg&&SUG.box.parentElement!==inDlg) inDlg.appendChild(SUG.box); else if(!inDlg&&SUG.box.parentElement!==document.body) document.body.appendChild(SUG.box);
@@ -2827,8 +2850,8 @@ function lavSugg(q){
   const w=ql.split(/\s+/);
   const st=w.map(x=>x.length>4?x.slice(0,-1):x);
   const prev=lavoriNoti().filter(o=>st.every(x=>o.titolo.toLowerCase().includes(x))).slice(0,6)
-    .map(o=>({lab:o.titolo,info:"📋 "+(o.prev||"preventivo")+(o.data?" · "+dataIt(o.data):""),val:o.titolo,src:"prev",o}));
-  const rer=rerCerca(ql,8).map(c=>({html:evid(rerBreve(c).slice(0,140),q),lab:rerBreve(c),info:"📖 "+c+" · "+eur2.format(rerPrezzo(c,annoP(cur())))+" /"+RER.L[c].u,val:c,src:"rer"}));
+    .map(o=>({lab:o.titolo,c2:o.data?dataIt(o.data):"",c3:"📋 "+(o.prev||"preventivo"),val:o.titolo,src:"prev",o}));
+  const rer=rerCerca(ql,8).map(c=>({html:evid(rerBreve(c).slice(0,140),q),lab:rerBreve(c),c2:"📖 "+c,c3:eur2.format(rerPrezzo(c,annoP(cur())))+" /"+RER.L[c].u,val:c,src:"rer"}));
   return [...prev,...rer];
 }
 function apriNuovaLav(){
