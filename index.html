@@ -1170,6 +1170,22 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
 .adm-fic{ display:block; margin-top:6px; font-size:13px; font-weight:700; padding:4px 10px; border-radius:8px; border:1.5px dashed var(--line); background:transparent; color:var(--ink-soft); cursor:pointer; }
 .adm-fic.on{ border-style:solid; border-color:var(--ok,#1E9E5A); color:var(--ok,#1E9E5A); } .adm-fic.err{ border-color:#D62828; color:#D62828; }
 .acq .d small{ font-style:italic; }
+/* v1.32: Acquisti come i preventivi: tutti i comandi in alto, intestazioni ordinabili */
+#panelAcq{ max-width:var(--wmax) !important; margin-left:auto !important; margin-right:auto !important; }
+.topbar .acq-cerca{ flex:6 1 260px; display:flex; height:var(--hb); border:2px solid var(--line); border-radius:10px; background:var(--surface); overflow:hidden; }
+.topbar .acq-cerca input{ flex:1; min-width:0; border:0; background:transparent; padding:0 12px; font-size:17px; color:var(--ink); }
+.topbar .acq-cerca input:focus{ outline:none; } .topbar .acq-cerca:focus-within{ border-color:var(--tape); }
+.topbar .acq-cerca .mic{ height:100%; border:0; border-left:2px solid var(--line); border-radius:0; }
+#acqTb .ed-sep{ flex:0 0 14px !important; min-width:14px; }
+#acqZip{ cursor:pointer; } #dubBtn .cnt{ position:absolute; top:-7px; right:-7px; background:#D62828; color:#fff; font-size:12px; border-radius:10px; padding:2px 6px; line-height:1.1; }
+#acqFic.ko{ border-color:#D62828 !important; } #acqFic.gira{ animation:gira 1.2s linear infinite; } @keyframes gira{ to{ transform:rotate(360deg); } }
+.acq-bar2 .fic-stato{ margin:0 0 6px; }
+.acq-bar2 .acq-head{ max-width:var(--wmax); margin:0 auto; box-sizing:border-box; padding:0 38px 6px !important; }
+.acq-head,.acq{ grid-template-columns:44px minmax(0,1fr) 170px 140px 240px !important; }
+.acq-head [data-asort]{ cursor:pointer; user-select:none; } .acq-head [data-asort]:hover{ text-decoration:underline; }
+.acq-head .asc::after{ content:" ▲"; font-size:10px; } .acq-head .desc::after{ content:" ▼"; font-size:10px; }
+.acq .f{ font-size:15px; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media (max-width:760px){ .acq-head{ display:none !important; } .acq{ grid-template-columns:44px 1fr auto !important; } .acq .w,.acq .f{ grid-column:2/-1; } }
 </style>
 </head>
 <body>
@@ -1274,7 +1290,7 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl" id="bandLogo"></div>
-    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.31</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.32</p></div>
     <div class="hr"><div class="um">
       <button class="um-btn" id="umBtn" type="button" aria-haspopup="true" aria-label="Il mio account"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg><span class="um-car">▾</span></button>
       <div class="dd-menu um-menu" id="umMenu" hidden role="menu"><p class="dd-h" id="umMail"></p>
@@ -1329,6 +1345,25 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
     <span class="ed-sep"></span>
     <button class="btn sq gomma" id="gommaBtn" data-tip-t="Pulisci" data-tip-d="Toglie filtri e ordinamenti (torna all'ordine per numero), chiude il riordino e richiude tutte le lavorazioni." aria-label="Pulisci"><svg viewBox="0 0 26 26" width="25" height="25" aria-hidden="true"><path d="M3.5 16.5L14 6a2.2 2.2 0 0 1 3.1 0l4.4 4.4a2.2 2.2 0 0 1 0 3.1L13 22H8.6z" fill="#fff"/><path d="M3.5 16.5l5.5 5.5" stroke="#B71C1C" stroke-width="1.6"/><path d="M8.2 11.8l6 6" stroke="#F4A7A7" stroke-width="2.4"/><path d="M12 22.5h11" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
+  <div class="ed-tools" id="acqTb" hidden>
+    <span class="ed-sep"></span>
+    <span class="save-slot" id="saveSlotAcq"></span>
+    <span class="ed-sep"></span>
+    <button class="btn sq ghost" id="acqFic" data-tip-t="Aggiorna da Fatture in Cloud" data-tip-d="" aria-label="Aggiorna da Fatture in Cloud">🔄</button>
+    <label class="btn sq ghost" id="acqZip" data-tip-t="Importa zip XML" data-tip-d="Carica lo zip (o i file XML) delle fatture elettroniche: serve per chi non usa Fatture in Cloud." aria-label="Importa zip XML">📥<input type="file" id="fatFile" accept=".zip,.xml,.p7m" multiple hidden></label>
+    <button class="btn sq ghost" id="dubBtn" hidden data-tip-t="Descrizioni da controllare" data-tip-d="Descrizioni nuove che assomigliano ad articoli che hai già: dimmi se sono lo stesso articolo." aria-label="Descrizioni da controllare">⚠️<span class="cnt" id="dubCnt"></span></button>
+    <span class="ed-sep"></span>
+    <div class="acq-cerca"><input id="acqCerca" placeholder="Cerca un prodotto o un fornitore…" autocomplete="off" aria-label="Cerca"><button class="mic" type="button" data-mic-for="acqCerca" aria-label="Detta">MIC</button></div>
+    <span class="ed-sep"></span>
+    <div class="dd"><button class="btn sq ghost" id="acqTipoBtn" aria-haspopup="true" data-tip-t="Materiali o servizi" data-tip-d="Mostra solo i materiali o solo i servizi." aria-label="Materiali o servizi"><svg viewBox="0 0 26 26" width="24" height="24" aria-hidden="true"><path d="M3 5h20l-7.5 9v6.5l-5 2.5v-9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button>
+      <div class="dd-menu" id="acqTipoMenu" hidden role="menu"><p class="dd-h">Tipo</p>
+        <button class="dd-i" data-afall role="menuitemcheckbox"><span class="dd-ck" aria-hidden="true"></span><span class="dd-ic"></span><span>Seleziona tutto</span></button>
+        <button class="dd-i" data-atipo="mat" role="menuitemcheckbox"><span class="dd-ck" aria-hidden="true"></span><span class="dd-ic">🧱</span><span>Materiali</span></button>
+        <button class="dd-i" data-atipo="serv" role="menuitemcheckbox"><span class="dd-ck" aria-hidden="true"></span><span class="dd-ic">🛠️</span><span>Servizi</span></button>
+      </div></div>
+    <span class="ed-sep"></span>
+    <button class="btn sq gomma" id="acqGomma" data-tip-t="Pulisci" data-tip-d="Toglie ricerca, filtri e ordinamenti." aria-label="Pulisci"><svg viewBox="0 0 26 26" width="25" height="25" aria-hidden="true"><path d="M3.5 16.5L14 6a2.2 2.2 0 0 1 3.1 0l4.4 4.4a2.2 2.2 0 0 1 0 3.1L13 22H8.6z" fill="#fff"/><path d="M3.5 16.5l5.5 5.5" stroke="#B71C1C" stroke-width="1.6"/><path d="M8.2 11.8l6 6" stroke="#F4A7A7" stroke-width="2.4"/><path d="M12 22.5h11" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
   <div class="ed-tools" id="costiTools" hidden>
     <button class="btn sq ghost hist" id="hcUndo" data-tip-t="Indietro" data-tip-d="Annulla l'ultima modifica (Ctrl+Z)." aria-label="Indietro" disabled>↶</button>
     <button class="btn sq ghost hist" id="hcRedo" data-tip-t="Avanti" data-tip-d="Rifà la modifica che hai annullato (Ctrl+Y)." aria-label="Avanti" disabled>↷</button>
@@ -1337,6 +1372,10 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
   <span class="tb-fill"></span>
   <span class="save-state" id="saveState" role="status"></span>
   <button class="btn sq save-btn" id="saveBtn" data-tip-t="Salva" data-tip-d="Salva le modifiche nel tuo account (Ctrl+S). Se esci senza salvare, il programma te lo chiede." aria-label="Salva">💾</button>
+</div>
+<div class="bar2 acq-bar2" id="acqBar2" hidden>
+  <p class="fic-stato" id="ficStato" role="status" hidden></p>
+  <div class="acq-head"><span></span><span data-asort="nome">Prodotto o servizio</span><span data-asort="prezzo">Ultimo prezzo</span><span data-asort="data">Ultimo acquisto</span><span data-asort="forn">Fornitore</span></div>
 </div>
 <div class="bar2" id="prevBar2" hidden>
   <div class="stat-bar" id="statBar">
@@ -1426,28 +1465,10 @@ main.home{ max-width:1180px !important; padding-top:36px !important; } .home-big
   <section class="step card">
     <div class="card-head">
       <h2>Acquisti</h2>
-      <label class="btn ghost file-btn" title="Zip o file XML delle fatture elettroniche, da qualsiasi gestionale">Importa zip XML<input type="file" id="fatFile" accept=".zip,.xml,.p7m" multiple hidden></label>
     </div>
-    <div class="fic-box" id="ficBox"></div>
-    <p class="fic-stato" id="ficStato" role="status" hidden></p>
-    <div class="dub-bar" id="dubBar" hidden><span>⚠️ <b id="dubTxt"></b>. Dimmi se sono lo stesso articolo, così i prezzi si aggiornano nel posto giusto.</span><button class="btn primary" id="dubBtn">Controlla</button></div>
     <p class="card-sub" id="acqInfo"></p>
     <div class="msg" id="fatMsg" role="status"></div>
-    <div id="acqTools" hidden>
-      <div class="acq-tools">
-        <div class="seg" role="group" aria-label="Tipo">
-          <button type="button" data-atipo="tutti" aria-pressed="true">Tutti</button>
-          <button type="button" data-atipo="mat" aria-pressed="false">🧱 Materiali</button>
-          <button type="button" data-atipo="serv" aria-pressed="false">🛠 Servizi</button>
-        </div>
-        <div class="inwrap grow"><input id="acqCerca" placeholder="Cerca un prodotto o un fornitore…" autocomplete="off"><button class="mic" type="button" data-mic-for="acqCerca" aria-label="Detta">MIC</button></div>
-        <div class="seg" role="group" aria-label="Ordina">
-          <button type="button" data-ord="nome" aria-pressed="true">A–Z</button>
-          <button type="button" data-ord="data" aria-pressed="false">Più recenti</button>
-        </div>
-        <button class="btn ghost" id="acqReset">✕ Togli filtri</button>
-      </div>
-      <div class="acq-head"><span></span><span>Prodotto o servizio</span><span>Ultimo prezzo</span><span>Ultimo acquisto</span></div>
+    <div id="acqLista">
       <div class="rows" id="acqRows"></div>
     </div>
   </section>
@@ -2055,7 +2076,7 @@ async function ponteFic(tok,dati){ let r; try{ r=await fetch(PONTE_FIC,{method:"
 async function ficLeggi(){ FIC.letto=true; if(!CL.user) return; try{ const d=await CL.db.collection("fic").doc(CL.user.uid).get(); if(d.exists){ const x=d.data(); FIC.tok=x.tok||null; FIC.az=x.az||null; FIC.nome=x.azNome||""; } }catch(e){} }
 function ficDaDoc(d){ const e=d.entity||{}; return {ced:{piva:pivaN(e.vat_number||e.tax_code||e.name||""),nome:e.name||""},ces:{piva:""},num:String(d.invoice_number||d.id),data:String(d.date||"").slice(0,10),tipo:"FIC",
   righe:(d.items_list||[]).map(i=>({desc:String(i.name||"").replace(/\s+/g," ").trim(),um:i.measure||"",q:Number(i.qty)||0,prezzo:Number(i.net_price)||0,cod:i.code||""}))}; }
-function ficStato(t){ FIC.stato=t; const el=document.getElementById("ficStato"); if(el){ el.textContent=t; el.hidden=!t; } }
+function ficStato(t){ FIC.stato=t; const el=document.getElementById("ficStato"); if(el){ el.textContent=t; el.hidden=!t; } setTimeout(misuraBarra,0); }
 async function ficAggiorna(manuale){
   if(FIC.run) return; if(!FIC.letto) await ficLeggi(); if(!FIC.tok){ if(manuale) toast("Fatture in Cloud non è collegato"); return; }
   FIC.run=true; renderFic(); const daZero=!S.ficUlt; ficStato(daZero?"Scarico le fatture da Fatture in Cloud…":"Cerco fatture nuove su Fatture in Cloud…");
@@ -2081,43 +2102,51 @@ async function ficAggiorna(manuale){
   finally{ FIC.run=false; renderFic(); if(!document.getElementById("panelAcq").hidden) renderAcq(); }
 }
 async function ficAvvio(){ await ficLeggi(); renderFic(); if(FIC.tok&&Date.now()-(S.ficAgg||0)>12*36e5) ficAggiorna(false); }
-function renderFic(){ const el=document.getElementById("ficBox"); if(!el) return;
-  if(FIC.tok){ const quando=S.ficAgg?new Date(S.ficAgg):null, oggi=quando&&quando.toDateString()===new Date().toDateString();
-    el.className="fic-box "+(S.ficErr&&S.ficErr!=="rete"?"err":"ok");
-    el.innerHTML=S.ficErr&&S.ficErr!=="rete"?`<span>⚠️ Il collegamento con <b>Fatture in Cloud</b> non funziona più (token revocato o permessi cambiati): chiedi all'amministratore di ricollegarlo.</span>`
-      :`<span>🔗 Collegato a <b>Fatture in Cloud</b>${FIC.nome?" ("+esc(FIC.nome)+")":""}${quando?` · aggiornato ${oggi?"oggi alle "+quando.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"il "+quando.toLocaleDateString("it-IT")}`:""}. Le fatture nuove arrivano da sole quando apri l'app.</span>
-        <button class="btn ghost" id="ficAgg" ${FIC.run?"disabled":""}>${FIC.run?"Aggiorno…":"↻ Aggiorna ora"}</button>`;
-    const b=document.getElementById("ficAgg"); if(b) b.onclick=()=>ficAggiorna(true); }
-  else { el.className="fic-box"; el.innerHTML=`<span>Con <b>Fatture in Cloud</b> le fatture di acquisto possono arrivare da sole: chiedi all'amministratore di collegare il tuo account. Con altri gestionali, per ora, il collegamento automatico non c'è: carica qui lo zip delle fatture elettroniche (XML).</span>`; }
+function renderFic(){ const b=document.getElementById("acqFic"); if(!b) return;
+  const quando=S.ficAgg?new Date(S.ficAgg):null, oggi=quando&&quando.toDateString()===new Date().toDateString();
+  const q=quando?(oggi?"oggi alle "+quando.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"il "+quando.toLocaleDateString("it-IT")):"";
+  const rotto=FIC.tok&&S.ficErr&&S.ficErr!=="rete";
+  b.disabled=!FIC.tok||FIC.run; b.classList.toggle("gira",FIC.run); b.classList.toggle("ko",!!rotto); b.textContent=rotto?"⚠️":"🔄";
+  b.dataset.tipT=!FIC.tok?"Fatture in Cloud non collegato":rotto?"Collegamento da rifare":"Aggiorna da Fatture in Cloud";
+  b.dataset.tipD=!FIC.tok?"Con Fatture in Cloud le fatture di acquisto arrivano da sole: chiedi all'amministratore di collegare il tuo account. Con altri gestionali usa «Importa zip XML».":
+    rotto?"Il collegamento con Fatture in Cloud non funziona più (token revocato o permessi cambiati): chiedi all'amministratore di ricollegarlo.":
+    `Collegato${FIC.nome?" a «"+FIC.nome+"»":""}${q?", aggiornato "+q:""}. Le fatture nuove arrivano da sole quando apri l'app: premi per controllare subito.`;
   ficStato(FIC.stato); }
-let ORD="nome", ATIPO="tutti";
+let ORD="nome", ODIR=1, ATIPO=new Set();
 S.acqTipo=S.acqTipo||{};
 const tipoAcq=(k,o)=>S.acqTipo[k]||o.tipo||"mat";
-document.querySelectorAll("[data-atipo]").forEach(b=>b.onclick=()=>{ ATIPO=b.dataset.atipo; document.querySelectorAll("[data-atipo]").forEach(x=>x.setAttribute("aria-pressed",x===b)); renderAcq(); });
-document.getElementById("acqReset").onclick=()=>{ ATIPO="tutti"; ORD="nome"; document.getElementById("acqCerca").value="";
-  document.querySelectorAll("[data-atipo]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.atipo==="tutti"));
-  document.querySelectorAll("[data-ord]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ord==="nome")); renderAcq(); };
+document.querySelectorAll("[data-atipo]").forEach(b=>b.onclick=()=>{ const k=b.dataset.atipo; ATIPO.has(k)?ATIPO.delete(k):ATIPO.add(k); if(ATIPO.size===2) ATIPO.clear(); renderAcq(); });
+document.querySelector("[data-afall]").onclick=()=>{ ATIPO.clear(); renderAcq(); };
+document.getElementById("acqTipoBtn").onclick=e=>{ e.stopPropagation(); const m=document.getElementById("acqTipoMenu"), apri=m.hidden; chiudiMenu(); m.hidden=!apri; };
+document.getElementById("acqTipoMenu").addEventListener("click",e=>e.stopPropagation());
+document.getElementById("acqGomma").onclick=()=>{ chiudiMenu(); ATIPO.clear(); ORD="nome"; ODIR=1; document.getElementById("acqCerca").value=""; renderAcq(); };
+document.querySelector("#acqBar2 .acq-head").addEventListener("click",e=>{ const t=e.target.closest("[data-asort]"); if(!t) return; const k=t.dataset.asort;
+  if(ORD===k) ODIR=-ODIR; else { ORD=k; ODIR=k==="data"?-1:1; } renderAcq(); });
+document.getElementById("acqFic").onclick=()=>{ if(FIC.tok) ficAggiorna(true); };
 document.getElementById("acqRows").addEventListener("click",e=>{ const b=e.target.closest("[data-tk]"); if(!b) return; const k=b.dataset.tk, o=S.acquisti[k]; if(!o) return;
   S.acqTipo[k]=tipoAcq(k,o)==="mat"?"serv":"mat"; save(); renderAcq(); });
-document.querySelectorAll("[data-ord]").forEach(b=>b.onclick=()=>{ ORD=b.dataset.ord; document.querySelectorAll("[data-ord]").forEach(x=>x.setAttribute("aria-pressed",x===b)); renderAcq(); });
 document.getElementById("acqCerca").oninput=()=>renderAcq();
 function renderAcq(){
   const lista=Object.entries(S.acquisti).map(([k,o])=>Object.assign({k,t:tipoAcq(k,o)},o));
-  renderFic(); { const nd=dubbiAperti().length, b=document.getElementById("dubBar"); b.hidden=!nd; document.getElementById("dubTxt").textContent=nd===1?"1 descrizione nuova assomiglia a un articolo che hai già":`${nd} descrizioni nuove assomigliano ad articoli che hai già`; }
-  document.getElementById("acqTools").hidden=!lista.length;
+  renderFic(); { const nd=dubbiAperti().length, b=document.getElementById("dubBtn"); b.hidden=!nd; document.getElementById("dubCnt").textContent=nd||"";
+    b.dataset.tipD=nd===1?"1 descrizione nuova assomiglia a un articolo che hai già: dimmi se è lo stesso.":`${nd} descrizioni nuove assomigliano ad articoli che hai già: dimmi se sono gli stessi articoli.`; }
+  document.getElementById("acqTipoBtn").classList.toggle("on",ATIPO.size>0);
+  document.querySelectorAll("[data-atipo]").forEach(b=>b.setAttribute("aria-checked",ATIPO.has(b.dataset.atipo))); document.querySelector("[data-afall]").setAttribute("aria-checked",!ATIPO.size);
+  document.querySelectorAll("#acqBar2 [data-asort]").forEach(x=>{ x.classList.toggle("asc",x.dataset.asort===ORD&&ODIR>0); x.classList.toggle("desc",x.dataset.asort===ORD&&ODIR<0); });
   document.getElementById("acqInfo").textContent=lista.length
     ? `${int0.format(lista.length)} prodotti da ${int0.format(S.acqN)} fatture · aggiornato il ${new Date(S.acqAgg).toLocaleDateString("it-IT")}.`
     : "Ancora nessun acquisto.";
   if(!lista.length){ document.getElementById("acqRows").innerHTML=""; return; }
   const q=(document.getElementById("acqCerca").value||"").toLowerCase().trim();
-  let r=lista.filter(o=>(ATIPO==="tutti"||o.t===ATIPO)&&(!q||q.split(/\s+/).every(w=>(o.desc+" "+o.forn).toLowerCase().includes(w))));
-  r.sort(ORD==="nome"?(a,b)=>a.desc.localeCompare(b.desc,"it"):(a,b)=>b.data.localeCompare(a.data)||a.desc.localeCompare(b.desc,"it"));
+  let r=lista.filter(o=>(!ATIPO.size||ATIPO.has(o.t))&&(!q||q.split(/\s+/).every(w=>(o.desc+" "+o.forn).toLowerCase().includes(w))));
+  const cmp={nome:(a,b)=>a.desc.localeCompare(b.desc,"it",{sensitivity:"base"}),prezzo:(a,b)=>a.prezzo-b.prezzo,data:(a,b)=>String(a.data).localeCompare(String(b.data)),forn:(a,b)=>String(a.forn||"").localeCompare(String(b.forn||""),"it",{sensitivity:"base"})}[ORD];
+  r.sort((a,b)=>(cmp(a,b)||a.desc.localeCompare(b.desc,"it"))*ODIR);
   const tot=r.length; r=r.slice(0,300);
   document.getElementById("acqRows").innerHTML=r.map(o=>`<div class="acq">
       <button class="tp" data-tk="${esc(o.k)}" title="${o.t==="mat"?"Materiale: clicca per segnarlo come servizio":"Servizio: clicca per segnarlo come materiale"}">${o.t==="mat"?"🧱":"🛠"}</button>
       <div class="d">${esc(o.desc)}${(o.alias||[]).length?`<small title="${esc(o.alias.join("\n"))}">anche come: ${esc(o.alias.slice(0,2).join(" · "))}${o.alias.length>2?" e altre "+(o.alias.length-2):""}</small>`:""}</div>
       <div class="p">${eur2.format(o.prezzo)} <small>${esc(o.um)}</small></div>
-      <div class="w">${dataIt(o.data)}<small>${esc(o.forn)}</small></div></div>`).join("")
+      <div class="w">${dataIt(o.data)}</div><div class="f">${esc(o.forn||"")}</div></div>`).join("")
     +(tot>300?`<p class="more">Ne vedi 300 su ${int0.format(tot)}: scrivi nella ricerca per trovare gli altri.</p>`:"")
     +(!tot?`<p class="more">Niente trovato con questi filtri.</p>`:"");
 }
@@ -3821,7 +3850,7 @@ const PANNELLI=["panelHome","panelCosti","panelAcq","panelPrev","panelAdmin"];
 function mostra(id){
   PANNELLI.forEach(x=>document.getElementById(x).hidden=x!==id);
   const home=id==="panelHome";
-  document.getElementById("topbar").hidden=home;  document.body.classList.toggle("in-sez",!home); setTimeout(misuraBarra,0); if(id!=="panelPrev"){ document.getElementById("edTools").hidden=true; document.getElementById("prevBar2").hidden=true; document.getElementById("viewTools").hidden=true; document.body.classList.remove("in-prev-ed"); } document.getElementById("costiTools").hidden=id!=="panelCosti"; if(id==="panelCosti") setTimeout(hcReset,0);
+  document.getElementById("topbar").hidden=home; document.getElementById("acqTb").hidden=id!=="panelAcq"; document.getElementById("acqBar2").hidden=id!=="panelAcq";  document.body.classList.toggle("in-sez",!home); setTimeout(misuraBarra,0); if(id!=="panelPrev"){ document.getElementById("edTools").hidden=true; document.getElementById("prevBar2").hidden=true; document.getElementById("viewTools").hidden=true; document.body.classList.remove("in-prev-ed"); } document.getElementById("costiTools").hidden=id!=="panelCosti"; if(id==="panelCosti") setTimeout(hcReset,0);
   if(id==="panelAdmin") renderAdmin();
   aggiornaTestata();
   if(id==="panelPrev"){ if(REORD) setReord(false); vista("menu"); } else if(id==="panelCosti") renderAll(); else if(id==="panelAcq") renderAcq();
@@ -3854,8 +3883,8 @@ document.getElementById("umBtn").onclick=e=>{ e.stopPropagation(); const m=docum
 document.getElementById("umMenu").addEventListener("click",e=>{ e.stopPropagation(); const b=e.target.closest("[data-um]"); if(!b) return; chiudiMenu(); const t=document.getElementById(b.dataset.um);
   if(b.dataset.um==="adminBtn") esci(()=>t.click()); else t.click(); });
 document.getElementById("bandLogo").addEventListener("click",()=>{ if(document.getElementById("panelHome").hidden) document.getElementById("goHome").click(); });
-function piazzaSalva(){ const b=document.getElementById("saveBtn"), ed=!document.getElementById("edTools").hidden, co=!document.getElementById("costiTools").hidden;
-  const dove=ed?document.getElementById("saveSlotPrev"):co?document.getElementById("saveSlotCosti"):document.getElementById("topbar");
+function piazzaSalva(){ const b=document.getElementById("saveBtn"), ed=!document.getElementById("edTools").hidden, co=!document.getElementById("costiTools").hidden, aq=!document.getElementById("acqTb").hidden;
+  const dove=ed?document.getElementById("saveSlotPrev"):co?document.getElementById("saveSlotCosti"):aq?document.getElementById("saveSlotAcq"):document.getElementById("topbar");
   if(b.parentNode!==dove) dove.appendChild(b); }
 new MutationObserver(piazzaSalva).observe(document.getElementById("topbar"),{subtree:true,attributes:true,attributeFilter:["hidden"]});
 (function(){ const tip=document.createElement("div"); tip.className="tip"; tip.setAttribute("role","tooltip"); tip.hidden=true; document.body.appendChild(tip); let cur=null, tmr=null;
