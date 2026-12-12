@@ -1250,6 +1250,18 @@ details.aq[open] .chev{ transform:rotate(-135deg); margin-top:4px; }
 .pl-row{ cursor:pointer; } .pl-row:focus-visible{ outline:3px solid var(--tape); outline-offset:2px; }
 .pl-stato{ height:38px; font-size:16px; padding:0 8px; border:2px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); cursor:pointer; }
 .pl-row.chiuso{ opacity:.5; filter:grayscale(1); } .pl-row.chiuso:hover{ opacity:.75; }
+/* v1.37: "vedi" accanto all'ultimo acquisto */
+.lnk-vedi{ background:none !important; border:0 !important; padding:0 0 0 4px; margin:0; font:inherit; color:inherit !important; text-decoration:underline; cursor:pointer; }
+.lnk-vedi:hover{ color:var(--tape); }
+.ai-top{ display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; align-items:stretch !important; }
+.ai-top .ai-um{ display:block; font-size:13px; color:var(--ink-soft); margin-top:6px; }
+.ai-top>div{ background:var(--surface-2); border-radius:10px; padding:10px 12px; min-width:0; } .ai-top small{ display:block; color:var(--ink-soft); font-size:13px; margin-bottom:4px; }
+.ai-top b{ font-size:18px; } .ai-top .pcs{ font-size:17px; }
+.ai-f{ display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ai-meta{ margin:10px 0 0; color:var(--ink-soft); font-size:15px; }
+.ai-h,.ai-r{ display:grid; grid-template-columns:96px minmax(0,1fr) 140px 92px; gap:8px; align-items:center; font-size:15px; }
+.ai-h{ font-size:13px; font-weight:700; color:var(--ink-soft); padding:0 0 4px; border-bottom:2px solid var(--line); }
+.ai-r{ padding:6px 0; border-bottom:1px solid var(--line); } .ai-h .n,.ai-r .n{ text-align:right; } .ai-r b{ color:var(--bronzo-t); }
 </style>
 </head>
 <body>
@@ -1354,7 +1366,7 @@ details.aq[open] .chev{ transform:rotate(-135deg); margin-top:4px; }
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl" id="bandLogo"></div>
-    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.36</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.37</p></div>
     <div class="hr"><div class="um">
       <button class="um-btn" id="umBtn" type="button" aria-haspopup="true" aria-label="Il mio account"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg><span class="um-car">▾</span></button>
       <div class="dd-menu um-menu" id="umMenu" hidden role="menu"><p class="dd-h" id="umMail"></p>
@@ -2620,7 +2632,7 @@ function aggiornaNumeri(){
     s.righe.forEach(r=>{ const a=q(`[data-rimp="${r.id}"]`); if(a) a.textContent=eur0.format(rImp(r));
       const rp=q(`[data-rpc="${r.id}"]`); if(rp) rp.textContent=pcf(isCosto(r)&&cs>0?rImp(r)/cs:0);
       { const sn=q(`[data-rsubn="${r.id}"]`), sp=q(`[data-rsubp="${r.id}"]`), u=(r.tipo==="mat"||r.tipo==="serv")?ultimo(r.nome):null; // ultimo acquisto agganciato
-        if(sn) sn.textContent=u&&u.data?"ultimo acq. "+dataIt(u.data):""; if(sp) sp.textContent=u?`${eur2.format(u.prezzo)} ${umBreve(u.um)}`:""; }
+        if(sn) sn.innerHTML=u&&u.data?`ultimo acq. ${dataIt(u.data)} <button type="button" class="lnk-vedi" data-act="acqVedi">vedi</button>`:""; if(sp) sp.textContent=u?`${eur2.format(u.prezzo)} ${umBreve(u.um)}`:""; }
       const c=rImp(r), costo=isCosto(r), pr=costo?c*f:c, me=costo?(r.tipo==="ore"?pr:c*(f-1)):null;
       const e1=q(`[data-rmp="${r.id}"]`); if(e1) e1.textContent=pcf(costo&&pr>0?me/pr:0);
       const e2=q(`[data-rme="${r.id}"]`); if(e2) e2.textContent=eur0.format(costo?me:0);
@@ -2672,6 +2684,7 @@ SL.addEventListener("click",async e=>{
   const act=b.dataset.act, {p,s,r}=trova(b);
   if(act==="prezz"){ e.preventDefault(); e.stopPropagation(); apriPrezzario(s); return; }
   if(act==="prec"){ e.preventDefault(); e.stopPropagation(); apriPrecedente(s); return; }
+  if(act==="acqVedi"){ e.preventDefault(); e.stopPropagation(); const u=r&&ultimo(r.nome); if(u) apriAcqInfo(u); return; }
   if(VISTA&&["flag","add","delRiga","dupRiga","delSez","ia","ripristina"].includes(act)) return;
   if(act==="flag"){ e.preventDefault(); e.stopPropagation(); s.flag=!s.flag; save(); renderPrev(); return; }
   if(act==="ia"){ iaApri(s); return; }
@@ -3358,6 +3371,21 @@ function confrontoPrec(s){
 }
 // ----- pannello 📋 -----
 function righeTab(p,s){ const k=kIndOf(p); return s.righe.map(r=>`<tr><td>${ICO[r.tipo]||""} ${esc(r.nome||TIPO[r.tipo]||"")}</td><td>${esc(r.um||"")}</td><td class="n">${n2(num(r.q))}</td><td class="n">${eur2.format(rPrezzo(r))}</td><td class="n">${eur2.format(rImp(r))}</td></tr>`).join("")||'<tr><td colspan="5" class="more">Nessun elemento.</td></tr>'; }
+// pannello "vedi": le informazioni dell'articolo come nella sezione Acquisti, nello stesso pannello del prezzario
+function apriAcqInfo(u){ const k=u.k, o=S.acquisti[k]; if(!o) return; const D=document.getElementById("pzDrawer");
+  document.getElementById("pzTit").textContent=o.desc; D.dataset.sid="";
+  const t=tipoAcq(k,o), c=catAcq(k,o), st=[...storiaDi(o)].sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+  const un=a12=>{ const d=new Date(); d.setFullYear(d.getFullYear()-1); return a12.filter(x=>String(x.d)>=d.toISOString().slice(0,10)); }, ul=un(st);
+  const min=ul.length?Math.min(...ul.map(x=>x.p)):null, max=ul.length?Math.max(...ul.map(x=>x.p)):null;
+  document.getElementById("pzBody").innerHTML=`
+    <div class="pr-top ai-top"><div><small>Ultimo prezzo</small><b class="pcs">${eur2.format(o.prezzo)}</b><span class="ai-um">${esc(umBreve(o.um))}</span></div>
+      <div><small>Ultimo acquisto</small><b>${dataIt(o.data)}</b></div><div><small>Fornitore</small><b class="ai-f">${esc(o.forn||"—")}</b></div></div>
+    <p class="ai-meta">${TIPO_ACQ[t][0]} ${TIPO_ACQ[t][1]} · 📁 ${esc(c)}${ul.length>1?` · ultimi 12 mesi: da ${eur2.format(min)} a ${eur2.format(max)} (${ul.length} acquisti)`:""}</p>
+    ${(o.alias||[]).length?`<p class="ai-meta">Nelle fatture anche come: <i>${esc(o.alias.join(" · "))}</i></p>`:""}
+    <h4>Storico degli acquisti (${st.length})</h4>
+    <div class="ai-h"><span>Data</span><span>Fornitore</span><span>Fattura</span><span class="n">Prezzo</span></div>
+    ${st.map(x=>{ const n=String(x.k||"").split("|")[1]; return `<div class="ai-r"><span>${dataIt(x.d)}</span><span class="ai-f">${esc(x.f||"")}</span><span>${n?"n. "+esc(n):""}${x.q?` · q.tà ${fmtN(x.q,2)}`:""}</span><span class="n"><b>${eur2.format(x.p)}</b></span></div>`; }).join("")}`;
+  D.hidden=false; D.scrollTop=0; }
 function apriPrecedente(s){
   const p=cur(), m=precedente(s,p), D=document.getElementById("pzDrawer");
   document.getElementById("pzTit").textContent=s.titolo||"Preventivi passati";
