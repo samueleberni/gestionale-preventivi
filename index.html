@@ -1330,6 +1330,17 @@ details.aq[open] .chev{ transform:rotate(-135deg); margin-top:4px; }
 .cl-b{ display:flex; gap:8px; align-items:center; } .cl-del{ width:46px; height:46px; padding:0 !important; font-size:20px; }
 #prevShare svg{ color:var(--tape); }
 .sh-dlg .btns,.ric-dlg .btns,.cl-dlg .btns,.inc-dlg .btns{ display:flex !important; gap:10px !important; justify-content:flex-end; flex-wrap:wrap; }
+/* v1.44: riquadro "Stai guardando" compatto, tutti i tasti su una riga */
+body.in-vista .topbar{ flex-wrap:nowrap !important; }
+body.in-vista .topbar>*{ flex-shrink:0; }
+body.in-vista .topbar>*:not(.vista-bar){ flex-grow:0 !important; } body.in-vista .topbar .ed-tools{ flex:0 0 auto !important; } body.in-vista .topbar .ed-tools .ed-sep{ flex:0 0 14px !important; width:14px !important; }
+body.in-vista .vista-bar{ flex:1 1 0 !important; min-width:0; height:var(--hb,46px); box-sizing:border-box; padding:0 5px 0 12px !important; gap:10px !important; border-radius:12px !important; }
+body.in-vista .vista-ico{ font-size:20px; flex:none; }
+body.in-vista .vista-txt{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; justify-content:center; font-size:14px; line-height:1.15; }
+body.in-vista .vt1{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+body.in-vista .vista-txt b{ font-size:16px; }
+body.in-vista .vista-txt small{ font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+body.in-vista .vista-btn{ flex:0 1 auto; min-width:0; max-width:50%; height:36px !important; font-size:15px !important; padding:0 12px !important; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:block !important; line-height:36px !important; }
 </style>
 </head>
 <body>
@@ -1434,7 +1445,7 @@ details.aq[open] .chev{ transform:rotate(-135deg); margin-top:4px; }
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl" id="bandLogo"></div>
-    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.42</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.44</p></div>
     <div class="hr"><div class="um">
       <button class="um-btn" id="umBtn" type="button" aria-haspopup="true" aria-label="Il mio account"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg><span class="um-car">▾</span></button>
       <div class="dd-menu um-menu" id="umMenu" hidden role="menu"><p class="dd-h" id="umMail"></p>
@@ -1447,7 +1458,7 @@ details.aq[open] .chev{ transform:rotate(-135deg); margin-top:4px; }
 </div>
 <div class="topbar-wrap" id="topbarWrap"><div class="topbar" id="topbar" hidden>
   <button class="btn sq home-btn" id="goHome" data-tip-t="Home" data-tip-d="Torna alla pagina iniziale." aria-label="Home">🏠</button>
-  <div class="vista-bar" id="vistaBar"><span class="vista-ico">👁</span><span class="vista-txt">Stai guardando <b id="vistaNome"></b><small>sola lettura: qui non si modifica niente</small></span><button class="btn vista-btn" id="vistaTorna">↩ Torna alla compilazione</button></div>
+  <div class="vista-bar" id="vistaBar"><span class="vista-ico">👁</span><span class="vista-txt"><span class="vt1">Stai guardando <b id="vistaNome"></b></span><small>sola lettura: qui non si modifica niente</small></span><button class="btn vista-btn" id="vistaTorna">↩ Torna alla compilazione</button></div>
   <div class="ed-tools" id="edTools" hidden>
     <button class="btn sq ghost back-btn" data-pback="menu" data-tip-t="Preventivi" data-tip-d="Esci da questo preventivo e torna al menu dei preventivi." aria-label="Preventivi"><span class="bk-ar">‹</span><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><path d="M6 15a3 3 0 0 1 3-3h15l5 6h26a3 3 0 0 1 3 3v6H6z" fill="#E8A33B"/><path d="M6 24h52v26a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#F6C453"/><rect x="22" y="32" width="20" height="14" rx="2" fill="#fff" opacity=".9"/><path d="M26 37h12M26 41h8" stroke="#E8A33B" stroke-width="2.5" stroke-linecap="round"/></svg></button>
     <span class="ed-sep"></span>
@@ -2296,7 +2307,7 @@ function afOpzioni(id){ const L=Object.entries(S.acquisti), s=new Map(), add=(v,
 const afMenu=document.getElementById("afMenu");
 function afDisegna(){ const id=AF_APERTO; if(!id) return; const sel=AF[id], q=normDesc(document.getElementById("afCerca").value), on=v=>sel===null||sel.has(v);
   const op=afOpzioni(id).filter(([v,l])=>!q||normDesc(l).includes(q));
-  document.getElementById("afAll").setAttribute("aria-checked",sel===null);
+  document.getElementById("afAll").setAttribute("aria-checked",q?(op.length>0&&op.every(([v])=>on(v))):sel===null); // v1.43: con la ricerca, "Seleziona tutto" guarda solo le voci visibili
   document.getElementById("afList").innerHTML=op.slice(0,500).map(([v,l])=>`<button class="af-i" data-v="${esc(v)}" aria-checked="${on(v)}"><span class="dd-ck"></span><span>${esc(l)}</span></button>`).join("")||'<p class="nota" style="margin:8px">Nessuna voce.</p>'; }
 function afApri(btn){ const id=btn.dataset.af; if(AF_APERTO===id&&!afMenu.hidden){ afChiudi(); return; } chiudiMenu(); AF_APERTO=id;
   document.getElementById("afTit").textContent=btn.dataset.tipT; document.getElementById("afCerca").value=""; document.getElementById("afCerca").hidden=id==="tipo"||id==="mese";
@@ -2305,7 +2316,10 @@ function afChiudi(){ afMenu.hidden=true; AF_APERTO=null; }
 document.querySelectorAll("[data-af]").forEach(b=>b.onclick=e=>{ e.stopPropagation(); afApri(b); });
 afMenu.addEventListener("click",e=>{ e.stopPropagation(); const it=e.target.closest(".af-i"); if(!it) return; const sel=AF[AF_APERTO];
   const tutte=afOpzioni(AF_APERTO).map(([v])=>v);
-  if(it.id==="afAll") AF[AF_APERTO]=sel===null?new Set():null;
+  const q=normDesc(document.getElementById("afCerca").value);
+  if(it.id==="afAll"&&q){ const vis=afOpzioni(AF_APERTO).filter(([v,l])=>normDesc(l).includes(q)).map(([v])=>v), s=sel===null?new Set(tutte):new Set(sel);
+    if(vis.length&&vis.every(v=>s.has(v))) vis.forEach(v=>s.delete(v)); else vis.forEach(v=>s.add(v)); AF[AF_APERTO]=s.size===tutte.length?null:s; }
+  else if(it.id==="afAll") AF[AF_APERTO]=sel===null?new Set():null;
   else { const v=it.dataset.v, s=sel===null?new Set(tutte):sel; s.has(v)?s.delete(v):s.add(v); AF[AF_APERTO]=s.size===tutte.length?null:s; }
   afDisegna(); renderAcq(); });
 document.getElementById("afCerca").oninput=afDisegna;
@@ -3573,8 +3587,8 @@ function vaiAPreventivo(pid,sid){
   S.prevCur=pid; APERTE.clear(); TBOX.clear(); APERTE.add(sid); { const q0=S.preventivi.find(x=>x.id===pid), s0=q0&&q0.sezioni.find(x=>x.id===sid); if(s0&&(s0.desc||"").trim()) TBOX.add(sid); }
   PORD="stampa"; PDIR=1; FSET.clear(); F2SET.clear();
   const q=S.preventivi.find(x=>x.id===pid);
-  document.getElementById("vistaNome").textContent=q.titolo||"Senza titolo";
-  document.getElementById("vistaTorna").textContent="↩ Torna alla compilazione di «"+(p0.titolo||"Senza titolo")+"»";
+  document.getElementById("vistaNome").textContent=q.titolo||"Senza titolo"; document.getElementById("vistaBar").title="Stai guardando «"+(q.titolo||"Senza titolo")+"» in sola lettura";
+  document.getElementById("vistaTorna").textContent="↩ Torna a «"+(p0.titolo||"Senza titolo")+"»"; document.getElementById("vistaTorna").title="Torna alla compilazione di «"+(p0.titolo||"Senza titolo")+"»";
   document.body.classList.add("in-vista");
   renderPrev();
   setTimeout(()=>{ const d=SL.querySelector(`[data-sid="${sid}"]`); if(d){ d.scrollIntoView({block:"start",behavior:"smooth"}); d.classList.add("evidenzia"); setTimeout(()=>d.classList.remove("evidenzia"),2600); } },60);
