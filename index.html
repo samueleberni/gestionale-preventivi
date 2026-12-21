@@ -2677,7 +2677,7 @@ function aggiornaNumeri(){
     const scu=q(`[data-scu="${s.id}"]`); if(scu) scu.textContent=eur2.format(num(s.q)>0?cs/num(s.q):0);
     const qpc=q(`[data-qpc="${s.id}"]`); if(qpc) qpc.textContent=pcf(cs>0?quotaOf(p,s)/cs:0);
     const qu=quotaOf(p,s); [["qmp",pcf(0)],["qme",eur0.format(0)],["qpr",eur0.format(qu)]].forEach(([k2,v])=>{ const el=q(`[data-${k2}="${s.id}"]`); if(el) el.textContent=v; });
-    s.righe.forEach(r=>{ const a=q(`[data-rimp="${r.id}"]`); if(a) a.textContent=eur0.format(rImp(r));
+    s.righe.forEach(r=>{ const a=q(`[data-rimp="${r.id}"]`); if(a) a.textContent=eur0.format(isCosto(r)?rImp(r):0); // v1.40: le voci a prezzo non sono costi
       const rp=q(`[data-rpc="${r.id}"]`); if(rp) rp.textContent=pcf(isCosto(r)&&cs>0?rImp(r)/cs:0);
       { const sn=q(`[data-rsubn="${r.id}"]`), sp=q(`[data-rsubp="${r.id}"]`), u=acqDi(r); // ultimo acquisto collegato
         const riga=q(`[data-rid="${r.id}"]`); if(riga) riga.classList.toggle("collegato",!!u);
