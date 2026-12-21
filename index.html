@@ -1283,6 +1283,25 @@ details.aq[open] .chev{ transform:rotate(-135deg); margin-top:4px; }
 .menu-acqed button{ font-size:16px !important; padding:7px 12px !important; flex:none; }
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .menu-acqed{ border-color:#4FA3AC !important; } }
 :root[data-theme="dark"] .menu-acqed{ border-color:#4FA3AC !important; }
+/* v1.41: seleziona / copia / incolla lavorazioni */
+#selBtn[aria-pressed="true"]{ background:#1F6F78 !important; color:#fff; border-color:#1F6F78 !important; }
+#incollaBtn{ position:relative; } #incollaBtn .cnt{ position:absolute; top:-7px; right:-7px; background:var(--tape); color:#fff; font-size:12px; border-radius:10px; padding:2px 6px; line-height:1.1; margin:0; }
+#incollaBtn .cnt[hidden]{ display:none; }
+.sel-bar{ display:flex; align-items:center; gap:18px; max-width:var(--wmax); margin:0 auto 10px; padding:8px 14px; box-sizing:border-box; border:2px solid var(--tape); border-radius:12px; background:var(--surface); }
+.sel-bar[hidden]{ display:none !important; }
+.sel-all{ display:flex; align-items:center; gap:10px; border:0; background:transparent; font-size:16px; font-weight:700; color:var(--ink); cursor:pointer; padding:4px 2px; }
+.sel-ck{ width:26px; height:26px; border-radius:7px; border:2px solid var(--tape); display:grid; place-items:center; font-size:16px; color:#fff; flex:none; }
+.sel-all.on .sel-ck{ background:var(--tape); }
+.sel-n{ font-size:15px; color:var(--ink-soft); } .sel-n b{ color:var(--ink); }
+#secList.selezione details.sec>summary{ cursor:pointer; }
+#secList.selezione .sec .sn{ border-radius:9px; border:2px solid var(--tape); background:var(--surface); color:#fff; font-size:20px; box-sizing:border-box; }
+#secList.selezione .sec.sel-on .sn{ background:var(--tape); }
+#secList.selezione .sec.sel-on{ border-color:var(--tape) !important; box-shadow:0 0 0 3px rgba(31,111,120,.25); }
+.inc-dlg .inc-da{ color:var(--ink-soft); }
+.inc-dlg .inc-op{ display:flex; align-items:center; gap:10px; font-size:17px; margin:10px 0; }
+.inc-dlg .inc-op input[type=radio]{ width:20px; height:20px; accent-color:#1F6F78; }
+.inc-dlg select{ font-size:16px; padding:6px 8px; border-radius:8px; max-width:320px; }
+@media (max-width:1279px){ .topbar,.ed-tools{ gap:4px !important; } .ed-sep{ width:2px !important; } }
 </style>
 </head>
 <body>
@@ -1387,7 +1406,7 @@ details.aq[open] .chev{ transform:rotate(-135deg); margin-top:4px; }
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl" id="bandLogo"></div>
-    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.40</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.41</p></div>
     <div class="hr"><div class="um">
       <button class="um-btn" id="umBtn" type="button" aria-haspopup="true" aria-label="Il mio account"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg><span class="um-car">▾</span></button>
       <div class="dd-menu um-menu" id="umMenu" hidden role="menu"><p class="dd-h" id="umMail"></p>
@@ -1417,10 +1436,13 @@ details.aq[open] .chev{ transform:rotate(-135deg); margin-top:4px; }
 <div class="ed-tools view-tools" id="viewTools" hidden>
     <span class="ed-sep"></span>
     <button class="btn wide primary" id="addSez" data-tip-t="Nuova lavorazione" data-tip-d="Aggiunge una lavorazione in fondo al preventivo." aria-label="Nuova lavorazione"><b class="plus">+</b>👷</button>
+    <button class="btn sq ghost" id="copiaBtn" disabled data-tip-t="Copia" data-tip-d="Copia le lavorazioni selezionate con ☑️, per incollarle in un altro preventivo." aria-label="Copia">📋</button>
+    <button class="btn sq ghost" id="incollaBtn" disabled data-tip-t="Incolla" data-tip-d="Incolla qui le lavorazioni che hai copiato con 📋." aria-label="Incolla">📌<span class="cnt" id="incollaCnt" hidden></span></button>
     <span class="ed-sep"></span>
     <button class="btn sq ghost" id="expAll" data-tip-t="Apri tutte" data-tip-d="Apre tutte le lavorazioni per vederne il contenuto." aria-label="Apri tutte"><svg viewBox="0 0 26 26" width="24" height="24" aria-hidden="true"><rect x="1" y="2" width="10" height="10" rx="2" fill="#1E9E5A"/><path d="M6 4.5v5M3.5 7h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M14 7h11M6 16h19M6 21h19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <button class="btn sq ghost" id="colAll" data-tip-t="Chiudi tutte" data-tip-d="Chiude tutte le lavorazioni: vedi solo l'elenco." aria-label="Chiudi tutte"><svg viewBox="0 0 26 26" width="24" height="24" aria-hidden="true"><rect x="1" y="2" width="10" height="10" rx="2" fill="#D62828"/><path d="M3.5 7h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M14 7h11M6 16h19M6 21h19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".45"/></svg></button>
     <button class="btn sq ghost" id="reordBtn" aria-pressed="false" data-tip-t="Riordina" data-tip-d="Sposta le lavorazioni trascinandole dai pallini ⠿ a sinistra. Ripremi il tasto quando hai finito." aria-label="Riordina"><span class="ar-ud">↕</span></button>
+    <button class="btn sq ghost" id="selBtn" aria-pressed="false" data-tip-t="Seleziona" data-tip-d="Spunta le lavorazioni da copiare in un altro preventivo. Ripremi il tasto quando hai finito." aria-label="Seleziona">☑️</button>
     <button class="btn sq ghost" id="hlBtn" hidden data-tip-t="Modifiche" data-tip-d="Evidenzia le voci aggiunte e cambiate con l'ultimo aggiornamento del computo." aria-label="Modifiche">✨</button>
     <span class="ed-sep"></span>
     <div class="dd"><button class="btn sq ghost" id="fPrezBtn" aria-haspopup="true" data-tip-t="Confronto col prezzario" data-tip-d="Mostra solo le lavorazioni sotto, sopra o in linea con il prezzario dell'Emilia-Romagna." aria-label="Confronto col prezzario"><svg viewBox="0 0 26 26" width="25" height="25" aria-hidden="true"><path d="M8 3.5L14.5 14.5H1.5Z" fill="#1E9E5A"/><path d="M18 22.5L11.5 11.5H24.5Z" fill="#D62828"/></svg></button>
@@ -1732,6 +1754,13 @@ details.aq[open] .chev{ transform:rotate(-135deg); margin-top:4px; }
   <p class="msg" id="ficMsg" role="status"></p>
   <div class="btns" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn primary" id="ficSalva">Verifica e collega</button><button class="btn ghost danger" id="ficTogli" hidden>Scollega</button><button class="btn ghost" id="ficChiudi">Chiudi</button></div>
 </dialog>
+<dialog id="incDlg" class="agg-dlg inc-dlg">
+  <h3 id="incTit">Incolla lavorazioni</h3>
+  <p class="inc-da" id="incDa"></p>
+  <label class="inc-op"><input type="radio" name="incDove" value="fondo" checked> in fondo al preventivo</label>
+  <label class="inc-op"><input type="radio" name="incDove" value="dopo"> dopo la lavorazione <select id="incDopo" aria-label="Dopo la lavorazione"></select></label>
+  <div class="btns" style="margin-top:14px"><button class="btn ghost" id="incNo">Annulla</button><button class="btn primary" id="incSi">📌 Incolla</button></div>
+</dialog>
 <dialog id="aggDialog" class="agg-dlg">
   <h3>Aggiorna i prezzi del preventivo</h3>
   <p>Queste righe sono state calcolate con prezzi che nel frattempo sono cambiati. Spunta quelle da aggiornare.</p>
@@ -1842,7 +1871,7 @@ function annoHaDati(y){ const c=S.costi[y]; return !!c&&(c.spese.length>0||c.per
 function costiPer(y){ syncAnno(); if(annoHaDati(y)) return S.costi[y];
   const anni=Object.keys(S.costi).map(Number).filter(annoHaDati).sort((a,b)=>a-b);
   const prima=anni.filter(a=>a<=y); return S.costi[prima.length?prima[prima.length-1]:(anni[anni.length-1]||y)]||S; }
-function setDirty(){ st.textContent=DIRTY?"Modifiche non salvate":"✓ Salvato"; st.classList.toggle("dirty",DIRTY); document.getElementById("saveBtn").disabled=!DIRTY; }
+function setDirty(){ if(!DIRTY&&typeof INCOLLATE!=="undefined"&&INCOLLATE&&INCOLLATE.size){ INCOLLATE.clear(); setTimeout(()=>{ if(typeof evidenzia==="function"&&cur()) evidenzia(); },0); } st.textContent=DIRTY?"Modifiche non salvate":"✓ Salvato"; st.classList.toggle("dirty",DIRTY); document.getElementById("saveBtn").disabled=!DIRTY; }
 function save(){ DIRTY=true; setDirty(); if(typeof histTocca==="function") histTocca(); }
 function saveNow(){ syncAnno(); try{ const t=JSON.stringify(S); localStorage.setItem(LS_KEY,t); SNAP=t; DIRTY=false; setDirty(); return true; }
   catch(e){ st.textContent="Attenzione: non riesco a salvare"; st.classList.add("dirty"); return false; } }
@@ -2365,8 +2394,8 @@ S.preventivi.forEach(p=>{ p.indiretti=p.indiretti||[]; (p.sezioni||[]).forEach(s
 if(!S.esempio){ S.esempio=1; }
 save();
 
-var PDIR=1, PORD="stampa", PFIL="tutte", FSET=new Set(), F2SET=new Set(), REORD=false, DRAG=null, PV="menu";
-const APERTE=new Set(), TBOX=new Set();
+var PDIR=1, PORD="stampa", PFIL="tutte", FSET=new Set(), F2SET=new Set(), REORD=false, DRAG=null, PV="menu", SEL=false;
+const APERTE=new Set(), TBOX=new Set(), SELSET=new Set(); var INCOLLATE=new Set();
 const UM_BASE=["mq","mc","m","ml","cad","pz","kg","q","t","sacco","litro","ore","a corpo","mese"];
 if(!Array.isArray(S.unita)){ const s=new Set(UM_BASE); S.preventivi.forEach(p=>(p.sezioni||[]).forEach(x=>(x.righe||[]).forEach(r=>{ if(r.um) s.add(r.um.trim()); }))); S.unita=[...s]; save(); }
 const UM_ACQ={"al sacco":"sacco","al kg":"kg","al quintale":"q","alla tonnellata":"t","al metro cubo":"mc","al mq":"mq","al metro":"m","al pezzo":"pz","al litro":"litro","al rotolo":"rotolo","alla confezione":"conf","al bancale":"bancale","all'ora":"ore","cad.":"cad","a corpo":"a corpo"};
@@ -2500,7 +2529,7 @@ function ask(testo,si,no,pericolo){
 }
 
 // ----- navigazione dentro Preventivi -----
-function vista(v){ if(VISTA) tornaACompilazione(); PV=v; document.getElementById("edTools").hidden=v!=="ed"; document.getElementById("prevBar2").hidden=v!=="ed"; document.getElementById("viewTools").hidden=v!=="ed"; document.getElementById("topbar").hidden=v!=="ed"; document.body.classList.toggle("in-prev-ed",v==="ed"); setTimeout(misuraBarra,0); ["prevMenu","prevList","prevEd"].forEach(x=>document.getElementById(x).hidden=x!=={menu:"prevMenu",list:"prevList",ed:"prevEd"}[v]);
+function vista(v){ if(VISTA) tornaACompilazione(); if(SEL){ SEL=false; SELSET.clear(); document.getElementById("selBtn").setAttribute("aria-pressed",false); } PV=v; document.getElementById("edTools").hidden=v!=="ed"; document.getElementById("prevBar2").hidden=v!=="ed"; document.getElementById("viewTools").hidden=v!=="ed"; document.getElementById("topbar").hidden=v!=="ed"; document.body.classList.toggle("in-prev-ed",v==="ed"); setTimeout(misuraBarra,0); ["prevMenu","prevList","prevEd"].forEach(x=>document.getElementById(x).hidden=x!=={menu:"prevMenu",list:"prevList",ed:"prevEd"}[v]);
   if(v==="list") renderLista(); if(v==="ed"){ renderPrev(); histReset(); } aggiornaTestata(); window.scrollTo(0,0); }
 document.getElementById("pmNew").onclick=()=>document.getElementById("nuovoDlg").showModal();
 document.getElementById("nvImp").onclick=()=>{ document.getElementById("nuovoDlg").close(); apriImporta("nuovo"); };
@@ -2569,15 +2598,17 @@ function renderPrev(){
   if(!FSET.size&&!F2SET.size) fi.textContent="";
   else { const imp=secs.reduce((a,{s})=>a+sImp(s),0), tot=pImp(p);
     fi.textContent=`${secs.length} ${secs.length===1?"lavorazione":"lavorazioni"} · ${eur0.format(imp)} · ${tot?Math.round(imp/tot*100):0}% del totale`; }
-  SL.innerHTML=secs.map(({s,i})=>secHtml(s,i,APERTE.has(s.id)&&!REORD)).join("")||`<p class="more">${p.sezioni.length?"Nessuna lavorazione in questo gruppo.":"Ancora nessuna lavorazione: premi il tasto «+👷» in alto."}</p>`;
-  SL.classList.toggle("reorder",REORD);
+  SL.innerHTML=secs.map(({s,i})=>secHtml(s,i,APERTE.has(s.id)&&!REORD&&!SEL)).join("")||`<p class="more">${p.sezioni.length?"Nessuna lavorazione in questo gruppo.":"Ancora nessuna lavorazione: premi il tasto «+👷» in alto."}</p>`;
+  SL.classList.toggle("reorder",REORD); SL.classList.toggle("selezione",SEL);
+  if(SEL) SL.querySelectorAll("details.sec").forEach(d=>{ const on=SELSET.has(d.dataset.sid); d.classList.toggle("sel-on",on); const n=d.querySelector(".sn"); if(n){ n.dataset.n=n.textContent; n.textContent=on?"✓":""; n.setAttribute("role","checkbox"); n.setAttribute("aria-checked",on); } });
+  selBarDisegna(secs);
   if(REORD) SL.querySelectorAll("details.sec").forEach(d=>d.draggable=true);
   SL.querySelectorAll('textarea[data-ed="sdesc"]').forEach(cresci);
   evidenzia(); aggiornaApriTutte();
   document.getElementById("prevBar2").classList.toggle("reorder",REORD);
   document.getElementById("addSez").disabled=!!VISTA; document.getElementById("reordBtn").disabled=!!VISTA;
   if(VISTA) bloccaVista(); else document.getElementById("prevEd").querySelectorAll("input,select,textarea,button").forEach(e=>{ if(e.id!=="histUndo"&&e.id!=="histRedo") e.disabled=false; });
-  aggiornaNumeri();
+  aggiornaNumeri(); copiaStato();
 }
 function cresci(t){ t.style.height="auto"; t.style.height=Math.min(Math.max(t.scrollHeight+4,160),700)+"px"; }
 function cambiata(s){
@@ -3579,8 +3610,9 @@ function evidenzia(){
   b.hidden=!u; if(!u) HL=false;
   b.setAttribute("aria-pressed",HL); b.textContent=HL?"✓ Fine evidenziazione":"✨ Modifiche";
   SL.querySelectorAll(".sec").forEach(d=>{ d.classList.remove("hl-new","hl-mod"); const pl=d.querySelector(".hl-pill"); if(pl) pl.remove(); const qi=d.querySelector('[data-ed="sq"]'); if(qi) qi.classList.remove("hl-q"); });
+  SL.querySelectorAll(".sec").forEach(d=>{ if(INCOLLATE.has(d.dataset.sid)){ d.classList.add("hl-new"); d.querySelector(".st").insertAdjacentHTML("beforeend",'<span class="hl-pill">incollata</span>'); } });
   if(!HL||!u) return;
-  SL.querySelectorAll(".sec").forEach(d=>{ const sid=d.dataset.sid;
+  SL.querySelectorAll(".sec").forEach(d=>{ const sid=d.dataset.sid; if(INCOLLATE.has(sid)) return;
     if(u.nuove.includes(sid)){ d.classList.add("hl-new"); d.querySelector(".st").insertAdjacentHTML("beforeend",'<span class="hl-pill">nuova</span>'); }
     else if(u.mod[sid]){ const s=p.sezioni.find(x=>x.id===sid), m=u.mod[sid]; d.classList.add("hl-mod");
       d.querySelector(".st").insertAdjacentHTML("beforeend",`<span class="hl-pill mod">q.tà ${m.q0?esc(m.q0)+" "+esc(m.um0):"—"} → ${s.q?esc(s.q)+" "+esc(s.um||""):"—"}</span>`);
@@ -3598,15 +3630,51 @@ document.getElementById("prevDel").onclick=async()=>{
   S.preventivi=S.preventivi.filter(x=>x!==p); S.prevCur=null; save(); vista("list");
 };
 document.getElementById("addSez").onclick=()=>{ if(!VISTA) apriNuovaLav(); };
-function aggiornaApriTutte(){ const ds=[...SL.querySelectorAll("details.sec")]; document.getElementById("expAll").disabled=!ds.length||!!REORD; document.getElementById("colAll").disabled=!ds.length||!!REORD; }
+function aggiornaApriTutte(){ const ds=[...SL.querySelectorAll("details.sec")]; document.getElementById("expAll").disabled=!ds.length||!!REORD||SEL; document.getElementById("colAll").disabled=!ds.length||!!REORD||SEL; }
 function chiudiTutte(){ APERTE.clear(); SL.querySelectorAll("details.sec").forEach(d=>d.open=false); }
 document.getElementById("expAll").onclick=()=>{ const p=cur(); if(!p) return; p.sezioni.forEach(s=>APERTE.add(s.id)); SL.querySelectorAll("details.sec").forEach(d=>d.open=true); };
 document.getElementById("colAll").onclick=chiudiTutte;
 SL.addEventListener("toggle",()=>aggiornaApriTutte(),true);
-function setReord(on){ REORD=on; document.getElementById("reordBtn").setAttribute("aria-pressed",on);
+function setReord(on){ REORD=on; document.getElementById("reordBtn").setAttribute("aria-pressed",on); if(on&&SEL){ SEL=false; SELSET.clear(); document.getElementById("selBtn").setAttribute("aria-pressed",false); }
   if(on){ PORD="stampa"; PDIR=1; FSET.clear(); F2SET.clear(); }
   renderPrev(); }
 document.getElementById("reordBtn").onclick=()=>setReord(!REORD);
+// v1.41: seleziona, copia e incolla lavorazioni fra preventivi
+const selBar=document.createElement("div"); selBar.className="sel-bar"; selBar.hidden=true; SL.parentNode.insertBefore(selBar,SL);
+function setSel(on){ SEL=on; SELSET.clear(); document.getElementById("selBtn").setAttribute("aria-pressed",on);
+  if(on&&REORD){ REORD=false; document.getElementById("reordBtn").setAttribute("aria-pressed",false); } renderPrev(); }
+document.getElementById("selBtn").onclick=()=>{ if(!VISTA&&cur()) setSel(!SEL); };
+function selBarDisegna(secs){ selBar.hidden=!SEL; if(!SEL) return; const vis=secs.map(x=>x.s.id), tutte=vis.length&&vis.every(id=>SELSET.has(id)), n=SELSET.size;
+  selBar.innerHTML=`<button type="button" class="sel-all ${tutte?"on":""}" role="checkbox" aria-checked="${!!tutte}"><span class="sel-ck">${tutte?"✓":""}</span>Seleziona tutte${FSET.size||F2SET.size?" quelle filtrate":""}</button><span class="sel-n">${n?`<b>${n}</b> ${n===1?"selezionata":"selezionate"} · premi 📋 per copiare`:"Clicca le lavorazioni da copiare"}</span>`;
+  selBar.querySelector(".sel-all").onclick=()=>{ if(tutte) vis.forEach(id=>SELSET.delete(id)); else vis.forEach(id=>SELSET.add(id)); renderPrev(); }; }
+SL.addEventListener("click",e=>{ if(!SEL) return; const sm=e.target.closest("summary"); if(!sm) return; if(e.target.closest("input,select,textarea")) return;
+  e.preventDefault(); e.stopPropagation(); const id=sm.closest("details.sec").dataset.sid; SELSET.has(id)?SELSET.delete(id):SELSET.add(id); renderPrev(); },true);
+function copiaStato(){ const c=document.getElementById("copiaBtn"), i=document.getElementById("incollaBtn"), n=(S.appunti&&S.appunti.sezioni||[]).length;
+  c.disabled=!!VISTA||!SEL||!SELSET.size; i.disabled=!!VISTA||!n||!cur();
+  const k=document.getElementById("incollaCnt"); k.hidden=!n; k.textContent=n||"";
+  i.dataset.tipD=n?`Incolla qui ${n===1?"la lavorazione copiata":"le "+n+" lavorazioni copiate"} da «${S.appunti.da||"un preventivo"}».`:"Incolla qui le lavorazioni che hai copiato con 📋."; }
+document.getElementById("copiaBtn").onclick=()=>{ const p=cur(); if(!p||!SELSET.size) return;
+  const sz=p.sezioni.filter(s=>SELSET.has(s.id)).map(s=>JSON.parse(JSON.stringify(s)));
+  S.appunti={da:p.titolo||"Senza titolo",quando:new Date().toISOString(),sezioni:sz}; save();
+  SEL=false; SELSET.clear(); document.getElementById("selBtn").setAttribute("aria-pressed",false); renderPrev();
+  toast(sz.length===1?"1 lavorazione copiata":sz.length+" lavorazioni copiate"); };
+const incD=document.getElementById("incDlg");
+document.getElementById("incollaBtn").onclick=()=>{ const p=cur(), a=S.appunti; if(!p||VISTA||!a||!(a.sezioni||[]).length) return; const n=a.sezioni.length;
+  document.getElementById("incTit").textContent=n===1?"Incolla 1 lavorazione":`Incolla ${n} lavorazioni`;
+  document.getElementById("incDa").textContent=`Copiate da «${a.da||"un preventivo"}»: ${a.sezioni.map(s=>s.titolo||"Senza nome").slice(0,4).join(", ")}${n>4?" e altre "+(n-4):""}.`;
+  const sl=document.getElementById("incDopo"); sl.innerHTML=p.sezioni.map((s,i)=>`<option value="${s.id}">${i+1} · ${esc((s.titolo||"Senza nome").slice(0,40))}</option>`).join("");
+  if(p.sezioni.length) sl.value=p.sezioni[p.sezioni.length-1].id;
+  const dopo=incD.querySelector('input[value="dopo"]'); dopo.disabled=!p.sezioni.length; sl.disabled=!p.sezioni.length; incD.querySelector('input[value="fondo"]').checked=true;
+  incD.showModal(); };
+document.getElementById("incDopo").addEventListener("change",()=>{ incD.querySelector('input[value="dopo"]').checked=true; });
+document.getElementById("incNo").onclick=()=>incD.close();
+document.getElementById("incSi").onclick=()=>{ const p=cur(), a=S.appunti; incD.close(); if(!p||!a) return;
+  const nuove=a.sezioni.map(x=>{ const s=JSON.parse(JSON.stringify(x)); s.id=uid(); s.flag=false; s.manuale=true; delete s.imp; delete s.orig; (s.righe||[]).forEach(r=>r.id=uid()); return s; });
+  let at=p.sezioni.length; if(incD.querySelector('input[value="dopo"]').checked){ const k=p.sezioni.findIndex(s=>s.id===document.getElementById("incDopo").value); if(k>=0) at=k+1; }
+  p.sezioni.splice(at,0,...nuove); nuove.forEach(s=>INCOLLATE.add(s.id));
+  PORD="stampa"; PDIR=1; FSET.clear(); F2SET.clear(); save(); renderPrev();
+  const d=SL.querySelector(`[data-sid="${nuove[0].id}"]`); if(d) d.scrollIntoView({block:"center",behavior:"smooth"});
+  toast(nuove.length===1?"1 lavorazione incollata":nuove.length+" lavorazioni incollate"); };
 SL.addEventListener("click",e=>{ if(REORD&&e.target.closest("summary")) e.preventDefault(); },true);
 SL.addEventListener("dragstart",e=>{ const d=e.target.closest("details.sec"); if(!REORD||!d) return; DRAG=d.dataset.sid; d.classList.add("dragging"); e.dataTransfer.effectAllowed="move"; try{ e.dataTransfer.setData("text/plain",DRAG); }catch(x){} });
 SL.addEventListener("dragend",()=>{ DRAG=null; SL.querySelectorAll(".sec").forEach(x=>x.classList.remove("dragging","drop-before","drop-after")); });
@@ -4118,7 +4186,7 @@ document.querySelectorAll("[data-fval]").forEach(b=>b.onclick=()=>{ if(REORD) se
 document.querySelectorAll("[data-fall]").forEach(b=>b.onclick=()=>{ (b.dataset.fall==="prez"?FSET:F2SET).clear(); renderPrev(); });
 document.querySelector(".sec-cols").addEventListener("click",e=>{ const t=e.target.closest("[data-sort]"); if(!t||!cur()) return; if(REORD) setReord(false);
   const k=t.dataset.sort; if(PORD===k) PDIR=-PDIR; else { PORD=k; PDIR=1; } if(k==="n"&&PDIR>0) PORD="stampa"; renderPrev(); });
-document.getElementById("gommaBtn").onclick=()=>{ chiudiMenu(); PORD="stampa"; PDIR=1; FSET.clear(); F2SET.clear(); REORD=false; document.getElementById("reordBtn").setAttribute("aria-pressed",false); APERTE.clear(); TBOX.clear(); renderPrev(); };
+document.getElementById("gommaBtn").onclick=()=>{ chiudiMenu(); PORD="stampa"; PDIR=1; FSET.clear(); F2SET.clear(); REORD=false; document.getElementById("reordBtn").setAttribute("aria-pressed",false); SEL=false; SELSET.clear(); document.getElementById("selBtn").setAttribute("aria-pressed",false); APERTE.clear(); TBOX.clear(); renderPrev(); };
 (function(){ const s=document.querySelector(".lp-logo"), d=document.getElementById("bandLogo"); if(s&&d){ const c=s.cloneNode(true); c.classList.remove("lp-logo"); c.classList.add("band-logo"); c.removeAttribute("id"); d.appendChild(c); } })();
 document.getElementById("umBtn").onclick=e=>{ e.stopPropagation(); const m=document.getElementById("umMenu"), apri=m.hidden; chiudiMenu(); m.hidden=!apri;
   document.getElementById("umAdmin").hidden=document.getElementById("adminBtn").hidden; document.getElementById("umBadge").textContent=document.getElementById("admBadge").textContent;
