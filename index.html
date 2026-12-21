@@ -1271,6 +1271,18 @@ details.aq[open] .chev{ transform:rotate(-135deg); margin-top:4px; }
 .ai-it{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); }
 .ai-it .ai-use{ height:36px; padding:0 12px; font-size:15px; } .ai-d{ min-width:0; } .ai-d small{ display:block; color:var(--ink-soft); font-size:13px; }
 .ai-p{ text-align:right; display:flex; flex-direction:column; align-items:flex-end; } .ai-p small{ font-size:12px; color:var(--ink-soft); margin-top:3px; }
+/* v1.40: matita su Tipo e Categoria in Acquisti */
+#acqRows .ed-c{ position:relative; display:block; min-width:0; overflow:visible; cursor:default; }
+#acqRows .ed-c .ed-tx{ display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#acqRows .ed-pen{ position:absolute; right:0; top:50%; transform:translateY(-50%); width:30px; height:30px; padding:0; border-radius:8px; border:2px solid var(--tape); background:var(--surface); font-size:15px; line-height:1; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .12s; }
+#acqRows .ed-c:hover .ed-pen,#acqRows .ed-c.tocca .ed-pen,#acqRows .ed-pen:focus-visible{ opacity:1; pointer-events:auto; }
+#acqRows .ed-pen:hover{ background:var(--tape); }
+.menu-acqed{ position:absolute; overflow-y:auto; min-width:240px; border-color:var(--tape) !important; }
+.menu-acqed .me-h{ margin:8px 10px 2px; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft); }
+.menu-acqed .me-h:first-child{ margin-top:4px; }
+.menu-acqed button{ font-size:16px !important; padding:7px 12px !important; flex:none; }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .menu-acqed{ border-color:#4FA3AC !important; } }
+:root[data-theme="dark"] .menu-acqed{ border-color:#4FA3AC !important; }
 </style>
 </head>
 <body>
@@ -1375,7 +1387,7 @@ details.aq[open] .chev{ transform:rotate(-135deg); margin-top:4px; }
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl" id="bandLogo"></div>
-    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.39</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.40</p></div>
     <div class="hr"><div class="um">
       <button class="um-btn" id="umBtn" type="button" aria-haspopup="true" aria-label="Il mio account"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg><span class="um-car">▾</span></button>
       <div class="dd-menu um-menu" id="umMenu" hidden role="menu"><p class="dd-h" id="umMail"></p>
@@ -2137,7 +2149,7 @@ function acqUnisci(kn,ko){ const a=S.acquisti[kn], b=S.acquisti[ko]; if(!a||!b) 
   b.n=(b.n||0)+(a.n||0); if(a.data>b.data){ b.data=a.data; b.prezzo=a.prezzo; b.forn=a.forn; }
   b.storia=[...(b.storia||[]),...(a.storia||[]).filter(x=>!(b.storia||[]).some(y=>y.k===x.k))];
   S.preventivi.forEach(p=>(p.sezioni||[]).forEach(s=>s.righe.forEach(r=>{ if(r.acq===kn) r.acq=ko; else if(!r.acq&&(r.nome||"").toLowerCase()===a.desc.toLowerCase()) r.nome=b.desc; })));
-  delete S.acquisti[kn]; delete S.acqTipo[kn]; delete S.acqDubbi[kn];
+  delete S.acquisti[kn]; delete S.acqTipo[kn]; if(S.acqCat) delete S.acqCat[kn]; delete S.acqDubbi[kn];
   Object.values(S.acqDubbi).forEach(d=>{ if(d.c===kn) d.c=ko; }); ACQ_IDX=null; }
 function dubbiAperti(){ return Object.entries(S.acqDubbi).filter(([k,d])=>S.acquisti[k]&&S.acquisti[d.c]&&k!==d.c); }
 const dubD=document.getElementById("dubDlg");
@@ -2224,7 +2236,7 @@ afMenu.addEventListener("click",e=>{ e.stopPropagation(); const it=e.target.clos
   afDisegna(); renderAcq(); });
 document.getElementById("afCerca").oninput=afDisegna;
 document.addEventListener("click",()=>{ if(!afMenu.hidden) afChiudi(); }); document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!afMenu.hidden) afChiudi(); });
-S.acqTipo=S.acqTipo||{};
+S.acqTipo=S.acqTipo||{}; S.acqCat=S.acqCat||{};
 // Categorie di prodotto: regole sulle parole della descrizione (la prima che corrisponde vince)
 const CAT_VARIE=new Set(["Pasti e bevande","Carburante e auto","Ufficio e servizi vari"]);
 const CAT_REGOLE=[
@@ -2257,7 +2269,7 @@ function catAuto(desc,tipo){ const n=normDesc(desc); const key=n+"|"+tipo; if(CA
 const catAcq=(k,o)=>(S.acqCat&&S.acqCat[k])||catAuto(o.desc,S.acqTipo[k]||o.tipo||"mat");
 const CAT_SERV=new Set(["Noli e trasporti","Smaltimento rifiuti","Lavori e servizi di terzi"]);
 const umBreve=u=>{ u=String(u||"").trim(); if(/corpo/i.test(u)) return "a corpo"; u=u.replace(/^\/\s*/,"").replace(/^(al|allo|alla|all'|ai|agli|alle|a|per)\s+/i,"").replace(/^all'/i,""); return u?"/"+u:""; };
-const tipoAcq=(k,o)=>{ if(S.acqTipo[k]) return S.acqTipo[k]; const c=catAcq(k,o); return CAT_VARIE.has(c)?"varie":CAT_SERV.has(c)?"serv":(o.tipo||"mat"); };
+const tipoAcq=(k,o)=>{ if(S.acqTipo[k]) return S.acqTipo[k]; const c=catAcq(k,o); return CAT_VARIE.has(c)?"varie":CAT_SERV.has(c)?"serv":(S.acqCat&&S.acqCat[k]?"mat":(o.tipo||"mat")); };
 const TIPO_ACQ={mat:["🧱","Materiali"],serv:["🛠️","Servizi"],varie:["🧾","Varie"]};
 document.getElementById("acqGomma").onclick=()=>{ chiudiMenu(); afChiudi(); Object.keys(AF).forEach(k=>AF[k]=null); ACQ_AP.clear(); ORD="nome"; ODIR=1; renderAcq(); };
 document.querySelector("#acqBar2 .acq-head").addEventListener("click",e=>{ const t=e.target.closest("[data-asort]"); if(!t) return; const k=t.dataset.asort;
@@ -2287,8 +2299,8 @@ function renderAcq(){
   r.sort((a,b)=>(cmp(a,b)||a.desc.localeCompare(b.desc,"it"))*ODIR);
   const tot=r.length; r=r.slice(0,300); ACQ_VIS=new Map(r.map(o=>[o.k,o]));
   document.getElementById("acqRows").innerHTML=r.map(o=>`<details class="aq" data-ak="${esc(o.k)}" ${ACQ_AP.has(o.k)?"open":""}><summary class="aqg">
-      <span class="tp" title="${TIPO_ACQ[o.t][1]}">${TIPO_ACQ[o.t][0]} <small>${TIPO_ACQ[o.t][1]}</small></span>
-      <span class="c" title="${esc(o.c)}">${esc(o.c)}</span>
+      <span class="tp ed-c" data-aed="tipo"><span class="ed-tx" title="${TIPO_ACQ[o.t][1]}">${TIPO_ACQ[o.t][0]} <small>${TIPO_ACQ[o.t][1]}</small></span><button type="button" class="ed-pen" data-aed-btn="tipo" data-tip-t="Cambia tipo" data-tip-d="Materiali, Servizi o Varie (le Varie non compaiono nei preventivi)." aria-label="Cambia tipo">✏️</button></span>
+      <span class="c ed-c" data-aed="cat"><span class="ed-tx" title="${esc(o.c)}">${esc(o.c)}</span><button type="button" class="ed-pen" data-aed-btn="cat" data-tip-t="Cambia categoria" data-tip-d="Scegli un'altra categoria per questo prodotto." aria-label="Cambia categoria">✏️</button></span>
       <span class="d">${esc(o.desc)}${(o.alias||[]).length?`<small title="${esc(o.alias.join("\n"))}">anche come: ${esc(o.alias.slice(0,2).join(" · "))}${o.alias.length>2?" e altre "+(o.alias.length-2):""}</small>`:""}</span>
       <span class="f" title="${esc(o.forn||"")}">${esc(o.forn||"")}</span><span class="w">${dataIt(o.data)}</span>
       <span class="p"><b class="pcs">${eur2.format(o.prezzo)}</b><small>${esc(o.um)}</small></span>
@@ -2297,6 +2309,31 @@ function renderAcq(){
     +(!tot?`<p class="more">Niente trovato con questi filtri.</p>`:"");
 }
 let ACQ_VIS=new Map(); const ACQ_AP=new Set();
+// v1.40: cambio a mano di tipo e categoria con la matita
+const CAT_TUTTE=[...new Set([...CAT_REGOLE.map(x=>x[0]),"Altri materiali","Lavori e servizi di terzi"])];
+const gruppoCat=c=>CAT_VARIE.has(c)?"varie":CAT_SERV.has(c)?"serv":"mat";
+const menuAcqEd=document.createElement("div"); menuAcqEd.className="menu-tipo menu-acqed"; menuAcqEd.hidden=true; document.body.appendChild(menuAcqEd);
+function chiudiAcqEd(){ menuAcqEd.hidden=true; document.querySelectorAll("#acqRows .ed-c.tocca").forEach(x=>x.classList.remove("tocca")); }
+function apriAcqEd(btn,k,cosa){
+  const o=S.acquisti[k]; if(!o) return; const t=tipoAcq(k,o), c=catAcq(k,o);
+  if(cosa==="tipo") menuAcqEd.innerHTML=`<p class="me-h">Tipo</p>`+Object.entries(TIPO_ACQ).map(([x,[i,n]])=>`<button type="button" data-v="${x}" class="${x===t?"on":""}">${i} ${n}</button>`).join("");
+  else menuAcqEd.innerHTML=Object.entries(TIPO_ACQ).map(([g,[i,n]])=>`<p class="me-h">${i} ${n}</p>`+CAT_TUTTE.filter(x=>gruppoCat(x)===g).sort((a,b)=>a.localeCompare(b,"it")).map(x=>`<button type="button" data-v="${esc(x)}" class="${x===c?"on":""}">${esc(x)}</button>`).join("")).join("");
+  menuAcqEd.hidden=false; const b=btn.getBoundingClientRect(), W=document.documentElement.clientWidth, H=window.innerHeight;
+  menuAcqEd.style.maxHeight=Math.min(H-24,460)+"px"; const m=menuAcqEd.getBoundingClientRect();
+  let x=b.left, y=b.bottom+4; if(x+m.width>W-8) x=Math.max(8,W-8-m.width); if(y+m.height>H-8) y=Math.max(8,b.top-4-m.height);
+  menuAcqEd.style.left=(x+window.scrollX)+"px"; menuAcqEd.style.top=(y+window.scrollY)+"px";
+  const on=menuAcqEd.querySelector("button.on"); if(on) on.scrollIntoView({block:"nearest"});
+  menuAcqEd.onclick=e=>{ const v=e.target.closest("[data-v]"); if(!v) return; const val=v.dataset.v; chiudiAcqEd();
+    if(cosa==="tipo"){ if(val===t) return; S.acqTipo[k]=val; save(); renderAcq(); toast("Tipo cambiato in «"+TIPO_ACQ[val][1]+"»"); }
+    else { if(val===c) return; S.acqCat=S.acqCat||{}; S.acqCat[k]=val; delete S.acqTipo[k]; save(); renderAcq(); toast("Categoria cambiata in «"+val+"»"); } };
+}
+document.getElementById("acqRows").addEventListener("click",e=>{ const cel=e.target.closest(".ed-c"); if(!cel) return; e.preventDefault(); e.stopPropagation();
+  const d=cel.closest("details.aq"); if(!d) return; const pen=e.target.closest("[data-aed-btn]");
+  if(pen){ apriAcqEd(pen,d.dataset.ak,pen.dataset.aedBtn); cel.classList.add("tocca"); }
+  else { const era=cel.classList.contains("tocca"); chiudiAcqEd(); if(!era) cel.classList.add("tocca"); } },true);
+document.addEventListener("click",e=>{ if(!menuAcqEd.hidden&&!menuAcqEd.contains(e.target)&&!e.target.closest("[data-aed-btn]")) chiudiAcqEd(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!menuAcqEd.hidden) chiudiAcqEd(); });
+window.addEventListener("scroll",()=>{ if(!menuAcqEd.hidden) chiudiAcqEd(); },{passive:true});
 // storico di un prodotto, nello stesso ordine scelto per l'elenco
 function storiaHtml(o){ const e=[...(o.st||storiaDi(o))];
   const c={prezzo:(a,b)=>a.p-b.p,forn:(a,b)=>String(a.f||"").localeCompare(String(b.f||""),"it",{sensitivity:"base"})||String(b.d).localeCompare(String(a.d)),data:(a,b)=>String(a.d).localeCompare(String(b.d))}[ORD];
