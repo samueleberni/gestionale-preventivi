@@ -1341,6 +1341,14 @@ body.in-vista .vt1{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 body.in-vista .vista-txt b{ font-size:16px; }
 body.in-vista .vista-txt small{ font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 body.in-vista .vista-btn{ flex:0 1 auto; min-width:0; max-width:50%; height:36px !important; font-size:15px !important; padding:0 12px !important; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:block !important; line-height:36px !important; }
+
+/* v1.45 avviso importazione PDF */
+.imp-avv{ display:flex; flex-direction:column; gap:6px; margin:10px 0 12px; padding:12px 14px; border-radius:10px; border:2px solid #E3A72F; background:#FFF6E0; color:#4A3500; font-size:14px; line-height:1.4; }
+.imp-avv b{ font-weight:700; } .imp-avv ol{ margin:0; padding-left:22px; } .imp-avv li{ margin:2px 0; }
+.imp-avv-ok{ border-color:#1F6F78; background:#DCEFF0; color:#134B53; }
+html[data-theme="dark"] .imp-avv{ background:#3A2E12; color:#F7E3A3; border-color:#C9952A; }
+html[data-theme="dark"] .imp-avv-ok{ background:#123B40; color:#CDEBEE; border-color:#3AA5AF; }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .imp-avv{ background:#3A2E12; color:#F7E3A3; border-color:#C9952A; } :root:not([data-theme="light"]) .imp-avv-ok{ background:#123B40; color:#CDEBEE; border-color:#3AA5AF; } }
 </style>
 </head>
 <body>
@@ -1445,7 +1453,7 @@ body.in-vista .vista-btn{ flex:0 1 auto; min-width:0; max-width:50%; height:36px
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl" id="bandLogo"></div>
-    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.44</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.45</p></div>
     <div class="hr"><div class="um">
       <button class="um-btn" id="umBtn" type="button" aria-haspopup="true" aria-label="Il mio account"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg><span class="um-car">▾</span></button>
       <div class="dd-menu um-menu" id="umMenu" hidden role="menu"><p class="dd-h" id="umMail"></p>
@@ -3243,7 +3251,7 @@ async function docxGriglia(buf){
 }
 function csvGriglia(t){ const sep=(t.split(";").length>t.split(",").length)?";":","; return t.split(/\r?\n/).map(l=>{ const out=[]; let c="",q=false; for(let i=0;i<l.length;i++){ const ch=l[i]; if(ch==='"'){ if(q&&l[i+1]==='"'){ c+='"'; i++; } else q=!q; } else if(ch===sep&&!q){ out.push(c); c=""; } else c+=ch; } out.push(c); return out; }); }
 // --- dalla griglia alle lavorazioni ---
-function analizzaGriglia(righe){
+function analizzaGriglia(righe,rob){
   righe=righe.map(r=>Array.from(r||[],c=>c==null?"":(typeof c==="number"?c:String(c).trim())));
   const ncol=Math.max(0,...righe.map(r=>r.length)); const col={};
   // 1) intestazione
@@ -3271,16 +3279,20 @@ function analizzaGriglia(righe){
     const prezzata=(um&&UM_RX.test(um))||(q!=null&&q>0&&um);
     if(prezzata){
       let lab="";
-      if(n||!voce||t.length>90){ voce={n,desc:t,usata:0}; }
+      if(n||!voce||t.length>90||(rob&&voce.usata&&t.split(/\s+/).length>=5)){ voce={n,desc:t,usata:0}; }
       else if(!voce.usata&&t&&!(()=>{ // altre righe con quantità prima della prossima voce? allora questa è una dicitura ("per esterni")
           for(let k=i+1;k<righe.length;k++){ const x=righe[k]; if(numDi(x)) return false; const u=String(x[col.um]||"").trim(); if(u&&UM_RX.test(u)) return true; } return false; })()){ voce.desc+=(voce.desc?" ":"")+t; } // ultima riga della descrizione
       else lab=t;
       voce.usata++;
       lav.push({gruppo,n:voce.n,voce,lab,um:umNorm(um.toLowerCase().replace(/^m2$|^m²$/,"mq").replace(/^m3$|^m³$/,"mc").replace(/^nr\.?$|^n\.?$/,"cad")),q:q==null||q===0?"":q,p:p==null||p===0?"":p});
+    } else if(rob&&!t&&n){ if(voce&&!voce.usata&&!voce.n) voce.n=n; else voce={n,desc:"",usata:0};
     } else if(t){
       const prossima=righe.slice(i+1).find(x=>x.some(c=>c!==""&&c!=null));
       if(n){ voce={n,desc:t,usata:0}; }
-      else if(prossima&&numDi(prossima)&&t.length<=90){ gruppo=t; voce=null; }
+      else if(prossima&&numDi(prossima)&&t.length<=90&&!(rob&&!testoDi(prossima)&&t!==t.toUpperCase())){ gruppo=t; voce=null; }
+      else if(rob&&voce&&!voce.usata&&voce.desc===""&&voce.n) voce.desc=t;
+      else if(rob&&voce&&voce.usata){ voce={n:"",desc:t,usata:0}; }
+      else if(rob&&!voce&&!(t===t.toUpperCase()&&t.length<=60)){ voce={n:"",desc:t,usata:0}; }
       else if(voce&&!voce.usata) voce.desc+=(voce.desc?" ":"")+t;
       else if(voce) voce.desc+=(voce.desc?"\n":"")+t;
       else if(t.length<=90) gruppo=t;
@@ -3301,12 +3313,12 @@ async function pdfApri(buf){
   if(!pdfjsLib.GlobalWorkerOptions.workerSrc){ const src=document.getElementById("pdfWorkerSrc").textContent; pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([src],{type:"text/javascript"})); }
   return pdfjsLib.getDocument({data:new Uint8Array(buf),isEvalSupported:false,useSystemFonts:true}).promise;
 }
-async function pdfLinee(buf){ // righe di testo con la posizione di ogni pezzo
+async function pdfLinee(buf,rob){ // righe di testo con la posizione di ogni pezzo (rob = lettura robusta per i PDF "particolari")
   const doc=await pdfApri(buf), linee=[];
   for(let n=1;n<=doc.numPages;n++){ const pg=await doc.getPage(n), tc=await pg.getTextContent(); const pezzi=[];
-    tc.items.forEach(it=>{ const t=(it.str||"").replace(/\s+/g," "); if(!t.trim()) return; pezzi.push({x:it.transform[4],y:it.transform[5],w:it.width||0,t}); });
+    tc.items.forEach(it=>{ const t=(it.str||"").replace(/\s+/g," "); if(!t.trim()) return; pezzi.push({x:it.transform[4],y:it.transform[5],w:it.width||0,h:Math.abs(it.transform[3])||it.height||0,t}); });
     pezzi.sort((a,b)=>b.y-a.y||a.x-b.x);
-    let cur=null; pezzi.forEach(p=>{ if(cur&&Math.abs(cur.y-p.y)<=3){ cur.p.push(p); } else { cur={y:p.y,p:[p],pag:n}; linee.push(cur); } });
+    let cur=null; pezzi.forEach(p=>{ const tol=rob?Math.max(3,Math.min(8,(p.h||0)*0.5)):3; if(cur&&Math.abs(cur.y-p.y)<=tol){ cur.p.push(p); } else { cur={y:p.y,p:[p],pag:n}; linee.push(cur); } });
     linee.forEach(l=>{ if(l.pag===n) l.p.sort((a,b)=>a.x-b.x); }); }
   // unisco i pezzi vicini della stessa riga (parole spezzate)
   linee.forEach(l=>{ const m=[]; l.p.forEach(p=>{ const u=m[m.length-1]; if(u&&p.x-(u.x+u.w)<4){ u.t+=(p.x-(u.x+u.w)>1.2?" ":"")+p.t; u.w=p.x+p.w-u.x; } else m.push({...p}); }); l.p=m; });
@@ -3354,8 +3366,8 @@ function pdfSommano(L){
     if(c){ const rt=rerTitolo(c), a=radici(rt), b=radici(desc.slice(0,70)); if([...a].some(w=>b.has(w))&&rt.length>=20) titolo=rt; }
     return {gruppo,n:x.n,cod:c,codDoc:x.cod.replace(/\.$/,""),titolo:titolo.slice(0,90),desc,um:umNorm(String(x.um||"").toLowerCase().replace(/\.$/,"")),q:x.q===0?"":x.q,p:""}; });
 }
-async function pdfGriglia(buf){
-  const L=await pdfLinee(buf);
+async function pdfGriglia(buf,rob){
+  const L=await pdfLinee(buf,rob);
   // 1) intestazione con le colonne
   let H=null;
   for(const l of L){ const m={}; l.p.forEach(p=>{ const t=p.t.toLowerCase().trim();
@@ -3379,6 +3391,8 @@ async function pdfGriglia(buf){
     const r=["","","","","",""]; const testo=[];
     l.p.forEach((p,i)=>{ const t=p.t.trim();
       if(i===0&&/^\d{1,3}[a-z]?\.?$|^[A-Z]?\d{2}(\.\d+)*$/.test(t)&&p.x<ax.um-100&&l.p.length>1){ r[0]=t.replace(/\.$/,""); return; }
+      if(rob&&i===0&&p.x<ax.um-100){ // numero della voce attaccato al testo ("1 Scavo…", "1.2) Scavo…") o da solo sulla riga
+        const m=t.match(/^(\d{1,3}(?:\.\d{1,3}){0,3}[a-z]?)[.)]?(?:\s+(\S.*))?$/); if(m&&(m[2]||l.p.length===1)&&!(m[2]&&UM_RX.test(m[2].trim()))){ r[0]=m[1]; if(m[2]) testo.push(m[2]); return; } }
       if(p.x>=ax.um-12&&UM_RX.test(t)&&!r[2]){ r[2]=t; return; }
       if(isNum(t)&&p.x>ax.um-12){ const k=vicino(p.x+p.w,[["q",ax.q],["p",ax.p],["imp",ax.imp]]); const j={q:3,p:4,imp:5}[k]; if(j&&!r[j]){ r[j]=t; return; } }
       testo.push(t); });
@@ -3419,7 +3433,7 @@ var IMP_MODO="nuovo";
 function apriImporta(modo){ IMP_MODO=modo||"nuovo";
   document.querySelector("#impDlg p.ia-small").textContent=IMP_MODO==="agg"?"Scegli la nuova versione del computo (PDF, Excel o Word). Prima di cambiare qualcosa ti mostro cosa si aggiunge, cosa si toglie e cosa cambia.":"Va bene un computo o una richiesta di preventivo in Excel (.xlsx), Word (.docx), CSV o PDF, anche senza internet. Prendo voci, unità di misura e quantità: tu poi inserisci i prezzi."; document.querySelector("#impDlg h3").textContent=IMP_MODO==="agg"?"Aggiorna dal nuovo modello":"Importa da documento"; document.getElementById("impSi").textContent=IMP_MODO==="agg"?"Aggiorna il preventivo":"Crea il preventivo"; IMP_RIS=null; document.getElementById("impMsg").textContent=""; document.getElementById("impAnte").innerHTML=""; document.getElementById("impSi").hidden=true; impD.showModal(); }
 async function leggiImport(f){
-  const msg=document.getElementById("impMsg"); msg.className="msg"; msg.textContent="Sto leggendo «"+f.name+"»…"; document.getElementById("impSi").hidden=true; document.getElementById("impAnte").innerHTML="";
+  const msg=document.getElementById("impMsg"); msg.className="msg"; msg.textContent="Sto leggendo «"+f.name+"»…"; document.getElementById("impSi").hidden=true; document.getElementById("impAnte").innerHTML=""; IMP_AVV=null; document.getElementById("impSi").textContent=IMP_MODO==="agg"?"Aggiorna il preventivo":"Crea il preventivo";
   try{
     const buf=await f.arrayBuffer(); let lav=null;
     if(/\.xlsx$/i.test(f.name)){ const fg=(await xlsxGriglia(buf)).map(x=>({nome:x.nome,lav:analizzaGriglia(x.righe)})).filter(x=>x.lav&&x.lav.length);
@@ -3430,6 +3444,15 @@ async function leggiImport(f){
     else if(/\.pdf$/i.test(f.name)){ msg.textContent="Leggo il PDF…";
       lav=pdfSommano(await pdfLinee(buf.slice(0)));
       if(!lav||!lav.length) lav=analizzaGriglia(await pdfGriglia(buf.slice(0)));
+      const pb=lav&&lav.length?impProblemi(lav):["vuoto"];
+      if(pb.length){ // qualcosa non torna: riprovo con la lettura robusta (i PDF letti bene non passano mai di qui)
+        let lav2=pdfSommano(await pdfLinee(buf.slice(0),true)); if(!lav2||!lav2.length||impProblemi(lav2).length){ const g=analizzaGriglia(await pdfGriglia(buf.slice(0),true),true); if(g&&g.length&&(!lav2||!lav2.length||impProblemi(g).length<impProblemi(lav2).length)) lav2=g; }
+        const pb2=lav2&&lav2.length?impProblemi(lav2):["vuoto"];
+        if(!lav||!lav.length){ if(lav2&&lav2.length){ lav=lav2; IMP_AVV=pb2.length?{tipo:"dubbio",pb:pb2}:{tipo:"alt"}; } }
+        else if(!pb2.length){ lav=lav2; IMP_AVV={tipo:"alt"}; }
+        else if(lav2&&lav2.length&&pb2.length<pb.length){ lav=lav2; IMP_AVV={tipo:"dubbio",pb:pb2}; }
+        else IMP_AVV={tipo:"dubbio",pb};
+      }
       if(!lav||!lav.length){
         const ll=await pdfLinee(buf.slice(0)); if(ll.reduce((a,l)=>a+l.p.length,0)<10) throw new Error("Il PDF sembra una scansione (un'immagine): non contiene testo da leggere. Fatti mandare il computo in Excel, Word o in un PDF generato dal programma.");
         if(iaKey()&&await ask("Non riesco a riconoscere la tabella di questo PDF. Vuoi che provi Gemini a metterla in ordine? (serve internet)","Prova con Gemini","No")){ msg.textContent="Chiedo a Gemini di metterlo in ordine…"; lav=await pdfLavorazioni(buf.slice(0)); }
@@ -3439,10 +3462,26 @@ async function leggiImport(f){
     if(!lav||!lav.length) throw new Error("Non ho trovato righe con unità di misura e quantità. Se il file è particolare, mandalo a Samuele.");
     if(!/\.xlsx$/i.test(f.name)) IMP_FOGLI=null;
     IMP_RIS={nome:f.name.replace(/\.[^.]+$/,""),lav};
-    if(IMP_MODO==="agg") mostraResoconto(); else mostraAnteprima(); return;
+    if(IMP_MODO==="agg") mostraResoconto(); else mostraAnteprima(); mostraAvvisoImp(); return;
   }catch(e){ const msg=document.getElementById("impMsg"); msg.className="msg err"; msg.textContent=e instanceof TypeError?"Non riesco a leggere il file (o manca internet per i PDF).":e.message; }
 }
 let IMP_FOGLI=null;
+var IMP_AVV=null;
+// segnali di un PDF letto male: tanti nomi uguali, una descrizione con quasi tutto il testo, voci senza nome
+function impProblemi(lav){ const out=[], n=lav.length; if(!n) return out;
+  const base=x=>String(x.titolo||"").split(" – ")[0].trim().toLowerCase();
+  const cnt={}; lav.forEach(x=>{ const b=base(x); if(b) cnt[b]=(cnt[b]||0)+1; });
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+  if(n>=5&&top&&top[1]/n>0.5) out.push(`${top[1]} voci su ${n} hanno lo stesso nome («${(t=>t.charAt(0).toUpperCase()+t.slice(1))(lav.find(x=>base(x)===top[0]).titolo.split(" – ")[0])}»)`);
+  const d={}; lav.forEach(x=>{ const t=String(x.desc||"").split("\n")[0]; d[t]=t.length; }); const L=Object.values(d), tot=L.reduce((a,b)=>a+b,0), mx=Math.max(0,...L);
+  if(n>=3&&mx>2000&&mx>tot*0.6) out.push("una sola voce contiene quasi tutto il testo del documento");
+  const senza=lav.filter(x=>!base(x)).length; if(n>=3&&senza/n>0.3) out.push(`${senza} voci su ${n} sono senza nome`);
+  return out; }
+function mostraAvvisoImp(){ if(!IMP_AVV) return; const A=document.getElementById("impAnte"), d=document.createElement("div");
+  if(IMP_AVV.tipo==="alt"){ d.className="imp-avv imp-avv-ok"; d.innerHTML=`<b>ℹ️ Questo PDF è fatto in modo particolare</b><span>L'ho letto con un metodo alternativo: controlla che nomi e descrizioni delle voci siano giusti.</span>`; }
+  else { d.className="imp-avv"; d.innerHTML=`<b>⚠️ Questo PDF potrebbe non essere stato letto bene</b><span>Anche se a vederlo sembra in ordine, il testo dentro il file è organizzato in modo particolare: ${esc(IMP_AVV.pb.join("; "))}. Controlla l'anteprima qui sotto.</span><span><b>Se non va bene, puoi:</b></span><ol><li>aprire il PDF e fare <b>Stampa → «Salva come PDF»</b> (o «Microsoft Print to PDF»), poi importare il nuovo file;</li><li>chiedere a chi ti ha mandato il computo <b>una copia in Excel</b> e importare quella.</li></ol>`;
+    const bt=IMP_MODO==="agg"?"Aggiorna comunque":"Importa comunque", mg=document.getElementById("impMsg"); document.getElementById("impSi").textContent=bt; mg.textContent=mg.textContent.replace(/«(Crea il preventivo|Aggiorna il preventivo)»/,"«"+bt+"»"); }
+  A.prepend(d); }
 function mostraAnteprima(){
   const msg=document.getElementById("impMsg"), lav=IMP_RIS.lav;
   try{
