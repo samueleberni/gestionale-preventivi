@@ -1349,6 +1349,185 @@ body.in-vista .vista-btn{ flex:0 1 auto; min-width:0; max-width:50%; height:36px
 html[data-theme="dark"] .imp-avv{ background:#3A2E12; color:#F7E3A3; border-color:#C9952A; }
 html[data-theme="dark"] .imp-avv-ok{ background:#123B40; color:#CDEBEE; border-color:#3AA5AF; }
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .imp-avv{ background:#3A2E12; color:#F7E3A3; border-color:#C9952A; } :root:not([data-theme="light"]) .imp-avv-ok{ background:#123B40; color:#CDEBEE; border-color:#3AA5AF; } }
+/* v1.47: Acquisti in sezioni, ricerca, righe su due livelli, sezione Prodotti */
+#acqMenu[hidden],#acqListaSez[hidden],#prodSez[hidden],#prodTb[hidden],#prodBar2[hidden]{ display:none !important; }
+#acqMenu .pm-grid{ padding-top:18px; }
+.am-ico{ font-size:68px; line-height:80px !important; height:80px; }
+#prodTb .ed-sep{ flex:1 1 0 !important; min-width:10px; }
+.back-btn .bk-em{ font-size:21px; line-height:1; }
+/* ricerca */
+.cerca-slot{ display:flex; flex:0 1 400px; min-width:190px; }
+.acq-cerca{ position:relative; display:flex; align-items:center; width:100%; height:46px; border:2px solid var(--ink); border-radius:12px; background:var(--surface); box-sizing:border-box; padding:0 6px 0 10px; gap:6px; }
+.acq-cerca:focus-within{ border-color:var(--tape); box-shadow:0 0 0 3px rgba(31,111,120,.25); }
+.acq-cerca .ac-ic{ font-size:17px; flex:none; }
+.acq-cerca input{ flex:1; min-width:0; height:100%; border:0 !important; background:none !important; box-shadow:none !important; padding:0 !important; font-size:16px; color:var(--ink); outline:none; }
+.acq-cerca .ac-x{ flex:none; width:28px; height:28px; border:0; border-radius:50%; background:var(--surface-2); color:var(--ink); font-size:19px; line-height:1; cursor:pointer; padding:0; }
+.acq-cerca .ac-x[hidden]{ display:none; }
+.acq-sug{ position:absolute; top:calc(100% + 6px); left:-2px; width:max(100%,440px); max-height:min(62vh,540px); overflow-y:auto; overscroll-behavior:contain; background:var(--surface); color:var(--ink); border:2px solid var(--tape); border-radius:12px; box-shadow:0 14px 40px rgba(0,0,0,.28); padding:8px; z-index:80; text-align:left; box-sizing:border-box; }
+.acq-sug[hidden]{ display:none; }
+.sg-t{ margin:2px 8px 6px; font-size:13px; line-height:1.35; color:var(--ink-soft); }
+.sg-h{ margin:8px 8px 2px; font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft); } .sg-h small{ font-size:12px; }
+.sg-i{ display:block; width:100%; text-align:left; border:0; background:none; color:var(--ink); font-size:15px; padding:6px 10px; border-radius:7px; cursor:pointer; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sg-i:hover{ background:var(--surface-2); }
+.sg-m{ margin:2px 10px 4px; font-size:13px; color:var(--ink-soft); font-style:italic; }
+/* elenco: prodotto in grassetto, sotto data e fornitore; prezzo con la variazione */
+:root{ --acols:minmax(0,1fr) minmax(0,1.35fr) minmax(0,4fr) minmax(0,1.35fr) 30px; }
+.aq .d .dn{ display:block; font-size:17px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.aqg .dl{ display:grid; grid-template-columns:104px minmax(0,1fr) auto; gap:10px; align-items:baseline; margin-top:2px; }
+.aq .dl .w,.aq .dl .f,.aq .dl .fx{ font-size:14px !important; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.aq .dl .fx{ text-align:right; }
+.acq-bar2 .acq-head>.hd2{ height:auto !important; line-height:1.2 !important; display:flex; flex-direction:column; }
+.acq-head .hd2 span{ white-space:nowrap; }
+.acq-head .hd2 [data-asort]{ position:relative; }
+.acq-head .hd2 .dl{ font-size:14px; margin-top:1px; }
+.acq-head .hd2 .dl [data-asort]{ font-size:14px !important; }
+#acqCerca{ overflow:visible !important; }
+.aq .p small{ display:flex; align-items:baseline; gap:6px; }
+.avar{ font-style:normal; font-weight:800; font-size:12px; } .avar.up{ color:var(--bronzo-t); } .avar.down{ color:#1E9E5A; } .avar.eq{ color:var(--ink-soft); font-weight:700; }
+.aq-mese{ display:flex; align-items:baseline; gap:10px; margin:18px 4px 6px; } .aq-mese:first-child{ margin-top:2px; }
+.aq-mese b{ font-family:var(--display); font-size:19px; color:var(--tape); } .aq-mese span{ font-size:14px; color:var(--ink-soft); }
+@media (prefers-color-scheme:dark){ .aq-mese b{ color:#6FC3CB; } }
+.aq-al{ margin:0 0 6px; font-size:14px; color:var(--ink-soft); font-style:italic; }
+/* Prodotti: fascia delle spunte */
+.prod-bar2 .prod-sel{ max-width:var(--wmax); margin:0 auto; box-sizing:border-box; padding:0 18px 6px; display:flex; align-items:center; gap:14px; min-height:46px; font-size:16px; color:var(--ink-soft); }
+.prod-sel b{ color:var(--ink); } .ps-b{ display:flex; gap:8px; } .ps-b[hidden]{ display:none; }
+.prod-sel .btn{ height:40px; padding:0 14px; font-size:16px; white-space:nowrap; }
+.prod-sel .btn:disabled{ opacity:.45; cursor:default; }
+/* Prodotti: albero tipo › categoria › prodotto */
+#prodTree{ padding-top:10px; }
+details.pt>summary{ list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px; } details.pt>summary::-webkit-details-marker{ display:none; }
+.pt .chev-c{ margin-left:auto; display:grid; place-items:center; width:30px; flex:none; }
+.pt .pt-act+.chev-c{ margin-left:0; }
+.pt .chev{ width:10px; height:10px; border-right:3px solid currentColor; border-bottom:3px solid currentColor; transform:rotate(45deg); margin-top:-5px; transition:transform .15s; }
+details.pt[open]>summary>.chev-c>.chev{ transform:rotate(-135deg); margin-top:4px; }
+.pt-t{ margin-bottom:14px; }
+.pt-t>summary{ background:var(--tape); color:#fff; border-radius:14px; padding:8px 14px 8px 18px; min-height:50px; box-sizing:border-box; }
+.pt-t[open]>summary{ border-radius:14px 14px 0 0; }
+.pt-t>summary .pt-ic{ font-size:24px; } .pt-t>summary .pt-nm{ font-family:var(--display); font-size:22px; } .pt-t>summary .pt-n{ font-size:15px; color:#fff; opacity:.9; }
+.pt-t>.pt-b{ border:2px solid var(--tape); border-top:0; border-radius:0 0 14px 14px; padding:6px 10px 10px; background:var(--surface); }
+.pt-c+.pt-c{ border-top:1px solid var(--line); }
+.pt-c>summary{ padding:6px 4px 6px 8px; min-height:48px; box-sizing:border-box; border-radius:10px; }
+.pt-c>summary:hover{ background:var(--surface-2); }
+.pt-c>summary .pt-ic{ font-size:20px; } .pt-c>summary .pt-nm{ font-size:17px; }
+.pt-n{ font-size:14px; color:var(--ink-soft); white-space:nowrap; }
+.pt-c>.pt-b{ padding:0 0 10px 40px; }
+.pt-p{ border:1.5px solid var(--line); border-radius:10px; margin-top:6px; background:var(--surface); }
+.pt-p>summary{ padding:5px 4px 5px 6px; min-height:54px; box-sizing:border-box; border-radius:9px; }
+.pt-p>summary:hover{ background:var(--surface-2); }
+.pt-p[open]>summary{ border-radius:9px 9px 0 0; }
+.pt-pn{ min-width:0; flex:1; } .pt-pn>b{ display:block; font-size:16px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pt-pn small{ display:block; font-size:13px; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pt-pr{ color:var(--bronzo-t); }
+.pt-uniti{ font-style:normal; font-weight:700; color:var(--tape); }
+@media (prefers-color-scheme:dark){ .pt-uniti{ color:#6FC3CB; } }
+.pt-act{ display:flex; gap:6px; flex:none; margin-left:auto; opacity:0; transition:opacity .12s; }
+details.pt>summary:hover>.pt-act,details.pt>summary:focus-within>.pt-act{ opacity:1; }
+@media (hover:none){ .pt-act{ opacity:1; } }
+.pt-btn{ width:34px; height:34px; border-radius:8px; border:2px solid var(--tape); background:var(--surface); color:var(--ink); font-size:16px; line-height:1; cursor:pointer; padding:0; }
+.pt-btn:hover{ background:var(--tape); }
+.pt-ck{ flex:none; width:36px; height:36px; border:0; background:none; cursor:pointer; display:grid; place-items:center; padding:0; }
+.pt-ck .dd-ck{ width:20px; height:20px; box-sizing:border-box; border-color:var(--ink-soft); }
+.pt-ck[aria-checked=true] .dd-ck{ background:var(--tape); border-color:var(--tape); }
+.pt-ck[aria-checked=true] .dd-ck::after{ content:""; position:absolute; left:5px; top:1px; width:5px; height:10px; border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(45deg); }
+.pt-det{ padding:4px 14px 12px 48px; border-top:1px solid var(--line); }
+.pd-g{ display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:18px; }
+.pd-h{ margin:10px 0 5px; font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft); }
+.pd-g p{ margin:0; font-size:15px; } .pd-g small{ color:var(--ink-soft); font-size:14px; }
+.pd-nomi{ display:flex; flex-wrap:wrap; gap:6px; } .pd-nomi span{ background:var(--surface-2); border-radius:7px; padding:3px 9px; font-size:14px; }
+.pd-parte{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 0; border-top:1px solid var(--line); font-size:15px; } .pd-parte small{ color:var(--ink-soft); }
+.pd-parte .btn,.pd-b .btn{ height:38px; padding:0 14px; font-size:15px; }
+.pd-b{ margin-top:12px; }
+.pt-vuoto{ margin:6px 0 4px; color:var(--ink-soft); font-style:italic; font-size:14px; }
+.me-tit{ color:var(--ink) !important; }
+@media (max-width:760px){ .pd-g{ grid-template-columns:1fr; } .pt-c>.pt-b{ padding-left:8px; } .pt-det{ padding-left:14px; } .cerca-slot{ min-width:140px; } }
+/* finestre nome e unisci */
+.nome-dlg{ width:min(92vw,520px); }
+.nd-in{ width:100%; height:46px; font-size:17px; padding:0 12px; border:2px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); box-sizing:border-box; }
+.nd-in.sm{ width:auto; flex:1; min-width:120px; height:38px; font-size:16px; } .nd-in.xs{ width:100px; height:38px; text-align:right; font-size:16px; }
+.nd-tipo{ margin-top:12px; } .nd-tipo[hidden]{ display:none; } .nd-tipo button{ flex:1; font-size:16px; }
+.nd-err{ color:var(--bronzo-t); font-weight:700; margin:10px 0 0; } .nd-err[hidden]{ display:none; }
+.nd-btns{ display:flex; justify-content:flex-end; gap:10px; margin-top:18px; }
+.uni-dlg{ width:min(92vw,640px); max-width:640px !important; }
+.uni-h{ font-weight:800; margin:14px 0 6px; } #uniUmBox[hidden]{ display:none; }
+.uni-l{ display:flex; flex-direction:column; gap:2px; max-height:220px; overflow-y:auto; }
+.uni-r{ display:flex; align-items:center; gap:10px; font-size:16px; padding:5px 6px; border-radius:8px; cursor:pointer; } .uni-r:hover{ background:var(--surface-2); }
+.uni-r input[type=radio]{ width:20px; height:20px; flex:none; accent-color:var(--tape); margin:0; }
+.uni-cv{ display:flex; align-items:center; gap:10px; font-size:16px; margin-top:8px; } .uni-sw{ height:38px; padding:0 12px; font-size:18px; }
+@media (max-width:760px){ :root{ --acols:minmax(0,1fr) auto 24px; } .acq-head.aqg{ display:none !important; }
+  .pt-p>summary{ flex-wrap:wrap; } .pt-p .pt-act{ order:5; width:100%; justify-content:flex-end; opacity:1; padding:0 0 4px; } .pt-p .pt-pn small{ white-space:normal; } }
+/* v1.48: prodotti nuovi da confermare, sezione Prezzi */
+#acqMenu .pm-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media (max-width:900px){ #acqMenu .pm-grid{ grid-template-columns:1fr; } }
+.pm-big{ position:relative; }
+.am-badge{ position:absolute; top:-16px; right:18px; box-shadow:0 2px 0 rgba(0,0,0,.15); background:#E3A72F; color:#121619; font-weight:800; font-size:16px; border-radius:999px; padding:4px 12px; }
+.am-badge[hidden]{ display:none; }
+#prezSez[hidden],#prezTb[hidden],#prezBar2[hidden]{ display:none !important; }
+#prezTb .ed-sep{ flex:1 1 0 !important; min-width:10px; }
+/* controllo prodotti nuovi */
+.cf-r{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 16px; align-items:center; padding:10px 4px; border-top:1px solid var(--line); }
+.cf-p{ min-width:0; } .cf-p b{ display:block; font-size:16px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .cf-p small,.cf-sim small{ display:block; font-size:13px; color:var(--ink-soft); }
+.cf-sc{ display:flex; gap:8px; align-items:center; }
+.cf-sc select{ height:40px; border:2px solid var(--line); border-radius:9px; background:var(--surface); color:var(--ink); font-size:15px; padding:0 8px; max-width:230px; }
+.cf-sc .btn,.cf-b .btn{ height:40px; padding:0 14px; font-size:15px; white-space:nowrap; }
+.cf-dub{ display:flex; gap:12px; align-items:center; } .cf-sim{ font-size:14px; max-width:320px; } .cf-b{ display:flex; gap:8px; }
+.pt-nuovo{ font-style:normal; font-weight:800; color:#B7791F; }
+@media (prefers-color-scheme:dark){ .pt-nuovo{ color:#E3A72F; } }
+@media (max-width:900px){ .cf-r{ grid-template-columns:1fr; } .cf-dub{ flex-wrap:wrap; } }
+/* Prezzi: schede e scelta del prodotto */
+:root{ --pz-s1:#257de0; --pz-s2:#f47230; --pz-s3:#00b894; --pz-s4:#f2a600; --pz-s5:#ee7fac; --pz-s6:#008a17; --pz-s7:#6a4ce2; --pz-altri:#9a9a9a; --pz-bar:#1F6F78; --pz-best:#0aac23; }
+@media (prefers-color-scheme:dark){ :root{ --pz-s1:#338ced; --pz-s2:#e76624; --pz-s3:#00a888; --pz-s4:#d28e05; --pz-s5:#e24d8b; --pz-s6:#0aac23; --pz-s7:#9887ef; --pz-altri:#8a8a8a; --pz-bar:#3E9AA3; } }
+.prez-bar2 .prez-tabs{ max-width:var(--wmax); margin:0 auto 6px; box-sizing:border-box; display:flex; width:calc(100% - 36px); }
+.prez-tabs button{ flex:1; height:46px; font-size:17px; padding:0 10px !important; white-space:nowrap; }
+.prez-tabs button[aria-pressed="true"]{ background:var(--tape) !important; color:#fff !important; }
+#prezSez{ padding-top:14px; }
+.pz-scegli{ display:flex; align-items:center; gap:16px; background:var(--surface); border:2px solid var(--line); border-radius:14px; padding:12px 16px; margin-bottom:14px; }
+.pz-scegli[hidden]{ display:none; }
+.pz-lab{ font-weight:800; font-size:15px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; }
+#pzScelto{ flex:1; min-width:0; } #pzScelto b{ display:block; font-size:20px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } #pzScelto small{ color:var(--ink-soft); font-size:14px; }
+.pz-vuoto{ color:var(--ink-soft); font-style:italic; }
+#pzCerca{ flex:0 1 380px; overflow:visible !important; }
+.pz-i{ display:flex !important; justify-content:space-between; gap:12px; } .pz-i span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .pz-i small{ color:var(--ink-soft); flex:none; }
+.pz-tiles{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:14px; }
+.pz-tile{ background:var(--surface); border:2px solid var(--line); border-radius:14px; padding:12px 16px; display:flex; flex-direction:column; gap:2px; }
+.pz-tile span{ font-size:14px; font-weight:800; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; }
+.pz-tile b{ font-family:var(--display); font-size:30px; line-height:1.15; } .pz-tile b i{ font-style:normal; font-size:16px; color:var(--ink-soft); font-family:inherit; }
+.pz-tile small{ font-size:14px; color:var(--ink-soft); }
+.pz-var.up b{ color:var(--bronzo-t); } .pz-var.down b{ color:#1E9E5A; }
+.pz-big{ grid-column:1/-1; } .pz-big b{ font-size:36px; }
+.pz-card{ background:var(--surface); border:2px solid var(--line); border-radius:14px; padding:14px 18px 16px; margin-bottom:14px; }
+.pz-tit{ margin:0 0 8px; font-weight:800; font-size:16px; }
+.pz-leg{ display:flex; flex-wrap:wrap; gap:6px 18px; margin:0 0 6px; font-size:14px; }
+.pz-leg span{ display:inline-flex; align-items:center; gap:6px; } .pz-leg i{ width:12px; height:12px; border-radius:50%; display:inline-block; } .pz-leg small{ color:var(--ink-soft); }
+.pz-uno{ margin:0 0 6px; font-size:14px; color:var(--ink-soft); }
+.pz-graf{ position:relative; }
+.pz-svg{ width:100%; height:auto; display:block; overflow:visible; }
+.pz-grid{ stroke:var(--line); stroke-width:1; } .pz-base{ stroke:var(--ink-soft); stroke-width:1.5; } .pz-tick{ stroke:var(--ink-soft); stroke-width:1; }
+.pz-ax{ fill:var(--ink-soft); font-size:14px; font-family:inherit; }
+.pz-lab{ fill:var(--ink); font-size:15px; font-weight:800; font-family:inherit; }
+.pz-line{ fill:none; stroke:var(--ink-soft); stroke-width:2; stroke-linejoin:round; opacity:.55; }
+.pz-dot{ stroke:var(--surface); stroke-width:2; } .pz-hit{ fill:transparent; cursor:pointer; }
+.pz-pt.on .pz-dot{ r:8; }
+.pz-tip{ position:absolute; transform:translate(-50%,calc(-100% - 14px)); background:var(--surface); color:var(--ink); border:2px solid var(--tape); border-radius:10px; padding:6px 10px; font-size:13px; pointer-events:none; white-space:nowrap; box-shadow:0 6px 18px rgba(0,0,0,.2); display:flex; flex-direction:column; }
+.pz-tip[hidden]{ display:none; } .pz-tip b{ font-size:16px; }
+.pz-tab{ background:var(--surface); border:2px solid var(--line); border-radius:14px; padding:4px 18px; margin-bottom:14px; }
+.pz-tab summary{ cursor:pointer; font-weight:700; padding:8px 0; color:var(--ink-soft); }
+.pz-tr{ display:grid; grid-template-columns:120px minmax(0,1fr) 110px 120px; gap:10px; padding:6px 0; border-top:1px solid var(--line); font-size:15px; font-variant-numeric:tabular-nums; }
+.pz-tr .n{ text-align:right; } .pz-th{ font-weight:800; color:var(--ink-soft); font-size:13px; text-transform:uppercase; }
+.pz-frase{ margin:0 0 12px; font-size:16px; }
+.pz-bars{ display:flex; flex-direction:column; gap:10px; }
+.pz-br{ display:grid; grid-template-columns:minmax(0,260px) minmax(0,1fr); grid-template-rows:auto auto; gap:2px 16px; align-items:center; text-align:left; background:none; border:0; padding:4px 6px; border-radius:10px; color:inherit; font:inherit; width:100%; box-sizing:border-box; }
+button.pz-br{ cursor:pointer; } button.pz-br:hover{ background:var(--surface-2); }
+.pz-bn{ grid-row:1/3; font-size:16px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:flex; flex-direction:column; }
+.pz-best{ font-style:normal; font-size:13px; font-weight:800; color:#138a2b; }
+@media (prefers-color-scheme:dark){ .pz-best{ color:#3ccf55; } }
+.pz-bt{ display:flex; align-items:center; gap:10px; min-width:0; } .pz-bt b{ white-space:nowrap; font-size:16px; } .pz-bt b i{ font-style:normal; font-weight:400; font-size:13px; color:var(--ink-soft); }
+.pz-bb{ height:22px; border-radius:0 4px 4px 0; background:var(--pz-bar); flex:none; max-width:calc(100% - 130px); }
+.pz-br.best .pz-bb{ background:var(--pz-best); } .pz-bb.alt{ background:var(--pz-altri); }
+.pz-bi{ font-size:13px; color:var(--ink-soft); }
+.pz-ctrl{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:14px; } .pz-ctrl .seg button{ padding:9px 14px; font-size:16px; }
+.pz-ctrl .seg button[aria-pressed="true"]{ background:var(--tape); color:#fff; }
+.pz-nota{ margin-top:0; }
+@media (max-width:760px){ .pz-tiles{ grid-template-columns:1fr; } .pz-br{ grid-template-columns:1fr; } .pz-bn{ grid-row:auto; } .pz-scegli{ flex-wrap:wrap; } .prez-tabs button{ font-size:14px; } }
 </style>
 </head>
 <body>
@@ -1453,7 +1632,7 @@ html[data-theme="dark"] .imp-avv-ok{ background:#123B40; color:#CDEBEE; border-c
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl" id="bandLogo"></div>
-    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.46</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.48</p></div>
     <div class="hr"><div class="um">
       <button class="um-btn" id="umBtn" type="button" aria-haspopup="true" aria-label="Il mio account"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg><span class="um-car">▾</span></button>
       <div class="dd-menu um-menu" id="umMenu" hidden role="menu"><p class="dd-h" id="umMail"></p>
@@ -1513,12 +1692,14 @@ html[data-theme="dark"] .imp-avv-ok{ background:#123B40; color:#CDEBEE; border-c
     <button class="btn sq gomma" id="gommaBtn" data-tip-t="Pulisci" data-tip-d="Toglie filtri e ordinamenti (torna all'ordine per numero), chiude il riordino e richiude tutte le lavorazioni." aria-label="Pulisci"><svg viewBox="0 0 26 26" width="25" height="25" aria-hidden="true"><path d="M3.5 16.5L14 6a2.2 2.2 0 0 1 3.1 0l4.4 4.4a2.2 2.2 0 0 1 0 3.1L13 22H8.6z" fill="#fff"/><path d="M3.5 16.5l5.5 5.5" stroke="#B71C1C" stroke-width="1.6"/><path d="M8.2 11.8l6 6" stroke="#F4A7A7" stroke-width="2.4"/><path d="M12 22.5h11" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
   <div class="ed-tools" id="acqTb" hidden>
+    <button class="btn sq ghost back-btn" data-aback data-tip-t="Menu acquisti" data-tip-d="Torna al menu degli acquisti: Acquisti e Prodotti." aria-label="Menu acquisti"><span class="bk-ar">‹</span><span class="bk-em">🧾</span></button>
     <span class="ed-sep"></span>
     <span class="save-slot" id="saveSlotAcq"></span>
     <span class="ed-sep"></span>
     <button class="btn sq ghost" id="acqFic" data-tip-t="Aggiorna da Fatture in Cloud" data-tip-d="" aria-label="Aggiorna da Fatture in Cloud">🔄</button>
     <label class="btn sq ghost" id="acqZip" data-tip-t="Importa zip XML" data-tip-d="Carica lo zip (o i file XML) delle fatture elettroniche: serve per chi non usa Fatture in Cloud." aria-label="Importa zip XML">📥<input type="file" id="fatFile" accept=".zip,.xml,.p7m" multiple hidden></label>
-    <button class="btn sq ghost" id="dubBtn" hidden data-tip-t="Descrizioni da controllare" data-tip-d="Descrizioni nuove che assomigliano ad articoli che hai già: dimmi se sono lo stesso articolo." aria-label="Descrizioni da controllare">⚠️<span class="cnt" id="dubCnt"></span></button>
+    <span class="ed-sep"></span>
+    <span class="cerca-slot" id="cercaSlotAcq"><div class="acq-cerca" id="acqCerca"><span class="ac-ic" aria-hidden="true">🔍</span><input id="acqQ" placeholder="Cerca tipo, categoria, prodotto, fornitore…" autocomplete="off" aria-label="Cerca"><button type="button" class="ac-x" id="acqQx" hidden aria-label="Cancella la ricerca" data-tip-t="Cancella" data-tip-d="Toglie la parola cercata.">×</button><div class="acq-sug" id="acqSug" hidden></div></div></span>
     <span class="ed-sep"></span>
     <div class="dd"><button class="btn sq ghost af-btn" data-af="tipo" aria-haspopup="true" data-tip-t="Tipo" data-tip-d="Materiali, servizi o varie." aria-label="Tipo">🧱</button></div>
     <div class="dd"><button class="btn sq ghost af-btn" data-af="cat" aria-haspopup="true" data-tip-t="Categoria" data-tip-d="Intonaci, massetti, inerti… tutti i prodotti di una famiglia." aria-label="Categoria"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><path d="M6 15a3 3 0 0 1 3-3h15l5 6h26a3 3 0 0 1 3 3v6H6z" fill="#E8A33B"/><path d="M6 24h52v26a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#F6C453"/><rect x="22" y="32" width="20" height="14" rx="2" fill="#fff" opacity=".9"/><path d="M26 37h12M26 41h8" stroke="#E8A33B" stroke-width="2.5" stroke-linecap="round"/></svg></button></div>
@@ -1528,6 +1709,27 @@ html[data-theme="dark"] .imp-avv-ok{ background:#123B40; color:#CDEBEE; border-c
     <div class="dd"><button class="btn sq ghost af-btn" data-af="mese" aria-haspopup="true" data-tip-t="Mese" data-tip-d="Mostra solo i prodotti comprati in certi mesi." aria-label="Mese">🗓️</button></div>
     <span class="ed-sep"></span>
     <button class="btn sq gomma" id="acqGomma" data-tip-t="Pulisci" data-tip-d="Toglie ricerca, filtri e ordinamenti." aria-label="Pulisci"><svg viewBox="0 0 26 26" width="25" height="25" aria-hidden="true"><path d="M3.5 16.5L14 6a2.2 2.2 0 0 1 3.1 0l4.4 4.4a2.2 2.2 0 0 1 0 3.1L13 22H8.6z" fill="#fff"/><path d="M3.5 16.5l5.5 5.5" stroke="#B71C1C" stroke-width="1.6"/><path d="M8.2 11.8l6 6" stroke="#F4A7A7" stroke-width="2.4"/><path d="M12 22.5h11" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="ed-tools" id="prodTb" hidden>
+    <button class="btn sq ghost back-btn" data-aback data-tip-t="Menu acquisti" data-tip-d="Torna al menu degli acquisti: Acquisti e Prodotti." aria-label="Menu acquisti"><span class="bk-ar">‹</span><span class="bk-em">🧾</span></button>
+    <span class="ed-sep"></span>
+    <span class="save-slot" id="saveSlotProd"></span>
+    <span class="ed-sep"></span>
+    <button class="btn sq ghost" id="dubBtn" hidden data-tip-t="Prodotti nuovi da controllare" data-tip-d="" aria-label="Prodotti nuovi da controllare">🆕<span class="cnt" id="dubCnt"></span></button>
+    <span class="cerca-slot" id="cercaSlotProd"></span>
+    <span class="ed-sep"></span>
+    <button class="btn wide primary" id="prodNuovaCat" data-tip-t="Nuova categoria" data-tip-d="Crea una categoria tua (es. «Intonaci Sbrighi») dentro Materiali, Servizi o Varie." aria-label="Nuova categoria"><b class="plus">+</b>📁</button>
+    <button class="btn sq ghost" id="prodApri" data-tip-t="Apri tutte" data-tip-d="Apre tutte le categorie per vedere i prodotti." aria-label="Apri tutte"><svg viewBox="0 0 26 26" width="24" height="24" aria-hidden="true"><rect x="1" y="2" width="10" height="10" rx="2" fill="#1E9E5A"/><path d="M6 4.5v5M3.5 7h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M14 7h11M6 16h19M6 21h19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <button class="btn sq ghost" id="prodChiudi" data-tip-t="Chiudi tutte" data-tip-d="Chiude tutte le categorie: vedi solo l'elenco." aria-label="Chiudi tutte"><svg viewBox="0 0 26 26" width="24" height="24" aria-hidden="true"><rect x="1" y="2" width="10" height="10" rx="2" fill="#D62828"/><path d="M3.5 7h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M14 7h11M6 16h19M6 21h19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".45"/></svg></button>
+    <span class="ed-sep"></span>
+    <button class="btn sq gomma" id="prodGomma" data-tip-t="Pulisci" data-tip-d="Toglie la ricerca e le spunte e richiude le categorie." aria-label="Pulisci"><svg viewBox="0 0 26 26" width="25" height="25" aria-hidden="true"><path d="M3.5 16.5L14 6a2.2 2.2 0 0 1 3.1 0l4.4 4.4a2.2 2.2 0 0 1 0 3.1L13 22H8.6z" fill="#fff"/><path d="M3.5 16.5l5.5 5.5" stroke="#B71C1C" stroke-width="1.6"/><path d="M8.2 11.8l6 6" stroke="#F4A7A7" stroke-width="2.4"/><path d="M12 22.5h11" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="ed-tools" id="prezTb" hidden>
+    <button class="btn sq ghost back-btn" data-aback data-tip-t="Menu acquisti" data-tip-d="Torna al menu degli acquisti: Acquisti e Prodotti." aria-label="Menu acquisti"><span class="bk-ar">‹</span><span class="bk-em">🧾</span></button>
+    <span class="ed-sep"></span>
+    <span class="save-slot" id="saveSlotPrez"></span>
+    <span class="ed-sep"></span>
+    <button class="btn sq gomma" id="prezGomma" data-tip-t="Pulisci" data-tip-d="Toglie il prodotto scelto e torna alla prima scheda." aria-label="Pulisci"><svg viewBox="0 0 26 26" width="25" height="25" aria-hidden="true"><path d="M3.5 16.5L14 6a2.2 2.2 0 0 1 3.1 0l4.4 4.4a2.2 2.2 0 0 1 0 3.1L13 22H8.6z" fill="#fff"/><path d="M3.5 16.5l5.5 5.5" stroke="#B71C1C" stroke-width="1.6"/><path d="M8.2 11.8l6 6" stroke="#F4A7A7" stroke-width="2.4"/><path d="M12 22.5h11" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
   <div class="ed-tools" id="costiTools" hidden>
     <button class="btn sq ghost hist" id="hcUndo" data-tip-t="Indietro" data-tip-d="Annulla l'ultima modifica (Ctrl+Z)." aria-label="Indietro" disabled>↶</button>
@@ -1540,8 +1742,14 @@ html[data-theme="dark"] .imp-avv-ok{ background:#123B40; color:#CDEBEE; border-c
 </div>
 <div class="bar2 acq-bar2" id="acqBar2" hidden>
   <p class="fic-stato" id="ficStato" role="status" hidden></p>
-  <div class="acq-head aqg"><span data-asort="tipo">Tipo</span><span data-asort="cat">Categoria</span><span data-asort="nome">Prodotto o servizio</span><span data-asort="forn">Fornitore</span><span data-asort="data">Ultimo acquisto</span><span data-asort="prezzo" class="n"><i class="hcs">Ultimo prezzo</i></span><span></span></div>
+  <div class="acq-head aqg"><span data-asort="tipo">Tipo</span><span data-asort="cat">Categoria</span><span class="hd2"><span><span data-asort="nome">Prodotto o servizio</span></span><span class="dl"><span><span data-asort="data">Data</span></span><span><span data-asort="forn">Fornitore</span></span></span></span><span data-asort="prezzo" class="n"><i class="hcs">Ultimo prezzo</i></span><span></span></div>
   <div class="dd-menu af-menu" id="afMenu" hidden role="dialog"><p class="dd-h" id="afTit"></p><input id="afCerca" placeholder="Cerca…" autocomplete="off"><button class="af-i af-all" id="afAll"><span class="dd-ck"></span><span>Seleziona tutto</span></button><div class="af-list" id="afList"></div></div>
+</div>
+<div class="bar2 prod-bar2" id="prodBar2" hidden>
+  <div class="prod-sel"><span id="prodSelTx"></span><span class="ps-b" id="prodSelB" hidden><button class="btn primary" id="prodUnisci" data-tip-t="Unisci" data-tip-d="Fa diventare un prodotto solo i prodotti spuntati: stesso prodotto comprato con nomi diversi.">🔗 Unisci</button><button class="btn ghost" id="prodSposta" data-aed-btn="sposta" data-tip-t="Sposta in…" data-tip-d="Mette i prodotti spuntati in un'altra categoria.">📁 Sposta in…</button><button class="btn ghost" id="prodAnnulla">Togli le spunte</button></span></div>
+</div>
+<div class="bar2 prez-bar2" id="prezBar2" hidden>
+  <div class="seg prez-tabs" id="prezTabs" role="group" aria-label="Analisi"><button type="button" data-pt="and">📈 Com'è cambiato il prezzo</button><button type="button" data-pt="forn">🏭 Chi costa meno</button><button type="button" data-pt="soldi">💶 Dove vanno i soldi</button></div>
 </div>
 <div class="bar2" id="prevBar2" hidden>
   <div class="stat-bar" id="statBar">
@@ -1628,12 +1836,24 @@ html[data-theme="dark"] .imp-avv-ok{ background:#123B40; color:#CDEBEE; border-c
 </main>
 
 <main id="panelAcq" class="solo wide" hidden>
-  <section class="step card">
-    <span id="acqInfo" hidden></span>
+  <span id="acqInfo" hidden></span>
+  <section id="acqMenu">
+    <div class="pm-grid">
+      <button class="pm-big" id="amLista"><span class="hb-ico am-ico" aria-hidden="true">🧾</span><span class="pm-t">Acquisti</span><span class="pm-s">Cosa hai comprato, quando e a che prezzo</span></button>
+      <button class="pm-big alt" id="amProd"><span class="hb-ico am-ico" aria-hidden="true">📦</span><span class="pm-t">Prodotti</span><span class="pm-s">Tipi e categorie, prodotti da unire</span><span class="am-badge" id="amBadge" hidden></span></button>
+      <button class="pm-big" id="amPrezzi"><span class="hb-ico am-ico" aria-hidden="true">📈</span><span class="pm-t">Prezzi</span><span class="pm-s">Andamento, fornitori e spesa</span></button>
+    </div>
+  </section>
+  <section class="step card" id="acqListaSez" hidden>
     <div class="msg" id="fatMsg" role="status"></div>
     <div id="acqLista">
       <div class="rows" id="acqRows"></div>
     </div>
+  </section>
+  <section id="prodSez" hidden><div id="prodTree"></div></section>
+  <section id="prezSez" hidden>
+    <div class="pz-scegli" id="pzScegli"><span class="pz-lab">Prodotto</span><div id="pzScelto"></div><div class="acq-cerca" id="pzCerca"><span class="ac-ic" aria-hidden="true">🔍</span><input id="pzQ" placeholder="Scrivi il nome del prodotto…" autocomplete="off" aria-label="Scegli il prodotto"><div class="acq-sug" id="pzSug" hidden></div></div></div>
+    <div id="prezRis"></div>
   </section>
 </main>
 
@@ -1785,11 +2005,26 @@ html[data-theme="dark"] .imp-avv-ok{ background:#123B40; color:#CDEBEE; border-c
   <div class="um-add"><div class="inwrap"><input id="umNew" placeholder="Nuova unità, es. mq" autocomplete="off"></div><button class="btn primary" id="umAdd">Aggiungi</button></div>
   <div class="btns" style="margin-top:16px"><button class="btn ghost" id="umClose">Fatto</button></div>
 </dialog>
+<dialog id="nomeDlg" class="nome-dlg">
+  <h3 id="ndTit"></h3><p class="nota" id="ndNota"></p>
+  <input id="ndIn" class="nd-in" autocomplete="off">
+  <div class="seg nd-tipo" id="ndTipo" role="group" aria-label="Tipo"><button type="button" data-t="mat">🧱 Materiali</button><button type="button" data-t="serv">🛠️ Servizi</button><button type="button" data-t="varie">🧾 Varie</button></div>
+  <p class="nd-err" id="ndErr" hidden></p>
+  <div class="nd-btns"><button class="btn ghost" id="ndNo">Annulla</button><button class="btn primary" id="ndSi">Salva</button></div>
+</dialog>
+<dialog id="uniDlg" class="uni-dlg">
+  <h3>Unisci in un solo prodotto</h3>
+  <p class="nota">Tutti gli acquisti di questi prodotti finiscono in un prodotto solo, anche quelli delle fatture che arriveranno. Se sbagli, dal prodotto puoi staccarli di nuovo.</p>
+  <p class="uni-h">Che nome tieni?</p><div class="uni-l" id="uniNomi"></div>
+  <div id="uniUmBox"><p class="uni-h">Le unità di misura sono diverse: in quale vuoi i prezzi?</p><div class="uni-l" id="uniUm"></div><div id="uniConv"></div></div>
+  <p class="nd-err" id="uniErr" hidden></p>
+  <div class="nd-btns"><button class="btn ghost" id="uniNo">Annulla</button><button class="btn primary" id="uniSi">🔗 Unisci</button></div>
+</dialog>
 <dialog id="dubDlg" class="agg-dlg dub-dlg">
-  <h3>Sono gli stessi articoli? <small id="dubN"></small></h3>
-  <p class="nota">A sinistra la descrizione nuova arrivata in fattura, a destra l'articolo che hai già a cui assomiglia. Con <b>Stesso</b> le fatture con la descrizione nuova aggiorneranno l'articolo che hai già, e i preventivi ti avviseranno quando cambia.</p>
+  <h3>Prodotti nuovi da controllare <small id="dubN"></small></h3>
+  <p class="nota">Per ogni prodotto arrivato con le fatture il programma propone <b>tipo</b> e <b>categoria</b>: accettali o cambiali. Se assomiglia a un prodotto che hai già, prima dimmi se è lo stesso.</p>
   <div class="dub-list" id="dubList"></div>
-  <div class="btns" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn ghost" id="dubDopo">Chiudi (decido dopo)</button></div>
+  <div class="btns" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;justify-content:flex-end"><button class="btn ghost" id="dubDopo">Chiudi (decido dopo)</button><button class="btn primary" id="cfTutti" hidden>✔ Accetta tutti</button></div>
 </dialog>
 <dialog id="ficDlg" class="agg-dlg fic-dlg">
   <h3>Fatture in Cloud · <span id="ficDlgChi"></span></h3>
@@ -2200,7 +2435,7 @@ function acqSimile(a,b){ const na=normDesc(a), nb=normDesc(b); if(na===nb) retur
   return cop>=0.75?Math.max(d,0.6+0.4*cop*Math.min(1,c.length/l.length+0.3)):d*0.8; }
 let ACQ_IDX=null, ACQ_NUOVI=[];
 function acqIdx(){ if(ACQ_IDX) return ACQ_IDX; const m=new Map();
-  Object.entries(S.acquisti).forEach(([k,o])=>[o.desc,...(o.alias||[])].forEach(d=>{ const c="d:"+chiaveDesc(d)+"|"+o.um; if(!m.has(c)) m.set(c,k); })); return ACQ_IDX=m; }
+  Object.entries(S.acquisti).forEach(([k,o])=>[o.desc,...(o.alias||[])].forEach(d=>[o.um,...Object.keys(o.conv||{})].forEach(u=>{ const c="d:"+chiaveDesc(d)+"|"+u; if(!m.has(c)) m.set(c,k); }))); return ACQ_IDX=m; } // v1.47: anche le unità convertite
 function acqRegistra(f,r,u,serv,vista,fk){
   const ck=r.cod?("c:"+pivaN(f.ced.piva)+"|"+String(r.cod).trim().toLowerCase()):null, nk="d:"+chiaveDesc(r.desc)+"|"+u;
   const via=x=>x&&S.acqAlias[x]&&S.acquisti[S.acqAlias[x]]?S.acqAlias[x]:null;
@@ -2208,11 +2443,12 @@ function acqRegistra(f,r,u,serv,vista,fk){
   if(!k){ k=r.desc.toLowerCase()+"|"+u; if(!S.acquisti[k]){ S.acquisti[k]={desc:r.desc,um:u,prezzo:0,data:"",forn:"",n:0,tipo:serv?"serv":"mat"}; ACQ_NUOVI.push(k); } acqIdx().set(nk,k); }
   S.acqAlias[nk]=k; if(ck) S.acqAlias[ck]=k;
   const o=S.acquisti[k]; if(!o.tipo) o.tipo=serv?"serv":"mat";
+  const cf=(u!==o.um&&o.conv&&o.conv[u])||1, rp=cf===1?Math.round(r.prezzo*10000)/10000:Math.round(r.prezzo/cf*1e6)/1e6; // v1.47: prodotto unito con unità diversa
   if(r.desc.toLowerCase()!==o.desc.toLowerCase()&&!(o.alias||[]).some(a=>a.toLowerCase()===r.desc.toLowerCase())) o.alias=[...(o.alias||[]),r.desc].slice(-30);
   if(!vista||!o.n) o.n++;
-  if(f.data>=o.data){ o.data=f.data; o.prezzo=Math.round(r.prezzo*10000)/10000; o.forn=f.ced.nome; }
+  if(f.data>=o.data){ o.data=f.data; o.prezzo=rp; o.forn=f.ced.nome; }
   // storico: una voce per fattura (serve ai filtri per fornitore, anno e mese)
-  if(!o.storia) o.storia=[]; if(!o.storia.some(x=>x.k===fk)){ o.storia.push({k:fk,d:f.data,p:Math.round(r.prezzo*10000)/10000,f:f.ced.nome,q:r.q||0}); if(o.storia.length>200) o.storia.sort((a,b)=>a.d<b.d?1:-1).length=200; }
+  if(!o.storia) o.storia=[]; if(!o.storia.some(x=>x.k===fk)){ o.storia.push({k:fk,d:f.data,p:rp,f:f.ced.nome,q:(r.q||0)*cf}); if(o.storia.length>200) o.storia.sort((a,b)=>a.d<b.d?1:-1).length=200; }
 }
 function acqCercaDubbi(nuovi){ if(!nuovi.length) return;
   const pref=d=>[...new Set(acqTok(normDesc(d)).filter(w=>!/\d/.test(w)&&w.length>=3).map(w=>w.slice(0,4)))];
@@ -2221,7 +2457,7 @@ function acqCercaDubbi(nuovi){ if(!nuovi.length) return;
   nuovi.forEach(k=>{ const o=S.acquisti[k]; if(!o) return; let best=null, bs=0;
     new Set(pref(o.desc).flatMap(p=>ix.get(p)||[])).forEach(c=>{ const b=S.acquisti[c]; if(!b||c===k||b.um!==o.um) return; const s=acqSimile(o.desc,b.desc); if(s>bs){ bs=s; best=c; } });
     if(best&&bs>=0.85) S.acqDubbi[k]={c:best,s:Math.round(bs*100)/100}; aggiungi(k); }); }
-function registraFatture(tutte,io){ let nuove=0, gia=0, emesse=0; ACQ_IDX=null; ACQ_NUOVI=[];
+function registraFatture(tutte,io){ let nuove=0, gia=0, emesse=0; ACQ_IDX=null; ACQ_NUOVI=[]; const primo=!Object.keys(S.acquisti).length;
   [...tutte].sort((a,b)=>String(a.data).localeCompare(String(b.data))).forEach(f=>{ // dalla più vecchia: il nome dell'articolo resta quello usato per primo
     if(io&&f.ces.piva!==io){ emesse++; return; }
     if(f.tipo==="TD04") return; // note di credito: non sono prezzi d'acquisto
@@ -2235,26 +2471,57 @@ function registraFatture(tutte,io){ let nuove=0, gia=0, emesse=0; ACQ_IDX=null; 
     });
   });
   acqCercaDubbi(ACQ_NUOVI);
+  if(!primo){ S.acqDaConf=S.acqDaConf||{}; ACQ_NUOVI.forEach(k=>{ if(S.acquisti[k]) S.acqDaConf[k]=1; }); } // v1.48: i prodotti nuovi si confermano (al primo scarico no)
   S.acqAgg=Date.now(); S.acqN=Object.keys(S.fattureViste).length;
   return {nuove,gia,emesse}; }
-function acqUnisci(kn,ko){ const a=S.acquisti[kn], b=S.acquisti[ko]; if(!a||!b) return;
+function acqUnisci(kn,ko,fc){ const a=S.acquisti[kn], b=S.acquisti[ko]; if(!a||!b||kn===ko) return; fc=fc||1;
+  // v1.47: ricordo cosa entra, così si può staccare; con unità diverse converto i prezzi (1 unità di a = fc unità di b)
+  S.acqCat=S.acqCat||{}; S.acqTipo=S.acqTipo||{};
+  const part={k:kn,desc:a.desc,um:a.um,tipo:a.tipo||"mat",alias:a.alias||[],f:fc,n0:a.n||0,ak:Object.keys(S.acqAlias).filter(x=>S.acqAlias[x]===kn)};
+  if(a.conv) part.conv=a.conv; if(a.parti) part.parti=a.parti; if(S.acqCat[kn]) part.cat=S.acqCat[kn]; if(S.acqTipo[kn]) part.tf=S.acqTipo[kn];
+  if(fc!==1){ const r6=x=>Math.round(x*1e6)/1e6; a.prezzo=r6(a.prezzo/fc); (a.storia||[]).forEach(x=>{ x.p=r6(x.p/fc); x.q=r6((x.q||0)*fc); }); }
+  (a.storia||[]).forEach(x=>{ x.m=[...(x.m||[]),kn]; });
+  b.parti=[...(b.parti||[]),part]; acqConvRifai(b);
   Object.keys(S.acqAlias).forEach(x=>{ if(S.acqAlias[x]===kn) S.acqAlias[x]=ko; });
   b.alias=[...new Set([...(b.alias||[]),a.desc,...(a.alias||[])])].filter(d=>d.toLowerCase()!==b.desc.toLowerCase()).slice(-30);
   b.n=(b.n||0)+(a.n||0); if(a.data>b.data){ b.data=a.data; b.prezzo=a.prezzo; b.forn=a.forn; }
-  b.storia=[...(b.storia||[]),...(a.storia||[]).filter(x=>!(b.storia||[]).some(y=>y.k===x.k))];
-  S.preventivi.forEach(p=>(p.sezioni||[]).forEach(s=>s.righe.forEach(r=>{ if(r.acq===kn) r.acq=ko; else if(!r.acq&&(r.nome||"").toLowerCase()===a.desc.toLowerCase()) r.nome=b.desc; })));
-  delete S.acquisti[kn]; delete S.acqTipo[kn]; if(S.acqCat) delete S.acqCat[kn]; delete S.acqDubbi[kn];
+  b.storia=[...(b.storia||[]),...(a.storia||[])];
+  S.preventivi.forEach(p=>(p.sezioni||[]).forEach(s=>s.righe.forEach(r=>{ if(r.acq===kn){ r.acq=ko; if(fc!==1){ r.acqF=(r.acqF||1)*fc; if(!r.acqU) r.acqU=a.um; } } else if(!r.acq&&(r.nome||"").toLowerCase()===a.desc.toLowerCase()) r.nome=b.desc; })));
+  delete S.acquisti[kn]; delete S.acqTipo[kn]; delete S.acqCat[kn]; delete S.acqDubbi[kn]; if(S.acqDaConf) delete S.acqDaConf[kn];
   Object.values(S.acqDubbi).forEach(d=>{ if(d.c===kn) d.c=ko; }); ACQ_IDX=null; }
+// conversioni di unità del prodotto, ricavate dai prodotti uniti
+function acqConvRifai(b){ const c={}; (b.parti||[]).forEach(p=>{ const f=p.f||1; if(p.um!==b.um&&f!==1) c[p.um]=f; Object.entries(p.conv||{}).forEach(([u,g])=>{ if(u!==b.um) c[u]=g*f; }); });
+  if(Object.keys(c).length) b.conv=c; else delete b.conv; }
 function dubbiAperti(){ return Object.entries(S.acqDubbi).filter(([k,d])=>S.acquisti[k]&&S.acquisti[d.c]&&k!==d.c); }
 const dubD=document.getElementById("dubDlg");
-function dubMostra(){ const L=dubbiAperti(); if(!L.length){ if(dubD.open) dubD.close(); renderAcq(); toast("Fatto: nessuna descrizione da controllare"); return; }
-  document.getElementById("dubN").textContent=`${L.length} da controllare`;
-  const riga=o=>`<b>${esc(o.desc)}</b><small>${eur2.format(o.prezzo)} ${esc(o.um)} · ${esc(o.forn||"")} · ${dataIt(o.data)}</small>`;
-  document.getElementById("dubList").innerHTML=L.slice(0,150).map(([k,d])=>`<div class="dub-r" data-dk="${esc(k)}"><div class="dub-c">${riga(S.acquisti[k])}</div><span class="dub-eq">≈</span><div class="dub-c">${riga(S.acquisti[d.c])}</div>
-    <div class="dub-b"><button class="btn primary" data-dub="si">Stesso</button><button class="btn ghost" data-dub="no">Diverso</button></div></div>`).join("")+(L.length>150?`<p class="nota">Ne vedi 150 su ${L.length}: finiti questi compaiono gli altri.</p>`:"");
+// v1.48: un solo controllo per i prodotti nuovi: prima «è lo stesso?» (se somiglia a uno che c'è già), poi tipo e categoria da accettare
+function daControllare(){ const D=S.acqDaConf||{}, dub=new Map(dubbiAperti());
+  const ks=new Set([...Object.keys(D).filter(k=>S.acquisti[k]),...dub.keys()]);
+  return [...ks].map(k=>({k,o:S.acquisti[k],d:dub.get(k)||null})).sort((a,b)=>String(b.o.data).localeCompare(String(a.o.data))||a.o.desc.localeCompare(b.o.desc,"it")); }
+const CAT_DEF={mat:"Altri materiali",serv:"Lavori e servizi di terzi",varie:"Ufficio e servizi vari"};
+function cfOpzCat(g,sel){ const L=catTutte().filter(x=>gruppoCat(x)===g).sort((a,b)=>a.localeCompare(b,"it")); if(sel&&!L.includes(sel)) L.unshift(sel);
+  return L.map(x=>`<option value="${esc(x)}" ${x===sel?"selected":""}>${esc(x)}</option>`).join(""); }
+function dubMostra(){ const L=daControllare(); if(!L.length){ if(dubD.open) dubD.close(); renderAcq(); toast("Fatto: nessun prodotto nuovo da controllare"); return; }
+  document.getElementById("dubN").textContent=L.length===1?"1 da controllare":`${L.length} da controllare`;
+  const info=o=>`<small>${eur2.format(o.prezzo)} ${esc(umBreve(o.um)||o.um)} · ${esc(o.forn||"")} · ${dataIt(o.data)}</small>`;
+  const vis=L.slice(0,150), nAcc=L.filter(x=>!x.d&&(S.acqDaConf||{})[x.k]).length;
+  document.getElementById("dubList").innerHTML=vis.map(({k,o,d})=>{ const t=tipoAcq(k,o), c=catAcq(k,o);
+    return `<div class="cf-r" data-dk="${esc(k)}"><div class="cf-p"><b>${esc(o.desc)}</b>${info(o)}</div>`+(d&&S.acquisti[d.c]
+      ?`<div class="cf-dub"><span class="cf-sim">≈ Assomiglia a <b>${esc(S.acquisti[d.c].desc)}</b>${info(S.acquisti[d.c])}</span><span class="cf-b"><button class="btn primary" data-dub="si">È lo stesso</button><button class="btn ghost" data-dub="no">È diverso</button></span></div>`
+      :`<div class="cf-sc"><select data-cf="tipo" aria-label="Tipo">${Object.entries(TIPO_ACQ).map(([x,[i,n]])=>`<option value="${x}" ${x===t?"selected":""}>${i} ${n}</option>`).join("")}</select><select data-cf="cat" aria-label="Categoria">${cfOpzCat(t,c)}</select><button class="btn primary" data-cf-ok>✔ Accetta</button></div>`)+`</div>`; }).join("")
+    +(L.length>150?`<p class="nota">Ne vedi 150 su ${L.length}: finiti questi compaiono gli altri.</p>`:"");
+  const tutti=document.getElementById("cfTutti"); tutti.hidden=!nAcc; tutti.textContent=nAcc===1?"✔ Accetta":`✔ Accetta tutti (${Math.min(nAcc,150)})`;
   if(!dubD.open) dubD.showModal(); }
-document.getElementById("dubList").addEventListener("click",e=>{ const b=e.target.closest("[data-dub]"); if(!b) return; const k=b.closest("[data-dk]").dataset.dk, d=S.acqDubbi[k];
-  if(b.dataset.dub==="si"&&d) acqUnisci(k,d.c); else delete S.acqDubbi[k]; save(); dubMostra(); });
+function cfAccetta(r){ const k=r.dataset.dk, o=S.acquisti[k]; if(!o) return; const t=r.querySelector('[data-cf="tipo"]').value, c=r.querySelector('[data-cf="cat"]').value;
+  S.acqCat=S.acqCat||{}; S.acqTipo=S.acqTipo||{};
+  if(c!==catAcq(k,o)) S.acqCat[k]=c; if(t!==gruppoCat(catAcq(k,o))) S.acqTipo[k]=t; else delete S.acqTipo[k];
+  if(S.acqDaConf) delete S.acqDaConf[k]; }
+document.getElementById("dubList").addEventListener("change",e=>{ const s=e.target.closest('[data-cf="tipo"]'); if(!s) return; const r=s.closest("[data-dk]"), c=r.querySelector('[data-cf="cat"]');
+  c.innerHTML=cfOpzCat(s.value,catNome(CAT_DEF[s.value])); });
+document.getElementById("dubList").addEventListener("click",e=>{ const r=e.target.closest("[data-dk]"); if(!r) return; const k=r.dataset.dk;
+  const b=e.target.closest("[data-dub]"); if(b){ const d=S.acqDubbi[k]; if(b.dataset.dub==="si"&&d){ acqUnisci(k,d.c); toast("Unito a «"+(S.acquisti[d.c]||{}).desc+"»"); } else delete S.acqDubbi[k]; save(); dubMostra(); return; }
+  if(e.target.closest("[data-cf-ok]")){ cfAccetta(r); save(); dubMostra(); } });
+document.getElementById("cfTutti").onclick=()=>{ let n=0; document.querySelectorAll("#dubList .cf-r").forEach(r=>{ if(r.querySelector("[data-cf-ok]")){ cfAccetta(r); n++; } }); save(); if(n) toast(n===1?"1 prodotto confermato":n+" prodotti confermati"); dubMostra(); };
 document.getElementById("dubDopo").onclick=()=>{ dubD.close(); renderAcq(); };
 document.getElementById("dubBtn").onclick=()=>dubMostra();
 // ----- Fatture in Cloud: il collegamento lo fa l'amministratore, l'app scarica da sola -----
@@ -2280,8 +2547,8 @@ async function ficAggiorna(manuale){
     const res=registraFatture(tutte,null);
     S.ficUlt=tutte.reduce((m,f)=>f.data>m?f.data:m,S.ficUlt||""); S.ficAgg=Date.now(); S.ficErr=""; S.acqStoriaV1=1;
     if(DIRTY){ setDirty(); } else { saveNow(); cloudSalva().catch(()=>{}); }
-    ficStato(""); const nd=dubbiAperti().length;
-    if(res.nuove) toast(`Da Fatture in Cloud: ${res.nuove===1?"1 fattura nuova":res.nuove+" fatture nuove"}`+(nd?` · ${nd} descrizioni da controllare in Acquisti`:""));
+    ficStato(""); const nd=daControllare().length;
+    if(res.nuove) toast(`Da Fatture in Cloud: ${res.nuove===1?"1 fattura nuova":res.nuove+" fatture nuove"}`+(nd?` · ${nd===1?"1 prodotto nuovo":nd+" prodotti nuovi"} da controllare in Acquisti › Prodotti`:""));
     else if(manuale) toast("Nessuna fattura nuova su Fatture in Cloud");
     try{ CL.db.collection("uso").doc(CL.user.uid).set({ficErr:"",ficAgg:FV().serverTimestamp()},{merge:true}); }catch(x){}
     if(PV==="ed"&&cur()) renderPrev();
@@ -2301,7 +2568,7 @@ function renderFic(){ const b=document.getElementById("acqFic"); if(!b) return;
     rotto?"Il collegamento con Fatture in Cloud non funziona più (token revocato o permessi cambiati): chiedi all'amministratore di ricollegarlo.":
     `Collegato${FIC.nome?" a «"+FIC.nome+"»":""}${q?", aggiornato "+q:""}. Le fatture nuove arrivano da sole quando apri l'app: premi per controllare subito.`;
   ficStato(FIC.stato); }
-let ORD="nome", ODIR=1;
+let ORD="data", ODIR=-1; // v1.47: di partenza i più recenti
 const AF={forn:null,anno:null,mese:null,prod:null,tipo:null,cat:null}; let AF_APERTO=null; // null = tutto selezionato
 const MESI=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
 const storiaDi=o=>(o.storia&&o.storia.length)?o.storia:[{d:o.data,p:o.prezzo,f:o.forn}];
@@ -2363,58 +2630,84 @@ const CAT_REGOLE=[
 const CAT_MEMO=new Map();
 function catAuto(desc,tipo){ const n=normDesc(desc); const key=n+"|"+tipo; if(CAT_MEMO.has(key)) return CAT_MEMO.get(key);
   let c=(CAT_REGOLE.find(([,re])=>re.test(n))||[])[0]; if(!c) c=tipo==="serv"?"Lavori e servizi di terzi":"Altri materiali"; CAT_MEMO.set(key,c); return c; }
-const catAcq=(k,o)=>(S.acqCat&&S.acqCat[k])||catAuto(o.desc,S.acqTipo[k]||o.tipo||"mat");
+// v1.47: categorie rinominate (S.acqCatRin: nome di partenza → nome nuovo) e categorie nuove (S.acqCatNuove: [{n,g}])
+const CR=()=>S.acqCatRin||(S.acqCatRin={}), CN=()=>S.acqCatNuove||(S.acqCatNuove=[]);
+function catNome(c){ return CR()[c]||c; }
+function catAcq(k,o){ const v=S.acqCat&&S.acqCat[k]; return catNome(v||catAuto(o.desc,(S.acqTipo&&S.acqTipo[k])||o.tipo||"mat")); }
 const CAT_SERV=new Set(["Noli e trasporti","Smaltimento rifiuti","Lavori e servizi di terzi"]);
 const umBreve=u=>{ u=String(u||"").trim(); if(/corpo/i.test(u)) return "a corpo"; u=u.replace(/^\/\s*/,"").replace(/^(al|allo|alla|all'|ai|agli|alle|a|per)\s+/i,"").replace(/^all'/i,""); return u?"/"+u:""; };
-const tipoAcq=(k,o)=>{ if(S.acqTipo[k]) return S.acqTipo[k]; const c=catAcq(k,o); return CAT_VARIE.has(c)?"varie":CAT_SERV.has(c)?"serv":(S.acqCat&&S.acqCat[k]?"mat":(o.tipo||"mat")); };
+const CAT_BASE=[...new Set([...CAT_REGOLE.map(x=>x[0]),"Altri materiali","Lavori e servizi di terzi"])];
+const gruppoBase=c=>CAT_VARIE.has(c)?"varie":CAT_SERV.has(c)?"serv":"mat";
+function gruppoCat(c){ const n=CN().find(x=>x.n===c); if(n) return n.g; const b=CAT_BASE.find(x=>catNome(x)===c); return b?gruppoBase(b):"mat"; }
+function catTutte(){ return [...new Set([...CAT_BASE.map(catNome),...CN().map(x=>x.n)])]; }
+const catPropria=c=>CN().some(x=>x.n===c);
+const tipoAcq=(k,o)=>{ if(S.acqTipo&&S.acqTipo[k]) return S.acqTipo[k]; const c=catAcq(k,o), g=gruppoCat(c); return g==="varie"?"varie":g==="serv"?"serv":(S.acqCat&&S.acqCat[k]?"mat":(o.tipo||"mat")); };
 const TIPO_ACQ={mat:["🧱","Materiali"],serv:["🛠️","Servizi"],varie:["🧾","Varie"]};
-document.getElementById("acqGomma").onclick=()=>{ chiudiMenu(); afChiudi(); Object.keys(AF).forEach(k=>AF[k]=null); ACQ_AP.clear(); ORD="nome"; ODIR=1; renderAcq(); };
+document.getElementById("acqGomma").onclick=()=>{ chiudiMenu(); afChiudi(); Object.keys(AF).forEach(k=>AF[k]=null); ACQ_AP.clear(); ORD="data"; ODIR=-1; acqQSet(""); renderAcq(); };
 document.querySelector("#acqBar2 .acq-head").addEventListener("click",e=>{ const t=e.target.closest("[data-asort]"); if(!t) return; const k=t.dataset.asort;
   if(ORD===k) ODIR=-ODIR; else { ORD=k; ODIR=k==="data"?-1:1; } renderAcq(); });
 document.getElementById("acqFic").onclick=()=>{ if(FIC.tok) ficAggiorna(true); };
 
+// v1.47: Acquisti diviso in sezioni (menu · Acquisti · Prodotti); renderAcq ridisegna la sezione aperta
+var AV="menu", PROD_INFO="", ACQ_Q="";
 function renderAcq(){
+  renderFic(); { const nd=daControllare().length, b=document.getElementById("dubBtn"); b.hidden=!nd; document.getElementById("dubCnt").textContent=nd||"";
+    b.dataset.tipD=`${nd===1?"1 prodotto nuovo":nd+" prodotti nuovi"} dalle fatture: conferma tipo e categoria, o dimmi se è uno che hai già.`;
+    const ab=document.getElementById("amBadge"); ab.hidden=!nd; ab.textContent=nd?`🆕 ${nd} da controllare`:""; }
+  const np=Object.keys(S.acquisti).length;
+  document.getElementById("acqInfo").textContent=np?`${int0.format(np)} prodotti da ${int0.format(S.acqN||0)} fatture · aggiornato il ${new Date(S.acqAgg).toLocaleDateString("it-IT")}`:"Ancora nessun acquisto.";
+  if(AV==="lista") renderAcqLista(); else if(AV==="prod") renderProd(); else if(AV==="prezzi") renderPrezzi();
+  aggiornaTestata();
+}
+// ricerca libera: parole cercate in tipo, categoria, nome del prodotto (anche i nomi delle fatture) e fornitore
+const qTok=()=>normDesc(ACQ_Q).split(" ").filter(Boolean);
+const acqTesto=o=>normDesc(TIPO_ACQ[o.t][1]+" "+o.c+" "+o.desc+" "+(o.alias||[]).join(" "));
+function acqTrova(o,e,tk){ if(!tk.length) return e; const t=acqTesto(o); if(tk.every(w=>t.includes(w))) return e;
+  return e.filter(x=>{ const f=t+" "+normDesc(x.f||""); return tk.every(w=>f.includes(w)); }); } // trovato dal fornitore: solo gli acquisti da lui
+const meseNome=m=>m&&m.length>=7?MESI[+m.slice(5,7)-1]+" "+m.slice(0,4):"Senza data";
+function varHtml(o){ const p=o.prec; if(!p||!(p.p>0)) return ""; const v=(o.prezzo-p.p)/p.p, t=`Prima ${eur2.format(p.p)} il ${dataIt(p.d)}${p.f?" da "+p.f:""}`;
+  if(Math.abs(v)<0.005) return `<i class="avar eq" title="${esc(t)}">= uguale</i>`;
+  const pc=Math.abs(v)<0.01?"<1%":Math.round(Math.abs(v)*100)+"%";
+  return v>0?`<i class="avar up" title="${esc(t)}">▲ ${pc}</i>`:`<i class="avar down" title="${esc(t)}">▼ ${pc}</i>`; }
+function renderAcqLista(){
   const lista=Object.entries(S.acquisti).map(([k,o])=>Object.assign({k,t:tipoAcq(k,o)},o));
-  renderFic(); { const nd=dubbiAperti().length, b=document.getElementById("dubBtn"); b.hidden=!nd; document.getElementById("dubCnt").textContent=nd||"";
-    b.dataset.tipD=nd===1?"1 descrizione nuova assomiglia a un articolo che hai già: dimmi se è lo stesso.":`${nd} descrizioni nuove assomigliano ad articoli che hai già: dimmi se sono gli stessi articoli.`; }
   document.querySelectorAll("[data-af]").forEach(b=>b.classList.toggle("on",AF[b.dataset.af]!==null));
   document.querySelectorAll("#acqBar2 [data-asort]").forEach(x=>{ x.classList.toggle("asc",x.dataset.asort===ORD&&ODIR>0); x.classList.toggle("desc",x.dataset.asort===ORD&&ODIR<0); });
-  document.getElementById("acqInfo").textContent=lista.length
-    ? `${int0.format(lista.length)} prodotti da ${int0.format(S.acqN)} fatture · aggiornato il ${new Date(S.acqAgg).toLocaleDateString("it-IT")}`
-    : "Ancora nessun acquisto.";
-  aggiornaTestata();
   if(!lista.length){ document.getElementById("acqRows").innerHTML=`<p class="more">Ancora nessun acquisto: le fatture arrivano da Fatture in Cloud (🔄) o dallo zip XML (📥).</p>`; return; }
-  const ok=(s,v)=>s===null||s.has(v);
-  const perStoria=AF.forn!==null||AF.anno!==null||AF.mese!==null;
+  const ok=(s,v)=>s===null||s.has(v), tk=qTok();
+  const perStoria=AF.forn!==null||AF.anno!==null||AF.mese!==null||tk.length>0;
   let r=[]; lista.forEach(o=>{ o.c=catAcq(o.k,o);
     if(!ok(AF.tipo,o.t)||!ok(AF.cat,o.c)||!ok(AF.prod,o.desc)) return;
-    const e=storiaDi(o).filter(x=>ok(AF.forn,x.f||"")&&ok(AF.anno,String(x.d||"").slice(0,4))&&ok(AF.mese,String(x.d||"").slice(5,7)));
-    if(!e.length) return; o.st=e;
-    if(perStoria){ const u=e.reduce((m,x)=>x.d>m.d?x:m,e[0]); r.push(Object.assign({},o,{prezzo:u.p,data:u.d,forn:u.f})); } else r.push(o); });
+    let e=storiaDi(o).filter(x=>ok(AF.forn,x.f||"")&&ok(AF.anno,String(x.d||"").slice(0,4))&&ok(AF.mese,String(x.d||"").slice(5,7)));
+    e=acqTrova(o,e,tk); if(!e.length) return; o.st=e;
+    const ord=[...e].sort((a,b)=>String(b.d).localeCompare(String(a.d))), u=ord[0];
+    if(perStoria) r.push(Object.assign({},o,{prezzo:u.p,data:u.d,forn:u.f,prec:ord[1]||null})); else { o.prec=ord[1]||null; r.push(o); } });
   const OT={mat:0,serv:1,varie:2};
   const cmp={tipo:(a,b)=>OT[a.t]-OT[b.t],cat:(a,b)=>a.c.localeCompare(b.c,"it"),nome:(a,b)=>a.desc.localeCompare(b.desc,"it",{sensitivity:"base"}),prezzo:(a,b)=>a.prezzo-b.prezzo,data:(a,b)=>String(a.data).localeCompare(String(b.data)),forn:(a,b)=>String(a.forn||"").localeCompare(String(b.forn||""),"it",{sensitivity:"base"})}[ORD];
   r.sort((a,b)=>(cmp(a,b)||a.desc.localeCompare(b.desc,"it"))*ODIR);
-  const tot=r.length; r=r.slice(0,300); ACQ_VIS=new Map(r.map(o=>[o.k,o]));
-  document.getElementById("acqRows").innerHTML=r.map(o=>`<details class="aq" data-ak="${esc(o.k)}" ${ACQ_AP.has(o.k)?"open":""}><summary class="aqg">
+  const tot=r.length, perMese=new Map(); if(ORD==="data") r.forEach(o=>{ const m=String(o.data||"").slice(0,7); perMese.set(m,(perMese.get(m)||0)+1); });
+  r=r.slice(0,300); ACQ_VIS=new Map(r.map(o=>[o.k,o]));
+  let mp=null;
+  document.getElementById("acqRows").innerHTML=r.map(o=>{ let testa="";
+    if(ORD==="data"){ const m=String(o.data||"").slice(0,7); if(m!==mp){ mp=m; const n=perMese.get(m)||0; testa=`<div class="aq-mese"><b>${meseNome(m)}</b><span>${n===1?"1 prodotto":int0.format(n)+" prodotti"}</span></div>`; } }
+    const al=o.alias||[];
+    return testa+`<details class="aq" data-ak="${esc(o.k)}" ${ACQ_AP.has(o.k)?"open":""}><summary class="aqg">
       <span class="tp ed-c" data-aed="tipo"><span class="ed-tx" title="${TIPO_ACQ[o.t][1]}">${TIPO_ACQ[o.t][0]} <small>${TIPO_ACQ[o.t][1]}</small></span><button type="button" class="ed-pen" data-aed-btn="tipo" data-tip-t="Cambia tipo" data-tip-d="Materiali, Servizi o Varie (le Varie non compaiono nei preventivi)." aria-label="Cambia tipo">✏️</button></span>
       <span class="c ed-c" data-aed="cat"><span class="ed-tx" title="${esc(o.c)}">${esc(o.c)}</span><button type="button" class="ed-pen" data-aed-btn="cat" data-tip-t="Cambia categoria" data-tip-d="Scegli un'altra categoria per questo prodotto." aria-label="Cambia categoria">✏️</button></span>
-      <span class="d">${esc(o.desc)}${(o.alias||[]).length?`<small title="${esc(o.alias.join("\n"))}">anche come: ${esc(o.alias.slice(0,2).join(" · "))}${o.alias.length>2?" e altre "+(o.alias.length-2):""}</small>`:""}</span>
-      <span class="f" title="${esc(o.forn||"")}">${esc(o.forn||"")}</span><span class="w">${dataIt(o.data)}</span>
-      <span class="p"><b class="pcs">${eur2.format(o.prezzo)}</b><small>${esc(o.um)}</small></span>
-      <span class="chev-c" aria-hidden="true"><span class="chev"></span></span></summary><div class="aq-st">${ACQ_AP.has(o.k)?storiaHtml(o):""}</div></details>`).join("")
-    +(tot>300?`<p class="more">Ne vedi 300 su ${int0.format(tot)}: usa i filtri per trovare gli altri.</p>`:"")
-    +(!tot?`<p class="more">Niente trovato con questi filtri.</p>`:"");
+      <span class="d"><b class="dn"${al.length?` title="${esc("Nelle fatture anche come:\n"+al.join("\n"))}"`:""}>${esc(o.desc)}</b><span class="dl"><span class="w">${dataIt(o.data)}</span><span class="f" title="${esc(o.forn||"")}">${esc(o.forn||"")}</span></span></span>
+      <span class="p"><b class="pcs">${eur2.format(o.prezzo)}</b><small>${esc(o.um)}${varHtml(o)}</small></span>
+      <span class="chev-c" aria-hidden="true"><span class="chev"></span></span></summary><div class="aq-st">${ACQ_AP.has(o.k)?storiaHtml(o):""}</div></details>`; }).join("")
+    +(tot>300?`<p class="more">Ne vedi 300 su ${int0.format(tot)}: usa la ricerca o i filtri per trovare gli altri.</p>`:"")
+    +(!tot?`<p class="more">${tk.length?`Niente contiene «${esc(ACQ_Q)}»`:"Niente trovato"}${tk.length&&[...Object.values(AF)].some(x=>x!==null)?" con questi filtri":""}.</p>`:"");
 }
 let ACQ_VIS=new Map(); const ACQ_AP=new Set();
 // v1.40: cambio a mano di tipo e categoria con la matita
-const CAT_TUTTE=[...new Set([...CAT_REGOLE.map(x=>x[0]),"Altri materiali","Lavori e servizi di terzi"])];
-const gruppoCat=c=>CAT_VARIE.has(c)?"varie":CAT_SERV.has(c)?"serv":"mat";
 const menuAcqEd=document.createElement("div"); menuAcqEd.className="menu-tipo menu-acqed"; menuAcqEd.hidden=true; document.body.appendChild(menuAcqEd);
 function chiudiAcqEd(){ menuAcqEd.hidden=true; document.querySelectorAll("#acqRows .ed-c.tocca").forEach(x=>x.classList.remove("tocca")); }
 function apriAcqEd(btn,k,cosa){
   const o=S.acquisti[k]; if(!o) return; const t=tipoAcq(k,o), c=catAcq(k,o);
   if(cosa==="tipo") menuAcqEd.innerHTML=`<p class="me-h">Tipo</p>`+Object.entries(TIPO_ACQ).map(([x,[i,n]])=>`<button type="button" data-v="${x}" class="${x===t?"on":""}">${i} ${n}</button>`).join("");
-  else menuAcqEd.innerHTML=Object.entries(TIPO_ACQ).map(([g,[i,n]])=>`<p class="me-h">${i} ${n}</p>`+CAT_TUTTE.filter(x=>gruppoCat(x)===g).sort((a,b)=>a.localeCompare(b,"it")).map(x=>`<button type="button" data-v="${esc(x)}" class="${x===c?"on":""}">${esc(x)}</button>`).join("")).join("");
+  else menuAcqEd.innerHTML=Object.entries(TIPO_ACQ).map(([g,[i,n]])=>`<p class="me-h">${i} ${n}</p>`+catTutte().filter(x=>gruppoCat(x)===g).sort((a,b)=>a.localeCompare(b,"it")).map(x=>`<button type="button" data-v="${esc(x)}" class="${x===c?"on":""}">${esc(x)}</button>`).join("")).join("");
   menuAcqEd.hidden=false; const b=btn.getBoundingClientRect(), W=document.documentElement.clientWidth, H=window.innerHeight;
   menuAcqEd.style.maxHeight=Math.min(H-24,460)+"px"; const m=menuAcqEd.getBoundingClientRect();
   let x=b.left, y=b.bottom+4; if(x+m.width>W-8) x=Math.max(8,W-8-m.width); if(y+m.height>H-8) y=Math.max(8,b.top-4-m.height);
@@ -2435,11 +2728,301 @@ window.addEventListener("scroll",()=>{ if(!menuAcqEd.hidden) chiudiAcqEd(); },{p
 function storiaHtml(o){ const e=[...(o.st||storiaDi(o))];
   const c={prezzo:(a,b)=>a.p-b.p,forn:(a,b)=>String(a.f||"").localeCompare(String(b.f||""),"it",{sensitivity:"base"})||String(b.d).localeCompare(String(a.d)),data:(a,b)=>String(a.d).localeCompare(String(b.d))}[ORD];
   if(c) e.sort((a,b)=>c(a,b)*ODIR); else e.sort((a,b)=>String(b.d).localeCompare(String(a.d)));
-  return `<p class="aq-sth">Storico degli acquisti (${e.length})</p>`+e.map(x=>{ const n=String(x.k||"").split("|")[1];
-    return `<div class="aqg aq-sr"><span></span><span></span><span class="d">${n?"Fattura n. "+esc(n):"Acquisto"}${x.q?` · q.tà ${fmtN(x.q,2)}`:""}</span><span class="f" title="${esc(x.f||"")}">${esc(x.f||"")}</span><span class="w">${dataIt(x.d)}</span><span class="p"><b class="pst">${eur2.format(x.p)}</b></span><span></span></div>`; }).join(""); }
+  const al=o.alias||[];
+  return `<p class="aq-sth">Storico degli acquisti (${e.length})</p>`+(al.length?`<p class="aq-al">Nelle fatture anche come: ${esc(al.join(" · "))}</p>`:"")+e.map(x=>{ const n=String(x.k||"").split("|")[1], fx=[n?"Fattura n. "+esc(n):"",x.q?"q.tà "+fmtN(x.q,2):""].filter(Boolean).join(" · ");
+    return `<div class="aqg aq-sr"><span></span><span></span><span class="d"><span class="dl"><span class="w">${dataIt(x.d)}</span><span class="f" title="${esc(x.f||"")}">${esc(x.f||"")}</span><span class="fx">${fx}</span></span></span><span class="p"><b class="pst">${eur2.format(x.p)}</b></span><span></span></div>`; }).join(""); }
 document.getElementById("acqRows").addEventListener("toggle",e=>{ const d=e.target; if(!d.matches||!d.matches("details.aq")) return; const k=d.dataset.ak;
   if(d.open){ ACQ_AP.add(k); const o=ACQ_VIS.get(k); if(o) d.querySelector(".aq-st").innerHTML=storiaHtml(o); } else ACQ_AP.delete(k); },true);
 
+// ===== v1.47: sezioni di Acquisti, ricerca, sezione Prodotti (tipi › categorie › prodotti, unione, unità di misura) =====
+const PROD_AP=new Set(["t:mat","t:serv","t:varie"]), PROD_SEL=new Set(), PROD_L=new Map();
+function acqVista(v){ AV=v; chiudiAcqEd(); afChiudi(); sugChiudi();
+  document.getElementById("acqMenu").hidden=v!=="menu"; document.getElementById("acqListaSez").hidden=v!=="lista"; document.getElementById("prodSez").hidden=v!=="prod";
+  document.getElementById("acqTb").hidden=v!=="lista"; document.getElementById("acqBar2").hidden=v!=="lista";
+  document.getElementById("prodTb").hidden=v!=="prod"; document.getElementById("prodBar2").hidden=v!=="prod";
+  document.getElementById("prezSez").hidden=v!=="prezzi"; document.getElementById("prezTb").hidden=v!=="prezzi"; document.getElementById("prezBar2").hidden=v!=="prezzi"; document.getElementById("pzSug").hidden=true;
+  const slot=document.getElementById(v==="prod"?"cercaSlotProd":"cercaSlotAcq"), box=document.getElementById("acqCerca"); if(box.parentNode!==slot) slot.appendChild(box);
+  piazzaSalva(); setTimeout(misuraBarra,0); renderAcq(); window.scrollTo(0,0); }
+document.getElementById("amLista").onclick=()=>acqVista("lista");
+document.getElementById("amProd").onclick=()=>acqVista("prod");
+document.querySelectorAll("[data-aback]").forEach(b=>b.onclick=()=>acqVista("menu"));
+// ----- ricerca
+const acqQ=document.getElementById("acqQ"), acqSug=document.getElementById("acqSug"); let Q_T=null;
+function acqQSet(v){ ACQ_Q=v; acqQ.value=v; document.getElementById("acqQx").hidden=!v; }
+function sugChiudi(){ acqSug.hidden=true; }
+acqQ.addEventListener("input",()=>{ ACQ_Q=acqQ.value; document.getElementById("acqQx").hidden=!ACQ_Q; clearTimeout(Q_T); Q_T=setTimeout(()=>{ renderAcq(); if(AV==="lista") sugDisegna(); },180); });
+acqQ.addEventListener("focus",()=>{ if(AV==="lista") sugDisegna(); });
+acqQ.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key==="Escape"){ e.preventDefault(); if(!acqSug.hidden) sugChiudi(); else if(e.key==="Escape") acqQ.blur(); } });
+document.getElementById("acqQx").onclick=e=>{ e.stopPropagation(); acqQSet(""); sugChiudi(); renderAcq(); acqQ.focus(); };
+function sugDisegna(){ const tk=qTok(); if(!tk.length){ sugChiudi(); return; }
+  const ha=s=>{ const n=normDesc(s); return tk.every(w=>n.includes(w)); }, uniche=a=>[...new Set(a)].sort((x,y)=>x.localeCompare(y,"it",{sensitivity:"base"}));
+  const tipi=Object.entries(TIPO_ACQ).filter(([,[,n]])=>ha(n)).map(([k,[i,n]])=>({v:k,l:i+" "+n})), cat=[], prod=[], forn=[];
+  Object.entries(S.acquisti).forEach(([k,o])=>{ const c=catAcq(k,o); if(ha(c)) cat.push(c); if(ha(o.desc+" "+(o.alias||[]).join(" "))) prod.push(o.desc); storiaDi(o).forEach(x=>{ if(x.f&&ha(x.f)) forn.push(x.f); }); });
+  const gr=(id,ic,tit,a)=>a.length?`<p class="sg-h">${ic} ${tit} <small>${a.length}</small></p>`+a.slice(0,6).map(x=>`<button type="button" class="sg-i" data-sf="${id}" data-v="${esc(x.v)}">${esc(x.l)}</button>`).join("")+(a.length>6?`<p class="sg-m">e altri ${a.length-6}: li vedi già nell'elenco qui sotto</p>`:""):"";
+  const vl=a=>uniche(a).map(v=>({v,l:v}));
+  const html=gr("tipo","🧱","Tipi",tipi)+gr("cat","📁","Categorie",vl(cat))+gr("prod","📦","Prodotti",vl(prod))+gr("forn","🏭","Fornitori",vl(forn));
+  acqSug.innerHTML=html?`<p class="sg-t">L'elenco mostra già tutto quello che contiene «${esc(ACQ_Q.trim())}». Premi una voce per vedere solo quella.</p>`+html:`<p class="sg-m">Niente contiene «${esc(ACQ_Q.trim())}».</p>`;
+  acqSug.hidden=false; }
+acqSug.addEventListener("mousedown",e=>e.preventDefault());
+acqSug.addEventListener("click",e=>{ e.stopPropagation(); const b=e.target.closest("[data-sf]"); if(!b) return; AF[b.dataset.sf]=new Set([b.dataset.v]); acqQSet(""); sugChiudi(); acqQ.blur(); renderAcq(); });
+document.addEventListener("click",e=>{ if(!acqSug.hidden&&!e.target.closest("#acqCerca")) sugChiudi(); });
+// ----- albero dei prodotti
+const prodO=k=>{ const o=S.acquisti[k]; if(!o) return null; const x=Object.assign({k,t:tipoAcq(k,o)},o); x.c=catAcq(k,o); return x; };
+function prodDati(){ const tk=qTok(), T={mat:new Map(),serv:new Map(),varie:new Map()}; let n=0;
+  CN().forEach(x=>{ if(T[x.g]&&!T[x.g].has(x.n)) T[x.g].set(x.n,[]); }); // le categorie nuove si vedono anche vuote
+  Object.keys(S.acquisti).forEach(k=>{ const o=prodO(k); if(tk.length&&!acqTrova(o,storiaDi(o),tk).length) return; n++;
+    const m=T[o.t]; if(!m.has(o.c)) m.set(o.c,[]); m.get(o.c).push(o); });
+  if(tk.length) Object.values(T).forEach(m=>[...m.keys()].forEach(c=>{ if(!m.get(c).length&&!tk.every(w=>normDesc(c).includes(w))) m.delete(c); }));
+  return {T,n,tk}; }
+const nP=n=>n===1?"1 prodotto":int0.format(n)+" prodotti";
+function renderProd(){ const {T,n,tk}=prodDati(), box=document.getElementById("prodTree"); PROD_L.clear();
+  const ncat=Object.values(T).reduce((a,m)=>a+m.size,0); PROD_INFO=`${nP(n)} in ${ncat===1?"1 categoria":ncat+" categorie"}${tk.length?" con «"+ACQ_Q.trim()+"»":""}`;
+  if(!Object.keys(S.acquisti).length&&!CN().length){ box.innerHTML=`<p class="more">Ancora nessun acquisto: le fatture arrivano da Fatture in Cloud (🔄) o dallo zip XML (📥), nella sezione Acquisti.</p>`; prodSelAgg(); return; }
+  box.innerHTML=Object.entries(TIPO_ACQ).map(([t,[ic,nome]])=>{ const m=T[t]; if(tk.length&&!m.size) return "";
+    const cats=[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0],"it",{sensitivity:"base"})), np=cats.reduce((a,[,l])=>a+l.length,0), ap=tk.length||PROD_AP.has("t:"+t);
+    return `<details class="pt pt-t" data-pn="t:${t}" ${ap?"open":""}><summary><span class="pt-ic">${ic}</span><b class="pt-nm">${nome}</b><span class="pt-n">${nP(np)} · ${cats.length===1?"1 categoria":cats.length+" categorie"}</span><span class="chev-c" aria-hidden="true"><span class="chev"></span></span></summary><div class="pt-b">${
+      cats.length?cats.map(([c,l])=>catHtml(t,c,l,tk)).join(""):`<p class="pt-vuoto">Nessuna categoria.</p>`}</div></details>`; }).join("")||`<p class="more">Niente contiene «${esc(ACQ_Q.trim())}».</p>`;
+  prodSelAgg(); }
+function catHtml(t,c,l,tk){ const id="c:"+t+"|"+c, ap=(tk.length&&l.length)||PROD_AP.has(id); PROD_L.set(id,l);
+  return `<details class="pt pt-c" data-pn="${esc(id)}" data-cat="${esc(c)}" ${ap?"open":""}><summary><span class="pt-ic">📁</span><b class="pt-nm">${esc(c)}</b><span class="pt-n">${nP(l.length)}</span>
+    <span class="pt-act"><button type="button" class="pt-btn" data-pc="ren" data-tip-t="Rinomina categoria" data-tip-d="Cambia il nome di questa categoria." aria-label="Rinomina categoria">✏️</button>${catPropria(c)?`<button type="button" class="pt-btn" data-pc="del" data-tip-t="Elimina categoria" data-tip-d="Toglie la categoria: i suoi prodotti tornano nella categoria che il programma sceglie da solo." aria-label="Elimina categoria">🗑️</button>`:""}</span>
+    <span class="chev-c" aria-hidden="true"><span class="chev"></span></span></summary><div class="pt-b">${ap?prodRighe(l):""}</div></details>`; }
+function prodRighe(l){ if(!l.length) return `<p class="pt-vuoto">Categoria vuota: spunta dei prodotti e usa «📁 Sposta in…» per metterceli.</p>`;
+  return [...l].sort((a,b)=>a.desc.localeCompare(b.desc,"it",{sensitivity:"base"})).map(o=>{ const id="p:"+o.k, ap=PROD_AP.has(id), na=(o.storia||[]).length||o.n||0, pa=(o.parti||[]).length;
+    return `<details class="pt pt-p" data-pn="${esc(id)}" data-ak="${esc(o.k)}" ${ap?"open":""}><summary>
+      <button type="button" class="pt-ck" role="checkbox" aria-checked="${PROD_SEL.has(o.k)}" aria-label="Spunta ${esc(o.desc)}"><span class="dd-ck"></span></button>
+      <span class="pt-pn"><b>${esc(o.desc)}</b><small>${(S.acqDaConf||{})[o.k]?`<i class="pt-nuovo">🆕 da confermare</i> · `:""}${na===1?"1 acquisto":int0.format(na)+" acquisti"} · ultimo ${dataIt(o.data)}${o.forn?" da "+esc(o.forn):""} · <b class="pt-pr">${eur2.format(o.prezzo)} ${esc(umBreve(o.um)||o.um)}</b>${pa?` · <i class="pt-uniti">🔗 ${pa+1} prodotti uniti</i>`:""}</small></span>
+      <span class="pt-act"><button type="button" class="pt-btn" data-pp="ren" data-aed-btn="ren" data-tip-t="Rinomina prodotto" data-tip-d="Cambia il nome con cui vedi questo prodotto in tutto il programma." aria-label="Rinomina prodotto">✏️</button><button type="button" class="pt-btn" data-pp="tipo" data-aed-btn="tipo" data-tip-t="Cambia tipo" data-tip-d="Materiali, Servizi o Varie (le Varie non compaiono nei preventivi)." aria-label="Cambia tipo">${TIPO_ACQ[o.t][0]}</button><button type="button" class="pt-btn" data-pp="cat" data-aed-btn="cat" data-tip-t="Cambia categoria" data-tip-d="Sposta il prodotto in un'altra categoria." aria-label="Cambia categoria">📁</button></span>
+      <span class="chev-c" aria-hidden="true"><span class="chev"></span></span></summary><div class="pt-det">${ap?prodDett(o):""}</div></details>`; }).join(""); }
+// rapporto tra unità nel verso naturale: «1 sacco = 25 kg» invece di «1 kg = 0,04 sacco»
+const unome=u=>String(umBreve(u)||u||"").replace(/^\//,"").trim()||String(u||""); // «al sacco» → «sacco»
+const umAl=u=>/^(al|allo|alla|all'|ai|agli|alle|a)\b|^all'/i.test(String(u||"").trim())?String(u).trim():"al "+unome(u);
+const nf3=x=>String(Math.round(x*1000)/1000).replace(".",",");
+const convTesto=(u,f,U)=>{ u=esc(unome(u)); U=esc(unome(U)); return f<1?`1 ${U} = ${nf3(1/f)} ${u}`:`1 ${u} = ${nf3(f)} ${U}`; };
+function prodDett(o){ const nomi=[o.desc,...(o.alias||[])], conv=Object.entries(o.conv||{});
+  return `<div class="pd-g"><div><p class="pd-h">Nomi nelle fatture</p><p class="pd-nomi">${nomi.map(x=>`<span>${esc(x)}</span>`).join("")}</p></div>
+    <div><p class="pd-h">Unità di misura</p><p>Prezzi <b>${esc(umAl(o.um))}</b>${conv.map(([u,f])=>`<br><small>fatture ${esc(umAl(u))}: ${convTesto(u,f,o.um)}</small>`).join("")}</p></div></div>`
+  +((o.parti||[]).length?`<p class="pd-h">Prodotti uniti qui</p>`+o.parti.map((p,i)=>`<div class="pd-parte"><span><b>${esc(p.desc)}</b> <small>${esc(umAl(p.um))}${p.f&&p.f!==1?` · ${convTesto(p.um,p.f,o.um)}`:""}</small></span><button type="button" class="btn ghost" data-stacca="${i}" data-tip-t="Stacca" data-tip-d="Torna a essere un prodotto a sé, con i suoi acquisti.">Stacca</button></div>`).join(""):"")
+  +`<div class="pd-b"><button type="button" class="btn ghost" data-pvedi>🧾 Vedi i suoi acquisti</button> <button type="button" class="btn ghost" data-pprezzi>📈 Com'è cambiato il prezzo</button></div>`; }
+const PT=document.getElementById("prodTree");
+PT.addEventListener("toggle",e=>{ const d=e.target; if(!d.matches||!d.matches("details.pt")) return; const id=d.dataset.pn;
+  if(d.open){ PROD_AP.add(id); const b=d.querySelector(":scope>.pt-b,:scope>.pt-det"); if(!b||b.innerHTML.trim()) return;
+    if(d.classList.contains("pt-c")) b.innerHTML=prodRighe(PROD_L.get(id)||[]);
+    else if(d.classList.contains("pt-p")){ const o=prodO(d.dataset.ak); if(o) b.innerHTML=prodDett(o); } }
+  else PROD_AP.delete(id); },true);
+PT.addEventListener("click",e=>{
+  const ck=e.target.closest(".pt-ck"); if(ck){ e.preventDefault(); const k=ck.closest("[data-ak]").dataset.ak; PROD_SEL.has(k)?PROD_SEL.delete(k):PROD_SEL.add(k); ck.setAttribute("aria-checked",PROD_SEL.has(k)); prodSelAgg(); return; }
+  const pc=e.target.closest("[data-pc]"); if(pc){ e.preventDefault(); const c=pc.closest("[data-cat]").dataset.cat; if(pc.dataset.pc==="ren") catRinomina(c); else catElimina(c); return; }
+  const pp=e.target.closest("[data-pp]"); if(pp){ e.preventDefault(); const k=pp.closest("[data-ak]").dataset.ak; if(pp.dataset.pp==="ren") prodRinomina(k); else apriAcqEd(pp,k,pp.dataset.pp); return; }
+  const st=e.target.closest("[data-stacca]"); if(st){ prodStacca(st.closest("[data-ak]").dataset.ak,+st.dataset.stacca); return; }
+  if(e.target.closest("[data-pprezzi]")){ apriPrezzi(e.target.closest("[data-ak]").dataset.ak); return; }
+  if(e.target.closest("[data-pvedi]")){ const k=e.target.closest("[data-ak]").dataset.ak, o=S.acquisti[k]; if(!o) return;
+    Object.keys(AF).forEach(x=>AF[x]=null); AF.prod=new Set([o.desc]); acqQSet(""); ACQ_AP.clear(); ACQ_AP.add(k); acqVista("lista"); } });
+function prodSelAgg(){ [...PROD_SEL].forEach(k=>{ if(!S.acquisti[k]) PROD_SEL.delete(k); }); const n=PROD_SEL.size;
+  document.getElementById("prodSelTx").innerHTML=n?`<b>${n===1?"1 prodotto spuntato":n+" prodotti spuntati"}</b>`:"Spunta i prodotti che vuoi unire in uno solo o spostare in un'altra categoria.";
+  document.getElementById("prodSelB").hidden=!n; const u=document.getElementById("prodUnisci"); u.disabled=n<2; u.dataset.tipD=n<2?"Spunta almeno due prodotti da unire.":"Fa diventare un prodotto solo i prodotti spuntati: stesso prodotto comprato con nomi diversi."; }
+document.getElementById("prodAnnulla").onclick=()=>{ PROD_SEL.clear(); renderProd(); };
+document.getElementById("prodApri").onclick=()=>{ const {T}=prodDati(); Object.entries(T).forEach(([t,m])=>{ PROD_AP.add("t:"+t); [...m.keys()].forEach(c=>PROD_AP.add("c:"+t+"|"+c)); }); renderProd(); };
+document.getElementById("prodChiudi").onclick=()=>{ [...PROD_AP].forEach(x=>{ if(!x.startsWith("t:")) PROD_AP.delete(x); }); renderProd(); };
+document.getElementById("prodGomma").onclick=()=>{ acqQSet(""); PROD_SEL.clear(); PROD_AP.clear(); ["mat","serv","varie"].forEach(t=>PROD_AP.add("t:"+t)); renderProd(); window.scrollTo(0,0); };
+// menu delle categorie (stesso aspetto della matita in Acquisti)
+function menuCat(btn,onPick){ menuAcqEd.innerHTML=`<p class="me-h me-tit">Sposta in…</p>`+Object.entries(TIPO_ACQ).map(([g,[i,n]])=>`<p class="me-h">${i} ${n}</p>`+catTutte().filter(x=>gruppoCat(x)===g).sort((a,b)=>a.localeCompare(b,"it")).map(x=>`<button type="button" data-v="${esc(x)}">${esc(x)}</button>`).join("")).join("");
+  menuAcqEd.hidden=false; const b=btn.getBoundingClientRect(), W=document.documentElement.clientWidth, H=window.innerHeight;
+  menuAcqEd.style.maxHeight=Math.min(H-24,460)+"px"; const m=menuAcqEd.getBoundingClientRect();
+  let x=b.left, y=b.bottom+4; if(x+m.width>W-8) x=Math.max(8,W-8-m.width); if(y+m.height>H-8) y=Math.max(8,b.top-4-m.height);
+  menuAcqEd.style.left=(x+window.scrollX)+"px"; menuAcqEd.style.top=(y+window.scrollY)+"px";
+  menuAcqEd.onclick=e=>{ const v=e.target.closest("[data-v]"); if(!v) return; chiudiAcqEd(); onPick(v.dataset.v); }; }
+document.getElementById("prodSposta").onclick=e=>{ if(!menuAcqEd.hidden){ chiudiAcqEd(); return; } menuCat(e.currentTarget,c=>{ S.acqCat=S.acqCat||{}; S.acqTipo=S.acqTipo||{}; const n=PROD_SEL.size;
+  PROD_SEL.forEach(k=>{ S.acqCat[k]=c; delete S.acqTipo[k]; }); PROD_SEL.clear(); const g=gruppoCat(c); PROD_AP.add("t:"+g); PROD_AP.add("c:"+g+"|"+c);
+  save(); renderAcq(); toast(`${n===1?"1 prodotto spostato":n+" prodotti spostati"} in «${c}»`); }); };
+// finestra per un nome (categoria nuova, rinomina)
+function chiediNome(tit,nota,val,conTipo,controlla){ return new Promise(res=>{ const D=document.getElementById("nomeDlg"), I=document.getElementById("ndIn"), E=document.getElementById("ndErr"), T=document.getElementById("ndTipo"); let tipo="mat", fatto=false;
+  document.getElementById("ndTit").textContent=tit; const N=document.getElementById("ndNota"); N.textContent=nota||""; N.hidden=!nota;
+  I.value=val||""; E.hidden=true; T.hidden=!conTipo; const segna=()=>T.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===tipo)); segna();
+  T.onclick=e=>{ const b=e.target.closest("[data-t]"); if(b){ tipo=b.dataset.t; segna(); } };
+  const fine=v=>{ if(fatto) return; fatto=true; if(D.open) D.close(); res(v); };
+  document.getElementById("ndSi").onclick=()=>{ const v=I.value.replace(/\s+/g," ").trim(); const err=!v?"Scrivi un nome.":(controlla&&controlla(v)); if(err){ E.textContent=err; E.hidden=false; I.focus(); return; } fine({nome:v,tipo}); };
+  document.getElementById("ndNo").onclick=()=>fine(null); D.oncancel=()=>fine(null);
+  I.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); document.getElementById("ndSi").click(); } };
+  D.showModal(); I.focus(); I.select(); }); }
+const giaCat=(v,tranne)=>catTutte().some(x=>x.toLowerCase()===v.toLowerCase()&&x!==tranne)?"C'è già una categoria con questo nome.":"";
+document.getElementById("prodNuovaCat").onclick=async()=>{ const r=await chiediNome("Nuova categoria","Scrivi il nome e scegli se sono materiali, servizi o varie.","",true,v=>giaCat(v)); if(!r) return;
+  CN().push({n:r.nome,g:r.tipo}); PROD_AP.add("t:"+r.tipo); PROD_AP.add("c:"+r.tipo+"|"+r.nome); save(); renderAcq(); toast(`Categoria «${r.nome}» creata: ora spunta i prodotti e usa «Sposta in…»`); };
+async function catRinomina(c){ const r=await chiediNome("Rinomina categoria","",c,false,v=>giaCat(v,c)); if(!r||r.nome===c) return; const nv=r.nome;
+  const p=CN().find(x=>x.n===c); if(p) p.n=nv; else { const b=CAT_BASE.find(x=>catNome(x)===c); if(b){ if(nv===b) delete CR()[b]; else CR()[b]=nv; } }
+  Object.keys(S.acqCat||{}).forEach(k=>{ if(S.acqCat[k]===c) S.acqCat[k]=nv; });
+  ["mat","serv","varie"].forEach(t=>{ if(PROD_AP.delete("c:"+t+"|"+c)) PROD_AP.add("c:"+t+"|"+nv); });
+  if(AF.cat&&AF.cat.has(c)){ AF.cat.delete(c); AF.cat.add(nv); }
+  save(); renderAcq(); toast(`Categoria rinominata in «${nv}»`); }
+async function catElimina(c){ const ks=Object.keys(S.acqCat||{}).filter(k=>S.acqCat[k]===c&&S.acquisti[k]);
+  if(ks.length&&!(await ask(`Elimino la categoria «${c}»?\n\n${ks.length===1?"Il suo prodotto torna":"I suoi "+ks.length+" prodotti tornano"} nella categoria che il programma sceglie da solo.`,"Elimina","Annulla",true))) return;
+  S.acqCatNuove=CN().filter(x=>x.n!==c); Object.keys(S.acqCat||{}).forEach(k=>{ if(S.acqCat[k]===c) delete S.acqCat[k]; });
+  if(AF.cat&&AF.cat.has(c)) AF.cat.delete(c); save(); renderAcq(); toast(`Categoria «${c}» eliminata`); }
+async function prodRinomina(k){ const o=S.acquisti[k]; if(!o) return;
+  const r=await chiediNome("Rinomina prodotto","Il nome vecchio resta tra i nomi delle fatture: le fatture nuove continuano ad arrivare qui.",o.desc,false); if(!r||r.nome===o.desc) return;
+  const v=r.nome, vec=o.desc; o.alias=[...new Set([...(o.alias||[]),vec])].filter(x=>x.toLowerCase()!==v.toLowerCase()); o.desc=v; ACQ_IDX=null;
+  if(AF.prod&&AF.prod.has(vec)){ AF.prod.delete(vec); AF.prod.add(v); } save(); renderAcq(); toast(`Ora si chiama «${v}»`); }
+// ----- unisci
+function apriUnisci(){ const L=[...PROD_SEL].filter(k=>S.acquisti[k]).map(k=>({k,o:S.acquisti[k]})); if(L.length<2) return;
+  const D=document.getElementById("uniDlg"), E=document.getElementById("uniErr"), na=x=>(x.o.storia||[]).length||x.o.n||0;
+  const princ=[...L].sort((a,b)=>na(b)-na(a))[0], nomi=[...new Set(L.map(x=>x.o.desc))], ums=[...new Set(L.map(x=>x.o.um))];
+  document.getElementById("uniNomi").innerHTML=nomi.map(n=>`<label class="uni-r"><input type="radio" name="uniN" value="${esc(n)}" ${n===princ.o.desc?"checked":""}><span>${esc(n)}</span></label>`).join("")
+    +`<label class="uni-r"><input type="radio" name="uniN" value=""><span>Un altro nome:</span><input id="uniAltro" class="nd-in sm" autocomplete="off"></label>`;
+  document.getElementById("uniUmBox").hidden=ums.length<2;
+  document.getElementById("uniUm").innerHTML=ums.map(u=>`<label class="uni-r"><input type="radio" name="uniU" value="${esc(u)}" ${u===princ.o.um?"checked":""}><span>${esc(umAl(u))}</span></label>`).join("");
+  // la domanda si legge nel verso naturale (1 sacco = 25 kg); ⇄ la gira
+  const misura=u=>/^(kg|g|gr|t|q|ql|l|lt|ml|m|mt|mq|m2|mc|m3|cm|mm|km|h|ore|ora|metro|metri|metroquadro|metrocubo|litro|litri|quintale|tonnellata|chilo|kilo)$/i.test(unome(u).replace(/[\s\/.]/g,""));
+  const riga=(u,U,inv)=>`<span class="uni-cv" data-cu="${esc(u)}" data-inv="${inv?1:0}">1 <b>${esc(unome(inv?U:u))}</b> =<input inputmode="decimal" class="nd-in xs" autocomplete="off"><b>${esc(unome(inv?u:U))}</b><button type="button" class="btn ghost uni-sw" data-tip-t="Gira" data-tip-d="Scrivi il rapporto al contrario, se ti viene più facile.">⇄</button></span>`;
+  const conv=()=>{ const U=(D.querySelector("[name=uniU]:checked")||{}).value; document.getElementById("uniConv").innerHTML=ums.length<2?"":`<p class="uni-h">Quanto vale?</p>`+ums.filter(u=>u!==U).map(u=>riga(u,U,misura(u)&&!misura(U))).join(""); };
+  document.getElementById("uniConv").onclick=e=>{ const sw=e.target.closest(".uni-sw"); if(!sw) return; const r=sw.closest("[data-cu]"), U=(D.querySelector("[name=uniU]:checked")||{}).value, v=r.querySelector("input").value;
+    r.outerHTML=riga(r.dataset.cu,U,r.dataset.inv!=="1"); const n=document.querySelector(`#uniConv [data-cu="${CSS.escape(r.dataset.cu)}"] input`); n.value=v; n.focus(); };
+  conv(); document.getElementById("uniUm").onchange=conv; E.hidden=true;
+  document.getElementById("uniAltro").oninput=()=>{ D.querySelector('[name=uniN][value=""]').checked=true; };
+  document.getElementById("uniNo").onclick=()=>D.close();
+  document.getElementById("uniSi").onclick=()=>{ const err=t=>{ E.textContent=t; E.hidden=false; };
+    const rn=D.querySelector("[name=uniN]:checked"); let nome=rn?rn.value:""; if(rn&&!rn.value) nome=document.getElementById("uniAltro").value.replace(/\s+/g," ").trim(); if(!nome) return err("Scrivi il nome da tenere.");
+    const U=ums.length>1?(D.querySelector("[name=uniU]:checked")||{}).value:ums[0], F={};
+    for(const r of D.querySelectorAll("#uniConv [data-cu]")){ const inp=r.querySelector("input"), x=num(inp.value), inv=r.dataset.inv==="1"; if(!(x>0)){ inp.focus(); return err(inv?`Scrivi quanti «${unome(r.dataset.cu)}» ci sono in 1 «${unome(U)}».`:`Scrivi quanti «${unome(U)}» ci sono in 1 «${unome(r.dataset.cu)}».`); } F[r.dataset.cu]=inv?1/x:x; }
+    const dest=L.filter(x=>x.o.um===U).sort((a,b)=>na(b)-na(a))[0];
+    L.filter(x=>x.k!==dest.k).forEach(x=>acqUnisci(x.k,dest.k,x.o.um===U?1:F[x.o.um]));
+    const o=S.acquisti[dest.k]; if(nome!==o.desc){ o.alias=[...new Set([...(o.alias||[]),o.desc])].filter(a=>a.toLowerCase()!==nome.toLowerCase()); o.desc=nome; }
+    PROD_SEL.clear(); PROD_AP.add("p:"+dest.k); ACQ_IDX=null; save(); D.close(); renderAcq(); toast(`Fatto: ${L.length} prodotti uniti in «${nome}»`); };
+  D.showModal(); }
+document.getElementById("prodUnisci").onclick=apriUnisci;
+// ----- stacca un prodotto unito
+function prodStacca(k,i){ const b=S.acquisti[k], p=b&&(b.parti||[])[i]; if(!p) return;
+  let nk=p.k; if(S.acquisti[nk]) nk=p.k+"#"+Date.now().toString(36);
+  const f=p.f||1, r6=x=>Math.round(x*1e6)/1e6, prese=[], resto=[];
+  (b.storia||[]).forEach(x=>{ const m=x.m||[]; (m.length&&m[m.length-1]===p.k?prese:resto).push(x); });
+  prese.forEach(x=>{ x.m=x.m.slice(0,-1); if(!x.m.length) delete x.m; if(f!==1){ x.p=r6(x.p*f); x.q=r6((x.q||0)/f); } });
+  b.storia=resto; const ult=a=>a.reduce((m,x)=>!m||x.d>m.d?x:m,null), u=ult(prese)||{d:"",p:0,f:""};
+  const a={desc:p.desc,um:p.um,tipo:p.tipo||"mat",alias:p.alias||[],prezzo:u.p,data:u.d,forn:u.f||"",n:p.n0||prese.length,storia:prese};
+  if(p.conv) a.conv=p.conv; if(p.parti) a.parti=p.parti; S.acquisti[nk]=a;
+  S.acqCat=S.acqCat||{}; S.acqTipo=S.acqTipo||{}; if(p.cat) S.acqCat[nk]=p.cat; if(p.tf) S.acqTipo[nk]=p.tf;
+  (p.ak||[]).forEach(x=>{ if(S.acqAlias[x]===k) S.acqAlias[x]=nk; });
+  const via=new Set([p.desc,...(p.alias||[])].map(x=>x.toLowerCase())); b.alias=(b.alias||[]).filter(x=>!via.has(x.toLowerCase()));
+  b.parti=b.parti.filter((_,j)=>j!==i); if(!b.parti.length) delete b.parti; acqConvRifai(b);
+  b.n=Math.max(resto.length,(b.n||0)-a.n); const ub=ult(resto); if(ub){ b.prezzo=ub.p; b.data=ub.d; b.forn=ub.f; }
+  S.preventivi.forEach(pv=>(pv.sezioni||[]).forEach(s=>s.righe.forEach(r=>{ if(r.acq===k&&f!==1&&r.acqU===p.um&&Math.abs((r.acqF||1)-f)<1e-9){ r.acq=nk; delete r.acqF; delete r.acqU; } })));
+  ACQ_IDX=null; save(); renderAcq(); toast(`«${p.desc}» è di nuovo un prodotto a sé`); }
+
+// ===== v1.48: sezione Prezzi (com'è cambiato il prezzo · chi costa meno · dove vanno i soldi) =====
+const PZ={tab:"and",k:null,anno:null,per:"cat"};
+const PZ_TAB={and:"Com'è cambiato il prezzo",forn:"Chi costa meno",soldi:"Dove vanno i soldi"};
+document.getElementById("amPrezzi").onclick=()=>acqVista("prezzi");
+document.getElementById("prezTabs").addEventListener("click",e=>{ const b=e.target.closest("[data-pt]"); if(!b) return; PZ.tab=b.dataset.pt; renderPrezzi(); window.scrollTo(0,0); });
+document.getElementById("prezGomma").onclick=()=>{ PZ.k=null; PZ.anno=null; PZ.per="cat"; PZ.tab="and"; document.getElementById("pzQ").value=""; renderPrezzi(); };
+const pzQ=document.getElementById("pzQ"), pzSug=document.getElementById("pzSug");
+const nAcq=o=>(o.storia||[]).length||o.n||0;
+function pzSugDisegna(){ const tk=normDesc(pzQ.value).split(" ").filter(Boolean);
+  let L=Object.entries(S.acquisti).filter(([k,o])=>{ if(!tk.length) return true; const t=normDesc(o.desc+" "+(o.alias||[]).join(" ")); return tk.every(w=>t.includes(w)); });
+  L.sort((a,b)=>nAcq(b[1])-nAcq(a[1])||a[1].desc.localeCompare(b[1].desc,"it")); const tot=L.length; L=L.slice(0,14);
+  pzSug.innerHTML=(tk.length?"":`<p class="sg-t">I prodotti che compri più spesso. Scrivi per cercarne un altro.</p>`)
+    +(L.map(([k,o])=>`<button type="button" class="sg-i pz-i" data-pk="${esc(k)}"><span>${esc(o.desc)}</span><small>${esc(umBreve(o.um)||o.um)} · ${nAcq(o)===1?"1 acquisto":nAcq(o)+" acquisti"}</small></button>`).join("")||`<p class="sg-m">Nessun prodotto con «${esc(pzQ.value.trim())}».</p>`)
+    +(tot>14?`<p class="sg-m">e altri ${tot-14}: scrivi qualche lettera in più</p>`:"");
+  pzSug.hidden=false; }
+pzQ.addEventListener("focus",pzSugDisegna); pzQ.addEventListener("input",pzSugDisegna);
+pzQ.addEventListener("keydown",e=>{ if(e.key==="Escape"){ pzSug.hidden=true; pzQ.blur(); } if(e.key==="Enter"){ const b=pzSug.querySelector("[data-pk]"); if(b) b.click(); } });
+pzSug.addEventListener("mousedown",e=>e.preventDefault());
+pzSug.addEventListener("click",e=>{ const b=e.target.closest("[data-pk]"); if(!b) return; PZ.k=b.dataset.pk; pzQ.value=""; pzSug.hidden=true; pzQ.blur(); renderPrezzi(); });
+document.addEventListener("click",e=>{ if(!pzSug.hidden&&!e.target.closest("#pzCerca")) pzSug.hidden=true; });
+function apriPrezzi(k){ PZ.k=k; PZ.tab="and"; acqVista("prezzi"); }
+// fornitori del prodotto in ordine fisso (più acquisti prima): il colore segue il fornitore
+const PZ_COL=8;
+function pzFornitori(e){ const m=new Map(); e.forEach(x=>m.set(x.f||"—",(m.get(x.f||"—")||0)+1)); return [...m.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"it")).map(x=>x[0]); }
+const pzSerie=(i)=>i<PZ_COL-1?`var(--pz-s${i+1})`:"var(--pz-altri)";
+const mmaa=d=>{ const x=String(d||""); return x.length>=7?["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"][+x.slice(5,7)-1]+" "+x.slice(2,4):""; };
+function renderPrezzi(){ const B=document.getElementById("prezRis"), sc=document.getElementById("pzScegli");
+  document.querySelectorAll("#prezTabs [data-pt]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pt===PZ.tab));
+  if(PZ.k&&!S.acquisti[PZ.k]) PZ.k=null;
+  sc.hidden=PZ.tab==="soldi";
+  const o=PZ.k&&S.acquisti[PZ.k]; document.getElementById("pzScelto").innerHTML=o?`<b>${esc(o.desc)}</b><small>${esc(catAcq(PZ.k,o))} · prezzi ${esc(umAl(o.um))} · ${nAcq(o)===1?"1 acquisto":nAcq(o)+" acquisti"}</small>`:`<span class="pz-vuoto">Nessun prodotto scelto</span>`;
+  pzQ.placeholder=o?"Cambia prodotto: scrivi il nome…":"Scrivi il nome del prodotto…";
+  PROD_INFO=PZ_TAB[PZ.tab]+(PZ.tab!=="soldi"&&o?" · "+o.desc:"");
+  if(PZ.tab==="soldi") B.innerHTML=pzSoldi();
+  else if(!o) B.innerHTML=`<p class="more">Scegli un prodotto qui sopra: ${PZ.tab==="and"?"vedi come è cambiato il suo prezzo nel tempo":"vedi quanto lo paghi da ogni fornitore"}.</p>`;
+  else B.innerHTML=PZ.tab==="and"?pzAndamento(o):pzFornHtml(o);
+  aggiornaTestata(); }
+// ---- 1) com'è cambiato il prezzo
+function pzAndamento(o){ const e=storiaDi(o).filter(x=>x.p>0&&x.d).sort((a,b)=>String(a.d).localeCompare(String(b.d))); const um=esc(umBreve(o.um)||o.um);
+  if(!e.length) return `<p class="more">Nessun prezzo per questo prodotto.</p>`;
+  const a=e[0], z=e[e.length-1], v=a.p>0?(z.p-a.p)/a.p:0, mesi=Math.max(0,Math.round((Date.parse(z.d)-Date.parse(a.d))/(30.44*864e5)));
+  const tile=(t,val,sub)=>`<div class="pz-tile"><span>${t}</span><b>${val}</b><small>${sub}</small></div>`;
+  const vt=e.length<2?"—":Math.abs(v)<0.005?"= uguale":(v>0?"▲ +":"▼ −")+fmtN(Math.abs(v)*100,1)+"%";
+  let h=`<div class="pz-tiles">${tile("Primo prezzo",eur2.format(a.p)+` <i>${um}</i>`,`${dataIt(a.d)}${a.f?" · "+esc(a.f):""}`)}${tile("Ultimo prezzo",eur2.format(z.p)+` <i>${um}</i>`,`${dataIt(z.d)}${z.f?" · "+esc(z.f):""}`)}`
+    +`<div class="pz-tile pz-var ${e.length<2||Math.abs(v)<0.005?"":v>0?"up":"down"}"><span>Com'è cambiato</span><b>${vt}</b><small>${e.length<2?"serve almeno un secondo acquisto":mesi<1?"nello stesso mese":`in ${mesi===1?"1 mese":mesi+" mesi"}`}</small></div></div>`;
+  if(e.length<2) return h+`<p class="more">L'hai comprato una volta sola: il grafico compare dal secondo acquisto.</p>`;
+  const F=pzFornitori(e), col=f=>pzSerie(F.indexOf(f||"—"));
+  // grafico: tempo in orizzontale, prezzo in verticale; un punto per acquisto, colore = fornitore
+  const W=1000, H=340, ml=74, mr=24, mt=18, mb=40, t0=Date.parse(a.d), t1=Date.parse(z.d), dt=Math.max(t1-t0,864e5);
+  let lo=Math.min(...e.map(x=>x.p)), hi=Math.max(...e.map(x=>x.p)); if(hi-lo<hi*0.02){ lo=lo*0.95; hi=hi*1.05; }
+  const passo=(()=>{ const r=(hi-lo)/4, p=Math.pow(10,Math.floor(Math.log10(r))); return [1,2,2.5,5,10].map(m=>m*p).find(s=>s>=r)||10*p; })();
+  lo=Math.floor(lo/passo)*passo; hi=Math.ceil(hi/passo)*passo; if(lo<0) lo=0;
+  const X=t=>ml+(t-t0)/dt*(W-ml-mr), Y=p=>mt+(hi-p)/(hi-lo)*(H-mt-mb);
+  const dec=passo>=1?0:passo>=0.01?2:3;
+  let g=""; for(let p=lo;p<=hi+passo/2;p+=passo){ const y=Y(p).toFixed(1); g+=`<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" class="pz-grid"/><text x="${ml-10}" y="${y}" class="pz-ax" text-anchor="end" dominant-baseline="middle">${fmtN(p,dec)} €</text>`; }
+  // tacche sull'asse del tempo: mesi, al massimo 8
+  const d0=new Date(t0), mesiTot=(new Date(t1).getFullYear()-d0.getFullYear())*12+new Date(t1).getMonth()-d0.getMonth()+1, pm=[1,2,3,6,12,24].find(s=>mesiTot/s<=8)||36;
+  for(let i=0;i<=mesiTot+1;i+=pm){ const d=new Date(d0.getFullYear(),d0.getMonth()+i,1), t=d.getTime(); if(t<t0||t>t1) continue; const x=X(t).toFixed(1);
+    g+=`<line x1="${x}" x2="${x}" y1="${H-mb}" y2="${H-mb+5}" class="pz-tick"/><text x="${x}" y="${H-mb+22}" class="pz-ax" text-anchor="middle">${mmaa(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"))}</text>`; }
+  g+=`<line x1="${ml}" x2="${W-mr}" y1="${H-mb}" y2="${H-mb}" class="pz-base"/>`;
+  const pts=e.map(x=>[X(Date.parse(x.d)),Y(x.p),x]);
+  g+=`<polyline class="pz-line" points="${pts.map(([x,y])=>x.toFixed(1)+","+y.toFixed(1)).join(" ")}"/>`;
+  g+=pts.map(([x,y,s],i)=>`<g class="pz-pt" data-i="${i}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" class="pz-hit"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" class="pz-dot" style="fill:${col(s.f)}"/></g>`).join("");
+  // etichette solo sul primo e sull'ultimo punto
+  const lab=([x,y,s],anc)=>`<text x="${x.toFixed(1)}" y="${(y-14).toFixed(1)}" class="pz-lab" text-anchor="${anc}">${eur2.format(s.p)}</text>`;
+  g+=lab(pts[0],"start")+lab(pts[pts.length-1],"end");
+  PZ_PTS=e;
+  const leg=F.length>1?`<div class="pz-leg">${F.slice(0,PZ_COL-1).map((f,i)=>`<span><i style="background:${pzSerie(i)}"></i>${esc(f)} <small>${e.filter(x=>(x.f||"—")===f).length}</small></span>`).join("")}${F.length>PZ_COL-1?`<span><i style="background:var(--pz-altri)"></i>Altri fornitori</span>`:""}</div>`:`<p class="pz-uno">Tutti gli acquisti da <b>${esc(F[0])}</b></p>`;
+  return h+`<div class="pz-card"><p class="pz-tit">Prezzo pagato ${esc(umAl(o.um))}, acquisto per acquisto</p>${leg}<div class="pz-graf"><svg viewBox="0 0 ${W} ${H}" class="pz-svg" role="img" aria-label="Andamento del prezzo di ${esc(o.desc)}">${g}</svg><div class="pz-tip" id="pzTip" hidden></div></div></div>`
+    +pzTabella(e,o); }
+let PZ_PTS=[];
+// tabella sotto il grafico (gli stessi dati in numeri)
+function pzTabella(e,o){ return `<details class="pz-tab"><summary>Vedi i numeri (${e.length} acquisti)</summary><div class="pz-tr pz-th"><span>Data</span><span>Fornitore</span><span class="n">Q.tà</span><span class="n">Prezzo</span></div>`
+  +[...e].reverse().map(x=>`<div class="pz-tr"><span>${dataIt(x.d)}</span><span>${esc(x.f||"")}</span><span class="n">${x.q?fmtN(x.q,2):""}</span><span class="n"><b>${eur2.format(x.p)}</b></span></div>`).join("")+`</details>`; }
+document.getElementById("prezRis").addEventListener("pointerover",e=>{ const g=e.target.closest&&e.target.closest(".pz-pt"), T=document.getElementById("pzTip"); if(!T) return;
+  document.querySelectorAll(".pz-pt.on").forEach(x=>x.classList.remove("on")); if(!g){ T.hidden=true; return; } const s=PZ_PTS[+g.dataset.i]; if(!s) return; g.classList.add("on");
+  T.innerHTML=`<b>${eur2.format(s.p)}</b><span>${dataIt(s.d)}</span><span>${esc(s.f||"")}</span>${s.q?`<span>q.tà ${fmtN(s.q,2)}</span>`:""}`; T.hidden=false;
+  const c=g.querySelector(".pz-dot").getBoundingClientRect(), P=T.parentNode.getBoundingClientRect(); let x=c.left+c.width/2-P.left, y=c.top-P.top;
+  T.style.left=Math.max(70,Math.min(P.width-70,x))+"px"; T.style.top=y+"px"; });
+document.getElementById("prezRis").addEventListener("pointerleave",()=>{ const T=document.getElementById("pzTip"); if(T) T.hidden=true; });
+// ---- 2) chi costa meno
+function pzFornHtml(o){ const e=storiaDi(o).filter(x=>x.p>0), um=esc(umBreve(o.um)||o.um); if(!e.length) return `<p class="more">Nessun prezzo per questo prodotto.</p>`;
+  const F=pzFornitori(e), R=F.map(f=>{ const l=e.filter(x=>(x.f||"—")===f).sort((a,b)=>String(b.d).localeCompare(String(a.d))); return {f,u:l[0],n:l.length,m:l.reduce((s,x)=>s+x.p,0)/l.length}; }).sort((a,b)=>a.u.p-b.u.p);
+  const max=Math.max(...R.map(r=>r.u.p)), min=R[0].u.p;
+  let frase=R.length<2?`Questo prodotto l'hai comprato solo da <b>${esc(R[0].f)}</b>: non c'è un confronto.`
+    :`All'ultimo acquisto, <b>${esc(R[0].f)}</b> costa ${max>min?`il <b>${fmtN((max-min)/max*100,0)}% in meno</b> di <b>${esc(R[R.length-1].f)}</b>, il più caro`:"come gli altri"}.`;
+  return `<div class="pz-card"><p class="pz-tit">Ultimo prezzo pagato a ogni fornitore ${esc(umAl(o.um))}</p><p class="pz-frase">${frase}</p><div class="pz-bars">`
+    +R.map((r,i)=>`<div class="pz-br ${i===0&&R.length>1?"best":""}"><span class="pz-bn">${esc(r.f)}${i===0&&R.length>1?`<i class="pz-best">✔ il più conveniente</i>`:""}</span>
+      <span class="pz-bt"><span class="pz-bb" style="width:${Math.max(2,r.u.p/max*100).toFixed(1)}%"></span><b>${eur2.format(r.u.p)} <i>${um}</i></b></span>
+      <small class="pz-bi">ultimo acquisto ${dataIt(r.u.d)} · media ${eur2.format(r.m)} · ${r.n===1?"1 acquisto":r.n+" acquisti"}</small></div>`).join("")+`</div></div>`; }
+// ---- 4) dove vanno i soldi
+function pzSpese(){ const Y=new Map(); Object.entries(S.acquisti).forEach(([k,o])=>{ const c=catAcq(k,o), t=tipoAcq(k,o);
+  storiaDi(o).forEach(x=>{ const a=String(x.d||"").slice(0,4); if(!/^\d{4}$/.test(a)||!(x.p>0)) return; const v=x.p*(x.q>0?x.q:1); if(!Y.has(a)) Y.set(a,[]); Y.get(a).push({c,t,f:x.f||"—",v}); }); }); return Y; }
+function pzSoldi(){ const Y=pzSpese(), anni=[...Y.keys()].sort().reverse(); if(!anni.length) return `<p class="more">Ancora nessun acquisto.</p>`;
+  if(!PZ.anno||!Y.has(PZ.anno)) PZ.anno=anni[0]; const A=PZ.anno, L=Y.get(A), prec=Y.get(String(+A-1));
+  const tot=L.reduce((s,x)=>s+x.v,0), totP=prec?prec.reduce((s,x)=>s+x.v,0):0, inCorso=+A===new Date().getFullYear();
+  const chiave=x=>PZ.per==="cat"?x.t+"|"+x.c:x.f, m=new Map(); L.forEach(x=>{ const k=chiave(x); m.set(k,(m.get(k)||0)+x.v); });
+  const mp=new Map(); (prec||[]).forEach(x=>{ const k=chiave(x); mp.set(k,(mp.get(k)||0)+x.v); });
+  let R=[...m.entries()].sort((a,b)=>b[1]-a[1]); const MAXR=12; let altri=0; if(R.length>MAXR){ altri=R.slice(MAXR-1).reduce((s,x)=>s+x[1],0); R=R.slice(0,MAXR-1); }
+  const max=Math.max(...R.map(x=>x[1]),altri,1);
+  const nome=k=>{ if(PZ.per!=="cat") return esc(k); const [t,c]=k.split("|"); return `${TIPO_ACQ[t][0]} ${esc(c)}`; };
+  const vs=totP?(()=>{ const v=(tot-totP)/totP; return `<small>${v>=0?"▲ +":"▼ −"}${fmtN(Math.abs(v)*100,1)}% rispetto al ${+A-1} (${eur0.format(totP)})${inCorso?" · anno in corso":""}</small>`; })():`<small>${inCorso?"anno in corso":"nessun acquisto l'anno prima"}</small>`;
+  return `<div class="pz-ctrl"><div class="seg pz-anni" role="group" aria-label="Anno">${anni.slice(0,6).map(a=>`<button type="button" data-panno="${a}" aria-pressed="${a===A}">${a}</button>`).join("")}</div>
+    <div class="seg" role="group" aria-label="Raggruppa"><button type="button" data-pper="cat" aria-pressed="${PZ.per==="cat"}">📁 Per categoria</button><button type="button" data-pper="forn" aria-pressed="${PZ.per==="forn"}">🏭 Per fornitore</button></div></div>
+    <div class="pz-tiles"><div class="pz-tile pz-big"><span>Speso nel ${A}</span><b>${eur0.format(tot)}</b>${vs}</div></div>
+    <div class="pz-card"><p class="pz-tit">${PZ.per==="cat"?"Spesa per categoria":"Spesa per fornitore"} nel ${A} · IVA esclusa · premi una riga per vedere gli acquisti</p><div class="pz-bars pz-soldi">`
+    +R.map(([k,v])=>{ const p=mp.get(k); return `<button type="button" class="pz-br pz-sr" data-pvai="${esc(k)}"><span class="pz-bn">${nome(k)}</span>
+      <span class="pz-bt"><span class="pz-bb" style="width:${Math.max(1,v/max*100).toFixed(1)}%"></span><b>${eur0.format(v)}</b></span>
+      <small class="pz-bi">${fmtN(v/tot*100,1)}% del totale${p?` · ${+A-1}: ${eur0.format(p)}`:""}</small></button>`; }).join("")
+    +(altri?`<div class="pz-br pz-sr"><span class="pz-bn">Tutto il resto</span><span class="pz-bt"><span class="pz-bb alt" style="width:${Math.max(1,altri/max*100).toFixed(1)}%"></span><b>${eur0.format(altri)}</b></span><small class="pz-bi">${fmtN(altri/tot*100,1)}% del totale</small></div>`:"")
+    +`</div></div><p class="nota pz-nota">La spesa è prezzo × quantità delle righe di fattura (IVA esclusa).</p>`; }
+document.getElementById("prezRis").addEventListener("click",e=>{
+  const a=e.target.closest("[data-panno]"); if(a){ PZ.anno=a.dataset.panno; renderPrezzi(); return; }
+  const p=e.target.closest("[data-pper]"); if(p){ PZ.per=p.dataset.pper; renderPrezzi(); return; }
+  const v=e.target.closest("[data-pvai]"); if(v){ Object.keys(AF).forEach(x=>AF[x]=null); acqQSet(""); ACQ_AP.clear(); AF.anno=new Set([PZ.anno]);
+    if(PZ.per==="cat"){ const [t,c]=v.dataset.pvai.split("|"); AF.cat=new Set([c]); AF.tipo=new Set([t]); } else AF.forn=new Set([v.dataset.pvai]);
+    acqVista("lista"); } });
 const ESEMPIO={"titolo": "Completamento casa monofamiliare", "cliente": "", "indirizzo": "Via Capannaguzzo snc", "data": "2025-08-25", "note": "Computo a corpo e a misura, valore indicativo. Acqua ed energia elettrica a carico del committente.", "sezioni": [{"titolo": "Ponteggio", "desc": "04 – Fornitura, trasporto, montaggio, utilizzo e successivo smontaggio di ponteggio a telaio prefabbricato metallico conforme al D.Lgs. 81/08, completo in ogni sua parte di piani di lavoro con tavole metalliche o in legno, battipiede, parapetti, montanti, aste di controvento, scale interne, ancoraggi alla muratura, teli frangivento/frangipolvere su tutto il perimetro esterno, accessi regolamentari e ogni altro componente necessario per la sicurezza e l’agibilità in fase di lavoro. Inclusa la redazione del PIMUS (Piano di Montaggio, Uso e Smontaggio), la fornitura delle certificazioni di conformità dei materiali e dei componenti e la verifica statica secondo la normativa vigente. L’opera è da intendersi compresa di tutti gli oneri accessori, quali trasporto a piè d’opera, movimentazione, protezioni per caduta oggetti, eventuali integrazioni in quota, montaggio e smontaggio finale a fine lavori.", "righe": [{"tipo": "voce", "nome": "Ponteggio a telaio (incl. PIMUS, teli)", "um": "mq", "q": 320.0, "p": 17.0, "rer": {"prezzo": 27.03, "cod": "composta", "ok": true, "nota": "RER: montaggio + smontaggio + noleggio mesi successivi + rete di protezione. Piani di lavoro esclusi (nel prezzario sono a parte): il riferimento RER è quindi prudente."}, "n": "04", "lab": ""}], "ric": ""}, {"titolo": "Scarico macerie", "desc": "05 – Canale di scarico macerie costituito da elementi infilabili di lunghezza 1,5 m , legati con catene al ponteggio o alla struttura, compreso montaggio e smontaggio. Nolo per un mese lavorativo", "righe": [{"tipo": "voce", "nome": "Canale scarico macerie (nolo 1 mese)", "um": "m", "q": 6.0, "p": 30.0, "rer": {"prezzo": 12.15, "cod": "F01.016.010", "ok": true, "nota": "Descrizione identica a quella del prezzario."}, "n": "05", "lab": ""}], "ric": ""}, {"titolo": "Demolizioni e fori", "desc": "06 – Demolizione di pareti verticali in blocchi di laterizio di qualsiasi spessore, compreso l’abbattimento controllato, il taglio e la rimozione manuale dei materiali, l’accatastamento, il carico, trasporto e conferimento a discarica autorizzata dei materiali di risulta, nonché la pulizia finale dell’area di intervento. Inclusa la realizzazione di nuovi fori per serramenti finestra, con taglio e rimozione di porzioni di muratura in laterizio secondo le dimensioni indicate in progetto, formazione delle spallette, architravi provvisori o definitivi in caso di necessità, compreso ogni onere e magistero per dare l’opera finita a regola d’arte.\n\n07 – Realizzazione di asole di dimensioni su solaio esistente in laterocemento costituito da travetti prefabbricati, pignatte in laterizio e soletta collaborante in calcestruzzo armato con rete elettrosaldata, finalizzata al passaggio di canalizzazioni o impianti tecnici, mediante tracciatura, demolizione controllata con utensili manuali o a basso impatto (es. carotatrice, sega diamantata o scalpello elettrico), rimozione dei materiali di risulta, taglio parziale dell’armatura in zona non strutturale, protezione dei ferri scoperti, verifica dell’integrità delle strutture adiacenti, pulizia del foro e, se richiesto, ripristino perimetrale dei bordi con malta strutturale tixotropica. Inclusi nel prezzo: manodopera specializzata, attrezzature di taglio, raccolta e smaltimento dei materiali di risulta, oneri per la sicurezza e ogni altra lavorazione necessaria per consegnare l’asola eseguita a regola d’arte, secondo le indicazioni della Direzione Lavori e compatibile con il passaggio impiantistico previsto. I fori saranno realizzati nelle pignatte e secondo l'orditura del solaio per non intaccare i travetti e le travi.\n\n08 – Esecuzione di fori per il passaggio di canne fumarie o condotti di ventilazione in solai in laterocemento, solette in calcestruzzo armato, comprese le coperture, eseguiti mediante taglio controllato con attrezzature idonee o demolizione manuale mirata, compresa la protezione delle strutture esistenti, la rimozione del materiale di risulta, il conferimento a discarica autorizzata, la sigillatura delle parti residue con materiali compatibili e la ripresa dell’impermeabilizzazione e della continuità della copertura in corrispondenza dei coppi rimossi, con ogni onere e magistero per dare l’opera finita a perfetta regola d’arte. Si indicano fori con diametro 150mm.", "righe": [{"tipo": "voce", "nome": "Demolizione pareti in laterizio + nuovi fori finestra", "um": "mq", "q": 25.0, "p": 80.0, "rer": {"prezzo": 9.17, "cod": "B01.004.015.b", "ok": false, "nota": "RER: sola demolizione a mano di muratura in forati, trasporto a discarica escluso. La voce del preventivo comprende anche spallette e architravi: non confrontabile 1:1."}, "n": "06", "lab": ""}, {"tipo": "voce", "nome": "Asola dimensione asola 60x20cm", "um": "cad", "q": 1.0, "p": 300.0, "rer": null, "n": "07", "lab": "dimensione asola 60x20cm"}, {"tipo": "voce", "nome": "Asola dimensione asola 60x50cm", "um": "cad", "q": 1.0, "p": 300.0, "rer": null, "n": "07", "lab": "dimensione asola 60x50cm"}, {"tipo": "voce", "nome": "Asola dimensione asola 60x40cm", "um": "cad", "q": 1.0, "p": 300.0, "rer": null, "n": "07", "lab": "dimensione asola 60x40cm"}, {"tipo": "voce", "nome": "Asola dimensione asola 130x20cm", "um": "cad", "q": 1.0, "p": 300.0, "rer": null, "n": "07", "lab": "dimensione asola 130x20cm"}, {"tipo": "voce", "nome": "Fori Ø150 per canne fumarie/ventilazione", "um": "cad", "q": 5.0, "p": 100.0, "rer": null, "n": "08", "lab": ""}], "ric": ""}, {"titolo": "Tamponamenti", "desc": "09 – Fornitura e posa in opera di muratura di tamponamento esterno in blocchi rettificati in laterizio alveolato tipo POROTON 700, a incastro verticale, con percentuale di foratura < 55%, spessore 30cm, a posa tradizionale o con giunto sottile, per la realizzazione di chiusure perimetrali non portanti, eseguita con malta tradizionale o colla cementizia certificata, compresa la formazione di giunti, tagli, sfridi, assistenza muraria a vani e impianti, parziali armature o irrigidimenti dove richiesti, verifiche di planarità, movimentazione dei materiali, oneri di sicurezza e quant'altro necessario per la corretta esecuzione a regola d’arte.", "righe": [{"tipo": "voce", "nome": "Tamponamento esterno in laterizio alveolato sp. 30 cm", "um": "mq", "q": 50.0, "p": 80.0, "rer": {"prezzo": 109.04, "cod": "A05.004.015.i", "ok": false, "nota": "RER: blocchi forati pesanti ad incastro sp. 35 cm (non c'è il 30 cm alveolato). Ordine di grandezza."}, "n": "09", "lab": ""}], "ric": ""}, {"titolo": "Acustica pareti", "desc": "10 – Fornitura e posa in opera di isolamento acustico mediante strisce resilienti anticalpestio da posizionare alla base di nuove pareti divisorie o tramezzi interni in laterizio, costituite da materiale elastico in gomma riciclata SBR o polietilene espanso reticolato a celle chiuse, di spessore 4–10 mm, larghezza adeguata allo spessore del muro (es. 12–15 cm), densità ≥ 150 kg/m³, rigidità dinamica s’ ≤ 15 MN/m³, posate in continuo sopra massetto o solaio prima della realizzazione della muratura, con funzione di disaccoppiamento acustico per ridurre la trasmissione del rumore per via solida tra elementi strutturali contigui. Il materiale dovrà essere conforme ai requisiti CAM (DM 23/06/2022), alla norma UNI 11367 e certificato per l’uso in edilizia civile; inclusi nel prezzo: fornitura in rotoli o strisce, taglio a misura, posa a secco o con adesivo dove richiesto, sigillature perimetrali e ogni altro onere per dare l’opera finita e correttamente integrata nella stratigrafia muraria. Tipo consigliato: Isolgomma “Brickfon”, Fonostop Strip Index o equivalente per caratteristiche prestazionali.", "righe": [{"tipo": "voce", "nome": "Strisce resilienti sotto tramezze", "um": "ml", "q": 100.0, "p": 4.0, "rer": null, "n": "10", "lab": ""}], "ric": ""}, {"titolo": "Tramezze", "desc": "11 – Tramezzatura di laterizio alleggerito in pasta in blocchi di lunghezza 50 cm, con incastri verticali maschio-femmina, rispondenti ai requisiti CAM (Criteri Ambientali Minimi), percentuale di foratura ≤ 55%, con incastri verticali maschio-femmina sui lati, in opera a qualsiasi altezza, compresi oneri e magisteri per l'esecuzione di ammorsature e quanto altro si renda necessario a realizzare l'opera a perfetta regola d'arte:", "righe": [{"tipo": "voce", "nome": "Tramezze laterizio alleggerito sp. 8 cm", "um": "mq", "q": 210.0, "p": 30.0, "rer": {"prezzo": 30.05, "cod": "A05.013.005.a", "ok": true, "nota": "Descrizione identica a quella del prezzario."}, "n": "11", "lab": "spessore 8 cm"}, {"tipo": "voce", "nome": "Tramezze laterizio alleggerito sp. 15 cm", "um": "mq", "q": 16.0, "p": 50.0, "rer": {"prezzo": 56.12, "cod": "A05.013.005.d", "ok": true, "nota": "Descrizione identica a quella del prezzario."}, "n": "11", "lab": "spessore 15 cm"}], "ric": ""}, {"titolo": "Isolamento XPS", "desc": "12 – Fornitura e posa di lastre isolanti in polistirene estruso (XPS), a celle chiuse, idonee per applicazioni in esterno e sotto pavimento, in logge e superfici esposte, con conducibilità termica dichiarata λD ≤ 0,031 W/mK e spessore come di seguito indicato, resistenza alla compressione ≥ 200 kPa a 10% di deformazione. Le lastre devono essere conformi alla norma UNI EN 13164, con bordi battentati per ridurre i ponti termici, resistenti all’umidità e al gelo-disgelo, stabili dimensionalmente, posate a giunti sfalsati su supporto piano e pulito, con eventuale incollaggio o fissaggio meccanico secondo prescrizioni della D.L. Compresi tagli, sfridi, sfruttamento ottimale dei pannelli, movimentazione in quota, oneri per la sicurezza e ogni altro accessorio necessario per dare l’opera finita a regola d’arte. Misurazione a metro quadrato di isolamento posato in opera:", "righe": [{"tipo": "voce", "nome": "Isolamento XPS terrazze/logge sp. 40 mm", "um": "mq", "q": 8.0, "p": 30.0, "rer": {"prezzo": 24.09, "cod": "composta", "ok": true, "nota": "RER: XPS su coperture piane 30 mm + 1 cm di sovrapprezzo."}, "n": "12", "lab": "per terrazze e logge, spessore 40mm"}, {"tipo": "voce", "nome": "Isolamento XPS solaio piano terra sp. 30 mm", "um": "mq", "q": 125.0, "p": 30.0, "rer": {"prezzo": 20.27, "cod": "A10.004.040.a", "ok": true, "nota": "RER: XPS su coperture piane 30 mm."}, "n": "12", "lab": "per solaio al piano terra, spessore 30mm"}], "ric": ""}, {"titolo": "Guaine bituminose", "desc": "13 – Fornitura e posa in opera di membrana impermeabilizzante bituminosa elastoplastomerica armata con velo di vetro o poliestere stabilizzato, spessore minimo 4 mm, tipo a fiamma o autoadesiva, da applicarsi sopra soletta in calcestruzzo di solaio piano, previa accurata pulizia del sottofondo, rimozione di parti incoerenti, trattamento con primer bituminoso specifico per favorire l’adesione, esecuzione di eventuali raccordi verticali e angoli con sagomatura a mezzo gusce, risvolti su parapetti e corpi emergenti secondo dettagli tecnici, sovrapposizione dei teli secondo indicazioni del produttore (≥8 cm) con perfetta sigillatura mediante riscaldamento a fiamma. Inclusi oneri per materiali complementari (primer, mastici, collanti, fissaggi), impiego di attrezzature specifiche (bruciatori, rulli, cutter), protezioni temporanee, smaltimento di sfridi, pulizia finale e ogni altro onere per dare l’opera finita e garantita a perfetta regola d’arte, pronta per eventuale sovrapposizione di pacchetto isolante o massetto. Alla presente voce si includono anche le opere necessarie ai risvolti su superfici verticali per almeno 20cm.", "righe": [{"tipo": "voce", "nome": "Guaina bituminosa 4 mm su solette", "um": "mq", "q": 67.0, "p": 15.0, "rer": {"prezzo": 20.46, "cod": "A11.001.045.b", "ok": true, "nota": "RER: primer escluso (nel preventivo è compreso)."}, "n": "13", "lab": ""}], "ric": ""}, {"titolo": "Cassonetti", "desc": "14 – Solo posa di cassonetto monoblocco prefabbricato coibentato su quattro lati, realizzato con l'assemblaggio di un cassonetto ad elevate prestazioni termiche, e spalle laterali isolanti tinteggiabili o rasabili lato luce, pannello in poliuretano espanso ad alta densità o polistirene estruso,con appositi profili di finitura, cassonetto per l'alloggio degli avvolgibili o di altri sistemi di oscuramento, dotato di bordi inferiori rinforzati con profili, completo di teste in legno e zanche di ancoraggio, fornito e posto in opera, completo di ogni accessorio per manovra per avvolgibile e quanto altro necessario per dare il lavoro fornito a regola d'arte, dimensione foro finestra finito, incluso il trasporto:", "righe": [{"tipo": "voce", "nome": "Cassonetto solo posa posizione 102, dimensione 210x240cm", "um": "cad", "q": 1.0, "p": 220.0, "rer": null, "n": "14", "lab": "posizione 102, dimensione 210x240cm"}, {"tipo": "voce", "nome": "Cassonetto solo posa posizione 103, dimensione 210x240cm", "um": "cad", "q": 1.0, "p": 220.0, "rer": null, "n": "14", "lab": "posizione 103, dimensione 210x240cm"}, {"tipo": "voce", "nome": "Cassonetto solo posa posizione 104, dimensione 210x240cm", "um": "cad", "q": 1.0, "p": 220.0, "rer": null, "n": "14", "lab": "posizione 104, dimensione 210x240cm"}, {"tipo": "voce", "nome": "Cassonetto solo posa posizione 105, dimensione 70x150cm", "um": "cad", "q": 1.0, "p": 220.0, "rer": null, "n": "14", "lab": "posizione 105, dimensione 70x150cm"}, {"tipo": "voce", "nome": "Cassonetto solo posa posizione 106, dimensione 240x240cm", "um": "cad", "q": 1.0, "p": 220.0, "rer": null, "n": "14", "lab": "posizione 106, dimensione 240x240cm"}, {"tipo": "voce", "nome": "Cassonetto solo posa posizione 107, dimensione 120x150cm", "um": "cad", "q": 1.0, "p": 220.0, "rer": null, "n": "14", "lab": "posizione 107, dimensione 120x150cm"}, {"tipo": "voce", "nome": "Cassonetto solo posa posizione 108, dimensione 120x240cm", "um": "cad", "q": 1.0, "p": 220.0, "rer": null, "n": "14", "lab": "posizione 108, dimensione 120x240cm"}, {"tipo": "voce", "nome": "Cassonetto solo posa posizione 201, dimensione 210x240cm", "um": "cad", "q": 1.0, "p": 220.0, "rer": null, "n": "14", "lab": "posizione 201, dimensione 210x240cm"}, {"tipo": "voce", "nome": "Cassonetto solo posa posizione 202, dimensione 210x130cm", "um": "cad", "q": 1.0, "p": 220.0, "rer": null, "n": "14", "lab": "posizione 202, dimensione 210x130cm"}, {"tipo": "voce", "nome": "Cassonetto solo posa posizione 203, dimensione 350x130cm", "um": "cad", "q": 1.0, "p": 220.0, "rer": null, "n": "14", "lab": "posizione 203, dimensione 350x130cm"}, {"tipo": "voce", "nome": "Cassonetto solo posa posizione 204, dimensione 130x130cm", "um": "cad", "q": 1.0, "p": 220.0, "rer": null, "n": "14", "lab": "posizione 204, dimensione 130x130cm"}, {"tipo": "voce", "nome": "Cassonetto solo posa posizione 205, dimensione 120x140cm", "um": "cad", "q": 1.0, "p": 220.0, "rer": null, "n": "14", "lab": "posizione 205, dimensione 120x140cm"}, {"tipo": "voce", "nome": "Cassonetto solo posa posizione 206, dimensione 80x240cm", "um": "cad", "q": 1.0, "p": 220.0, "rer": null, "n": "14", "lab": "posizione 206, dimensione 80x240cm"}, {"tipo": "voce", "nome": "Cassonetto solo posa posizione 207, dimensione 70x240cm", "um": "cad", "q": 1.0, "p": 220.0, "rer": null, "n": "14", "lab": "posizione 207, dimensione 70x240cm"}], "ric": ""}, {"titolo": "Soglie e banchine", "desc": "16 – Fornitura e posa in opera di soglie per porte esterne e portefinestre in pietra naturale tipo Alberese, scelta in prima qualità, con finitura superficiale levigata, spessore minimo 3 cm, coste a vista regolarizzate e bisellate, dimensionate secondo progetto, con eventuali lavorazioni di sgocciolatoio, risvolti laterali o raccordi a muratura e infisso. La posa dovrà avvenire su letto di malta cementizia o collante idoneo, in pendenza verso l’esterno, con sigillatura dei giunti perimetrali mediante sigillante elastico resistente agli agenti atmosferici, comprensiva di tagli, forometrie, assistenza muraria, protezioni provvisorie, pulizia finale e ogni altro onere per dare l’opera finita a perfetta regola d’arte.\n\n16 – Fornitura e posa in opera di banchine per finestre realizzate in pietra naturale tipo Alberese, selezionata in prima scelta, con finitura superficiale levigata, spessore minimo 3 cm, coste a vista regolarizzate e bisellate, dimensionate secondo progetto esecutivo e conformate con eventuali risvolti laterali, raccordi a muratura e infisso, e sgocciolatoio a filo o incavato. La posa dovrà avvenire su letto di malta cementizia o collante cementizio idoneo, in pendenza verso l’esterno ≥ 5%, con sigillatura dei giunti perimetrali mediante sigillante elastico resistente agli agenti atmosferici (tipo poliuretanico o MS polymer), e completata con ogni lavorazione accessoria, compresi: tagli su misura, forometrie, assistenza muraria, protezioni provvisorie, pulizia finale e ogni altro onere per consegnare l’opera completa, correttamente integrata nella muratura e finita a perfetta regola d’arte.\n\n17 – Fornitura e posa di banchine in pietra alberese per parapetti in muratura, complete di ogni lavorazione necessaria per dare l’opera finita a regola d’arte, comprese: taglio, sagomatura, gocciolatoio, smusso o bisellatura dei bordi a vista, stuccatura dei giunti con malta idonea, sigillatura e fissaggio su letto di malta cementizia o colla specifica; compreso trasporto, sollevamento, sfridi, sfruttamento ottimale dei blocchi e oneri di sicurezza. Spessore 30mm salvo eventuali indicazioni della D.L. Misurazione a metro lineare di banchina posata in opera.", "righe": [{"tipo": "voce", "nome": "Soglie in pietra alberese", "um": "m", "q": 14.5, "p": 110.0, "rer": null, "n": "16", "lab": ""}, {"tipo": "voce", "nome": "Banchine finestre in pietra alberese", "um": "m", "q": 10.0, "p": 110.0, "rer": null, "n": "16", "lab": ""}, {"tipo": "voce", "nome": "Banchine parapetti in pietra alberese", "um": "m", "q": 3.0, "p": 75.0, "rer": null, "n": "17", "lab": ""}], "ric": ""}, {"titolo": "Controtelai", "desc": "20 – Fornitura e posa in opera di controtelai in lamiera zincata o altro materiale idoneo per porte interne a battente da installare su pareti in muratura portante o di tamponamento, comprensivi di montanti verticali, traverso superiore, zanche di ancoraggio o tasselli, distanziatori e accessori per l’allineamento e il fissaggio in opera, installati a piombo e a livello con verifica delle luci di passaggio e delle quote da pavimento finito, inclusi assistenza muraria, eventuali adattamenti, sigillature, protezioni, trasporti in cantiere e ogni altro onere per la perfetta posa a regola d’arte e in coordinamento con la futura installazione del serramento:\n\n21 – Fornitura e posa in opera di controtelai prefabbricati in lamiera zincata o materiale equivalente per porte interne scorrevoli a scomparsa, tipo singolo o doppio anta, da installare in pareti in muratura, completi di cassa di contenimento, guida di scorrimento superiore con carrelli, montanti, traversi, rete metallica per l’aggancio dell’intonaco, zanche o sistemi di ancoraggio, distanziali, finecorsa e accessori di montaggio, installati in bolla e allineati alle quote di progetto, con tutte le assistenze murarie necessarie per l’inserimento nel tramezzo, fissaggio, verifica dei vani di passaggio, protezioni, pulizia finale e ogni altro onere per dare l’opera finita e pronta per la successiva installazione dell’anta:\n\n22 – Solo posa in opera di controtelaio metallico per porta blindata d’ingresso, realizzato in lamiera d’acciaio zincato di spessore adeguato (≥20/10 mm), completo di zanche di ancoraggio, forature predisposte per il fissaggio del telaio porta, scatolati per irrigidimento, piastre o staffe inferiori per vincolo alla soglia e regolazioni millimetriche, conforme alle dimensioni e specifiche del serramento da installare. L’installazione dovrà essere eseguita a piombo e a livello, mediante ancoraggio meccanico o muratura, con adeguato riempimento perimetrale in malta cementizia o schiuma strutturale a seconda delle prescrizioni tecniche, compresa ogni assistenza muraria (scasso, rettifica vano, chiusure), sigillature, protezioni provvisorie, verifica delle tolleranze e ogni altro onere per dare l’opera finita a perfetta regola d’arte e pronta per il montaggio della porta blindata:\n\n23 – Fornitura e posa in opera di controtelaio metallico per porta tagliafuoco REI 60 o superiore (secondo prescrizioni di progetto e normativa vigente), realizzato in lamiera d’acciaio zincato spessore minimo 15/10 mm, completo di zanche o alette di ancoraggio per muratura o calcestruzzo, predisposto per l’alloggiamento di porta certificata tagliafuoco a uno o due battenti. Il controtelaio deve garantire planarità, verticalità e rigidezza, e va posato a piombo con adeguato fissaggio mediante tasselli meccanici o malta cementizia, comprensivo di sigillature antifuoco ove previste, formazione di spallette o riseghe, assistenze murarie e ogni altro onere per dare l’opera finita e pronta per la successiva posa dell’infisso tagliafuoco, nel rispetto delle normative vigenti in materia di sicurezza antincendio (D.M. 03/08/2015 e s.m.i.).", "righe": [{"tipo": "voce", "nome": "Controtelai porte a battente", "um": "cad", "q": 9.0, "p": 80.0, "rer": null, "n": "20", "lab": "dimensione vano passaggio 80x210cm"}, {"tipo": "voce", "nome": "Controtelai porte scorrevoli a scomparsa", "um": "cad", "q": 5.0, "p": 500.0, "rer": null, "n": "21", "lab": "dimensione vano passaggio 70-80-90x210cm"}, {"tipo": "voce", "nome": "Posa controtelaio porta blindata", "um": "cad", "q": 1.0, "p": 150.0, "rer": null, "n": "22", "lab": "dimensione vano passaggio 100x210cm"}, {"tipo": "voce", "nome": "Controtelaio porta tagliafuoco", "um": "cad", "q": 1.0, "p": 250.0, "rer": null, "n": "23", "lab": "dimensione vano passaggio 80x210cm"}], "ric": ""}, {"titolo": "Cassette WC", "desc": "24 – Fornitura e posa in opera di cassetta di scarico per vaso WC del tipo ad incasso, da murare, completa di telaio di supporto autoportante in acciaio zincato con staffe di fissaggio a pavimento e parete, idonea per pareti in muratura o in cartongesso, dotata di serbatoio in materiale plastico anti-condensa, meccanismo di risciacquo a doppio comando, attacchi per adduzione idrica, curva di scarico e placca di comando cromata o bianca a scelta della Direzione Lavori. La voce comprende tutte le lavorazioni accessorie necessarie, inclusi fissaggi, collegamenti idraulici, opere murarie per l’incasso, protezione del serbatoio durante le fasi di cantiere, prove di tenuta e funzionamento, e ogni onere per consegnare l’opera completa e perfettamente funzionante.", "righe": [{"tipo": "voce", "nome": "Cassetta WC da incasso con telaio", "um": "cad", "q": 5.0, "p": 300.0, "rer": {"prezzo": 428.65, "cod": "E01.037.020.a", "ok": true, "nota": "RER: cassetta da incasso per WC sospeso."}, "n": "24", "lab": ""}], "ric": ""}, {"titolo": "Pilette terrazzi", "desc": "25 – Fornitura e posa in opera di pilette di scarico in PVC rigido per uso esterno, del tipo sifonata o semplice secondo necessità, complete di griglia superiore in acciaio inox o materiale plastico anti-UV, corpo verticale o orizzontale con flangia per l’ancoraggio all’impermeabilizzazione, raccordo alla rete di smaltimento delle acque meteoriche mediante manicotti o curve idonee. La posa è da eseguire su terrazzi piani, con inserimento a quota corretta rispetto alla pavimentazione finita, incluso il, collegamento all’impermeabilizzazione (guaina bituminosa o sintetica) mediante risvolto e sigillatura a perfetta tenuta, verifica della continuità del deflusso, prova di tenuta idraulica, sigillature, protezione provvisoria e ogni altro onere necessario per dare l’opera finita a perfetta regola d’arte.", "righe": [{"tipo": "voce", "nome": "Pilette di scarico PVC terrazzi", "um": "cad", "q": 2.0, "p": 100.0, "rer": {"prezzo": 15.42, "cod": "A07.037.070.b", "ok": false, "nota": "RER: chiusino sifonato 150x150, bocchettone e raccordo alla guaina esclusi."}, "n": "25", "lab": ""}], "ric": ""}, {"titolo": "Assistenze impianti", "desc": "26 – Assistenze murarie alle opere da idraulico, comprendenti tutte le lavorazioni necessarie per consentire la posa e il collegamento degli impianti idrosanitari, di riscaldamento, condizionamento, ventilazione meccanica, ventilazione e scarico, sia interni che esterni, a servizio dell’edificio. La voce comprende la formazione di tracce e fori su murature, solai e strutture, sfondamenti e demolizioni localizzate, sigillature e ripristini delle murature con malte cementizie o premiscelate, rinfianchi, assistenze in fase di posa delle tubazioni, apparecchiature e terminali, assistenze durante le prove di tenuta, nonché la successiva chiusura e regolarizzazione delle superfici. Inclusi ponteggi, opere provvisionali, protezioni, oneri per la sicurezza e tutto quanto necessario per dare l’opera completa e a regola d’arte, secondo indicazioni della D.L.\nSi considerano:\n\n27 – Assistenze murarie alle opere dell’impianto elettrico, comprendenti tutte le lavorazioni necessarie per consentire la posa, il collegamento e l’installazione delle canalizzazioni, tubazioni, cassette, quadri elettrici, apparecchi di comando e prese, corpi illuminanti, impianti speciali (citofonia, videosorveglianza, allarme, domotica, dati), sia per gli spazi interni che esterni dell’edificio. La voce include la formazione di tracce, fori, nicchie, sfondamenti e passaggi su murature, solai o strutture, nonché la successiva chiusura con malte cementizie o premiscelate, intonaci di ripristino e rasature. Sono compresi altresì i rinfianchi, le protezioni, i ponteggi, le opere provvisionali, gli oneri di sicurezza, lo smaltimento dei materiali di risulta e tutto quanto necessario per dare l’opera completa, eseguita a regola d’arte secondo le indicazioni della Direzione Lavori e nel rispetto delle normative vigenti.", "righe": [{"tipo": "voce", "nome": "Idraulico: piano terra - attacco acqua impianto termico", "um": "cad", "q": 2.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano terra - attacco acqua impianto termico"}, {"tipo": "voce", "nome": "Idraulico: piano terra - installazione cassetta collettore", "um": "cad", "q": 4.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano terra - installazione cassetta collettore"}, {"tipo": "voce", "nome": "Idraulico: piano terra - attacco acqua caldaia", "um": "cad", "q": 1.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano terra - attacco acqua caldaia"}, {"tipo": "voce", "nome": "Idraulico: piano terra - attacco acqua calda e fredda lavanderia", "um": "cad", "q": 1.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano terra - attacco acqua calda e fredda lavanderia"}, {"tipo": "voce", "nome": "Idraulico: piano terra - attacco acqua fredda lavatrice", "um": "cad", "q": 1.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano terra - attacco acqua fredda lavatrice"}, {"tipo": "voce", "nome": "Idraulico: piano terra - attacco acqua calda e fredda cucina", "um": "cad", "q": 1.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano terra - attacco acqua calda e fredda cucina"}, {"tipo": "voce", "nome": "Idraulico: piano terra - attacco acqua fredda lavastoviglie", "um": "cad", "q": 1.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano terra - attacco acqua fredda lavastoviglie"}, {"tipo": "voce", "nome": "Idraulico: piano terra - attacco acqua calda e fredda lavandino", "um": "cad", "q": 2.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano terra - attacco acqua calda e fredda lavandino"}, {"tipo": "voce", "nome": "Idraulico: piano terra - attacco acqua calda e fredda bidet", "um": "cad", "q": 2.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano terra - attacco acqua calda e fredda bidet"}, {"tipo": "voce", "nome": "Idraulico: piano terra - attacco acqua fredda water", "um": "cad", "q": 2.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano terra - attacco acqua fredda water"}, {"tipo": "voce", "nome": "Idraulico: piano terra - attacco acqua calda e fredda doccia / vasca", "um": "cad", "q": 3.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano terra - attacco acqua calda e fredda doccia / vasca"}, {"tipo": "voce", "nome": "Idraulico: piano terra - cassetta per u.i. split", "um": "cad", "q": 3.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano terra - cassetta per u.i. split"}, {"tipo": "voce", "nome": "Idraulico: piano terra - scatola 503 per sifone u.i. split e tubo condensa", "um": "cad", "q": 3.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano terra - scatola 503 per sifone u.i. split e tubo condensa"}, {"tipo": "voce", "nome": "Idraulico: piano primo - installazione cassetta collettore", "um": "cad", "q": 4.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano primo - installazione cassetta collettore"}, {"tipo": "voce", "nome": "Idraulico: piano terra - attacco acqua calda e fredda lavanderia", "um": "cad", "q": 1.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano terra - attacco acqua calda e fredda lavanderia"}, {"tipo": "voce", "nome": "Idraulico: piano terra - attacco acqua fredda lavatrice", "um": "cad", "q": 1.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano terra - attacco acqua fredda lavatrice"}, {"tipo": "voce", "nome": "Idraulico: piano primo - attacco acqua calda e fredda lavandino", "um": "cad", "q": 2.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano primo - attacco acqua calda e fredda lavandino"}, {"tipo": "voce", "nome": "Idraulico: piano primo - attacco acqua calda e fredda bidet", "um": "cad", "q": 2.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano primo - attacco acqua calda e fredda bidet"}, {"tipo": "voce", "nome": "Idraulico: piano primo - attacco acqua fredda water", "um": "cad", "q": 2.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano primo - attacco acqua fredda water"}, {"tipo": "voce", "nome": "Idraulico: piano primo - attacco acqua calda e fredda doccia / vasca", "um": "cad", "q": 3.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano primo - attacco acqua calda e fredda doccia / vasca"}, {"tipo": "voce", "nome": "Idraulico: piano primo - cassetta per u.i. split", "um": "cad", "q": 3.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano primo - cassetta per u.i. split"}, {"tipo": "voce", "nome": "Idraulico: piano primo - scatola 503 per sifone u.i. split e tubo condensa", "um": "cad", "q": 3.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano primo - scatola 503 per sifone u.i. split e tubo condensa"}, {"tipo": "voce", "nome": "Idraulico: piano secondo - installazione cassetta collettore", "um": "cad", "q": 2.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano secondo - installazione cassetta collettore"}, {"tipo": "voce", "nome": "Idraulico: piano secondo - attacco acqua calda e fredda lavandino", "um": "cad", "q": 1.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano secondo - attacco acqua calda e fredda lavandino"}, {"tipo": "voce", "nome": "Idraulico: piano secondo - attacco acqua calda e fredda bidet", "um": "cad", "q": 1.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano secondo - attacco acqua calda e fredda bidet"}, {"tipo": "voce", "nome": "Idraulico: piano secondo - attacco acqua fredda water", "um": "cad", "q": 1.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano secondo - attacco acqua fredda water"}, {"tipo": "voce", "nome": "Idraulico: piano secondo - attacco acqua calda e fredda doccia / vasca", "um": "cad", "q": 1.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano secondo - attacco acqua calda e fredda doccia / vasca"}, {"tipo": "voce", "nome": "Idraulico: piano secondo - cassetta per u.i. split", "um": "cad", "q": 3.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano secondo - cassetta per u.i. split"}, {"tipo": "voce", "nome": "Idraulico: piano secondo - scatola 503 per sifone u.i. split e tubo condensa", "um": "cad", "q": 2.0, "p": 0.0, "rer": null, "n": "26", "lab": "piano secondo - scatola 503 per sifone u.i. split e tubo condensa"}, {"tipo": "voce", "nome": "Assistenze murarie elettricista (a corpo)", "um": "a corpo", "q": 1.0, "p": 15000.0, "rer": null, "n": "27", "lab": ""}], "ric": ""}, {"titolo": "Canne fumarie", "desc": "29 – Fornitura e posa in opera di condotto per esalazione fumi cucina realizzato con tubazione rigida in acciaio inox AISI 304 di spessore minimo 5/10 mm, o PVC rinforzato, finitura liscia interna per garantire il deflusso dei vapori e la resistenza a grassi, condense e alte temperature, di diametro pari a 100 mm, posato in oirizzontale e in verticale completo di curve, raccordi, giunti a bicchiere con guarnizione o fascette di tenuta, staffaggi a muro, supporti antivibranti e terminale superiore antivento in acciaio inox lucido o satinato, conforme alla normativa UNI EN 1856 e alle prescrizioni igienico-edilizie vigenti; il condotto sarà posato verticalmente con percorso interno o esterno all’edificio fino al tetto, con terminale superiore sopra colmo, in posizione e altezza conforme alle distanze minime di legge da finestre e prese d’aria; inclusi nel prezzo la verifica delle lunghezze e dei passaggi, eventuali fori in muratura o solaio, sigillature con silicone resistente ad alte temperature, isolamento acustico e/o termico se previsto, prove di funzionalità, protezioni provvisorie, pulizia e ogni altro onere per dare l’opera finita, funzionante e conforme alle normative vigenti. Misurazione a metro lineare (ml) di sviluppo reale del condotto posato.\n\n30 – Fornitura e posa in opera di canna fumaria per l’espulsione fumi di camino del tipo chiuso, realizzata con tubazione in acciaio inox AISI 316L a doppia parete coibentata con isolamento in lana minerale ad alta densità, spessore coibente minimo 25 mm, diametro interno 150 mm, idonea al funzionamento in depressione naturale e resistente a temperature di esercizio fino a 600 °C, conforme alle norme UNI EN 1856-1 e UNI 10683. La fornitura comprende tutti gli elementi modulari (tubi lineari, curve, elementi telescopici, raccordi di giunzione, fascette di bloccaggio), eventuali tratte in acciaio smaltato per il collegamento alla stufa o camino, raccordo con uscita fumi del generatore, collari di sostegno, staffaggi e ancoraggi, piastre di copertura e raccordo alla copertura (lamiera o piombo sagomato), attraversamenti di solai e coperture con appositi elementi di protezione e distanziatori da materiali combustibili secondo normativa antincendio. Inclusi tutti i tagli, adattamenti, sigillature con mastici refrattari certificati, prove di tenuta e verifica del tiraggio, per dare l’opera completa, collaudata e conforme alle prescrizioni di legge e alle indicazioni del costruttore del camino.", "righe": [{"tipo": "voce", "nome": "Condotto esalazione cucine Ø100 – cucina piano terra", "um": "ml", "q": 15.0, "p": 60.0, "rer": null, "n": "29", "lab": "cucina piano terra"}, {"tipo": "voce", "nome": "Condotto esalazione cucine Ø100 – cucina piano primo", "um": "ml", "q": 7.5, "p": 60.0, "rer": null, "n": "29", "lab": "cucina piano primo"}, {"tipo": "voce", "nome": "Canna fumaria inox doppia parete Ø150 (camino)", "um": "ml", "q": 4.0, "p": 100.0, "rer": {"prezzo": 248.81, "cod": "A12.004.005.b", "ok": true, "nota": "RER: condotto inox doppia parete coibentato Ø150, comignolo escluso."}, "n": "30", "lab": ""}], "ric": ""}, {"titolo": "Massetti Isocal", "desc": "31 – Fornitura e posa in opera di massetto alleggerito tipo Isocal o equivalente, premiscelato a base di leganti idraulici e inerti minerali a basso peso specifico, destinato alla regolarizzazione e copertura di impianti a pavimento (es. impianto di riscaldamento/raffrescamento radiante, canalizzazioni VMC, tubazioni idrotermosanitarie, corrugati elettrici), da eseguire in opera mediante impasto con acqua e posa a macchina o manuale, in spessori e caratteristiche indicate da progetto L.10/1991, garantendo la perfetta inglobatura degli impianti e la formazione di un piano stabile e livellato per la successiva realizzazione del piano di posa del radiante in interno e del massetto di finitura per la pavimentazione per i terrazzi. Inclusi oneri per trasporto, posa, livellamento, eventuali riprese, tagli e raccordi, protezione degli impianti preesistenti, pulizia dell’area e ogni altro onere per dare l’opera finita a perfetta regola d’arte. Si ipotizza spessore di 12cm.\n\n32 – Fornitura e posa in opera di barriera fermagetto lungo i bordi di marciapiedi, costituita da una fila di blocchi in laterizio forato tipo semipieno, dimensioni indicative 12 × 25 × 50 cm, densità ≥ 900 kg/m³, resistenza a compressione ≥ 5 N/mm², posti in opera su letto di malta cementizia premiscelata e allineati secondo le quote di progetto per contenere in fase di getto il massetto alleggerito tipo Isocal e massetto portapavimento (spessore circa 15 cm), garantendo continuità, planarità e contenimento laterale. I blocchi dovranno essere posati con giunti pieni in malta cementizia, battuta perimetrale sigillata, e allineati secondo tracciamento eseguito in cantiere. Inclusi nel prezzo: fornitura dei blocchi e della malta, tagli e sagomature, livellamenti, assistenza muraria, pulizia finale e ogni altro onere necessario per consegnare l’opera finita, stabile e idonea alla successiva posa del massetto alleggerito.\n\n33 – Fornitura e posa in opera di massetto alleggerito tipo Isocal o equivalente, premiscelato a base di leganti idraulici e inerti minerali a basso peso specifico, destinato alla regolarizzazione e copertura di impianti a pavimento (es. impianto di riscaldamento/raffrescamento radiante, canalizzazioni VMC, tubazioni idrotermosanitarie, corrugati elettrici), da eseguire in opera mediante impasto con acqua e posa a macchina o manuale, in spessori e caratteristiche indicate da progetto L.10/1991, garantendo la perfetta inglobatura degli impianti e la formazione di un piano stabile e livellato per la successiva realizzazione del piano di posa del radiante in interno e del massetto di finitura per la pavimentazione per i terrazzi. Inclusi oneri per trasporto, posa, livellamento, eventuali riprese, tagli e raccordi, protezione degli impianti preesistenti, pulizia dell’area e ogni altro onere per dare l’opera finita a perfetta regola d’arte. Si ipotizza spessore di 15cm.", "righe": [{"tipo": "voce", "nome": "Massetto alleggerito tipo Isocal (copertura impianti)", "um": "mc", "q": 33.0, "p": 100.0, "rer": {"prezzo": 280.18, "cod": "A10.001.005.b", "ok": true, "nota": "RER: massetto isolante cemento + polistirene espanso confezionato in cantiere."}, "n": "31", "lab": ""}, {"tipo": "voce", "nome": "Fermagetto in blocchi su marciapiedi", "um": "ml", "q": 40.0, "p": 30.0, "rer": null, "n": "32", "lab": ""}, {"tipo": "voce", "nome": "Massetto alleggerito tipo Isocal (marciapiedi/logge)", "um": "mc", "q": 5.0, "p": 100.0, "rer": {"prezzo": 280.18, "cod": "A10.001.005.b", "ok": true, "nota": "Come voce 31."}, "n": "33", "lab": ""}], "ric": ""}, {"titolo": "Intonaci", "desc": "34 – Fornitura e posa in opera di intonaco a base di malta premiscelata o tradizionale di calce e cemento, applicato in tre strati (rinzaffo, arriccio e finitura), spessore complessivo minimo 15 mm, su superfici interne in muratura o calcestruzzo (pareti e soffitti), compreso trattamento preliminare del fondo con eventuali prodotti aggrappanti, formazione di spigoli vivi o arrotondati con paraspigoli metallici (computati a parte), angoli, riseghe, cassonetti, raccordi e superfici di difficile accesso. La finitura superficiale dovrà essere a civile fine, eseguita a frattazzo o spugna, pronta per la successiva tinteggiatura, senza cavillature, fessurazioni o dislivelli. Inclusi ponteggi, protezioni, pulizia, sfridi, eventuali riprese e ogni onere per dare l’opera finita a perfetta regola d’arte:\n\n35 – Fornitura e posa in opera di paraspigolo metallico per la protezione e l’irrobustimento degli angoli vivi di pareti interne, da installare prima dell’esecuzione dell’intonaco, costituito da profilo angolare in acciaio zincato (o inox su richiesta) forato, altezza standard 250 cm, con aletta di ancoraggio traforata per migliorare l’adesione dell’intonaco e nervature di irrigidimento lungo l’asse centrale; il profilo dovrà essere posato perfettamente in verticale con livellamento a piombo, fissato mediante allettamento diretto su malta o premiscelato per intonaco e integrato nella rasatura a seguire. Inclusi nel prezzo: fornitura del paraspigolo, tagli e adattamenti, formazione degli angoli netti, protezione provvisoria fino a fine lavori, pulizia finale e ogni altro onere per dare l’opera finita a perfetta regola d’arte. Misurazione a metro lineare (ml) di spigolo protetto.", "righe": [{"tipo": "voce", "nome": "Intonaco civile 3 strati - esterni", "um": "mq", "q": 75.0, "p": 20.0, "rer": {"prezzo": 27.9, "cod": "A08.004.010.c", "ok": true, "nota": "RER: rinzaffo + arriccio + finitura, malta bastarda."}, "n": "34", "lab": "per esterni"}, {"tipo": "voce", "nome": "Intonaco civile 3 strati - interni", "um": "mq", "q": 750.0, "p": 18.0, "rer": {"prezzo": 27.08, "cod": "A08.004.005.c", "ok": true, "nota": "RER: pareti verticali. Sui soffitti il prezzario è più alto (29,76 €/mq nel 2025)."}, "n": "34", "lab": "per interni"}, {"tipo": "voce", "nome": "Paraspigolo metallico", "um": "m", "q": 36.0, "p": 5.0, "rer": {"prezzo": 7.54, "cod": "A08.022.005", "ok": true, "nota": ""}, "n": "35", "lab": ""}], "ric": ""}, {"titolo": "Acustica solai", "desc": "36 – Fornitura e posa in opera di isolamento acustico per superfici orizzontali mediante materassino resiliente in rotoli, composto da fibre e granuli di gomma SBR agglomerati a caldo con lattice e accoppiato a supporto in tessuto non tessuto antistrappo, tipo Isolgomma “Sylpro AD 5 mm” o equivalente, conforme ai Criteri Ambientali Minimi (CAM), di spessore 5 mm, dimensioni 500 x 104 cm con bordo laterale da 4 cm per la sovrapposizione dei giunti; conducibilità termica dichiarata λ = 0,094 W/mK, rigidità dinamica s’ = 21 MN/m³, attenuazione del rumore da calpestio ΔLw = 32 dB secondo UNI EN ISO 10140, reazione al fuoco classe E (2000/147/CE), certificato per l’impiego al di sotto di pannelli isolanti bugnati in XPS e impianti radianti a pavimento. La posa sarà eseguita a secco, con bordi affiancati o sovrapposti, risvolti perimetrali e nastratura dei giunti, in modo continuo e compatibile con la successiva stratigrafia; sono compresi nel prezzo la fornitura del materiale, la stesura, il taglio, le sigillature e ogni altro onere per dare l’opera completa e pronta per la posa del pannello radiante, esclusi i lavori di preparazione del sottofondo e la pavimentazione sovrastante.", "righe": [{"tipo": "voce", "nome": "Materassino anticalpestio 5 mm", "um": "mq", "q": 150.0, "p": 10.0, "rer": {"prezzo": 12.39, "cod": "A10.028.040", "ok": true, "nota": "RER: membrana bitume-polimero con strato resiliente."}, "n": "36", "lab": ""}], "ric": ""}, {"titolo": "Cappotto", "desc": "37 – Isolamento termico a cappotto esterno con sistema certificato conforme ETAG 004, costituito da pannelli in EPS additivato con grafite, conducibilità termica pari a λ = 0,031 W/mK e spessore 80 mm, applicati mediante idonea rasatura con collante e successiva posa a regola d’arte con tassellatura meccanica, angolari, paraspigoli, profili di partenza, nastrature in corrispondenza di giunti e serramenti, sigillature, sfridi, lavorazioni di raccordo, compresa finitura superficiale a base di intonachino acril-silossanico colorato in pasta, con rete interposta in fibra di vetro antialcalina del peso non inferiore a 140g/mq e rinforzi diagonali presso le aperture, di colore come indicato dalla DL, resistente agli agenti atmosferici, completo di tutte le opere e gli accessori necessari per consegnare l’intervento perfettamente finito in ogni sua parte, incluse protezioni, pulizia e smaltimento dei residui.\n\n38 – Nota: la seguente voce sarà integrata e/o corretta a seguito della redazione della nuova L.10/91 da parte del termotecnico\nZoccolatura e zone perimetrali di isolamenti termici a cappotto realizzata mediante polistirene espanso estruso XPS a celle chiuse, con superficie goffrata, conforme alla norma UNI EN UNI EN 13164, avente valore di conducibilità termica λD 0,032 ÷ 0,036 W/mK, resistenza a compressione ≥ 300 kPa, resistenza a trazione ≥ 600 kPa, resistenza al taglio ≥ 0,15 Mpa, assorbimento d'acqua a lungo termine per immersione ≤ 1,5%, euroclasse di reazione al fuoco E secondo EN 13501-1, rispondente ai requisiti CAM (Criteri Ambientali Minimi), incollati al supporto con idoneo adesivo minerale ad elevate prestazioni, eventuali idoei tasselli meccanici a battuta o ad avvitamento, completo di intonaco di base armato con rete in fibra di vetro antialcalina densità ≥ 140 g/mq fino al lato inferiore della lastra, copertura ulteriore dei vari componenti del sistema installati sotto il livello del terreno con rasante cementizio impermeabile ed elastico e membrana bugnata, incluso intonaco di finitura come alla voce precedente. Altezza zoccolo pari a 100cm, spessore 80mm.", "righe": [{"tipo": "voce", "nome": "Cappotto EPS grafite 80 mm con finitura", "um": "mq", "q": 180.0, "p": 70.0, "rer": {"prezzo": 89.58, "cod": "A10.019.120.a", "ok": true, "nota": "RER: sistema completo con EPS bianco 80 mm (la grafite costa di più): il riferimento RER è prudente."}, "n": "37", "lab": ""}, {"tipo": "voce", "nome": "Zoccolatura cappotto in XPS 80 mm", "um": "mq", "q": 50.0, "p": 70.0, "rer": {"prezzo": 54.12, "cod": "A10.019.055.a", "ok": false, "nota": "RER: solo pannello XPS 80 mm su parete, senza rasante impermeabile, membrana bugnata e finitura."}, "n": "38", "lab": ""}], "ric": ""}, {"titolo": "Lattonerie", "desc": "39 – Fornitura e posa in opera di pluviali di discesa in rame dello stesso colore e spessore degli elementi di copertura e lattoneria (min. 0,6 mm), di diametro 80 mm, completi di cassette di raccolta, raccordi con canali di gronda incassati, staffaggi, collari di fissaggio alla muratura, curve, terminali, pezzi speciali e ogni altro accessorio necessario, inclusi tagli, adattamenti, assistenze murarie e ogni onere per la perfetta esecuzione dell’opera a regola d’arte.", "righe": [{"tipo": "voce", "nome": "Pluviali in rame Ø80", "um": "m", "q": 20.0, "p": 50.0, "rer": {"prezzo": 61.35, "cod": "A07.037.050.f", "ok": true, "nota": "RER: rame 6/10, Ø fino a 100 mm."}, "n": "39", "lab": ""}], "ric": ""}, {"titolo": "Linea vita", "desc": "51 – Fornitura e posa in opera di sistema anticaduta permanente di tipo linea vita per copertura a due falde in lamiera aggraffata, con sviluppo del colmo pari a 15 metri e con accesso da lucernario di adeguate dimensioni, costituito da pali di ancoraggio in acciaio inox o zincato a caldo, staffe e piastre specifiche per fissaggio su lamiera aggraffata, tenditori, dissipatori di energia e cavo in acciaio inox, completo di relazione tecnica di calcolo, elaborati grafici di progetto, certificazioni CE, manuale d’uso e manutenzione, targhetta identificativa, prove di serraggio e ogni altro accessorio necessario per garantire la conformità alla normativa vigente (D.Lgs. 81/08 e norme UNI EN 795, UNI 11560), inclusi tutti gli oneri per il trasporto, il montaggio in quota, la verifica degli ancoraggi su sottostruttura, e la consegna dell’opera finita, collaudata e certificata a perfetta regola d’arte.", "righe": [{"tipo": "voce", "nome": "Linea vita su copertura", "um": "cad", "q": 1.0, "p": 1500.0, "rer": null, "n": "51", "lab": ""}], "ric": ""}, {"titolo": "Massetti", "desc": "52 – Fornitura e posa in opera di massetto cementizio per pavimentazioni esterne, realizzato con impasto di sabbia e cemento dosato a secco, steso, costipato, frattazzato e livellato a regola d’arte, con spessore finito non inferiore a 40 mm, idoneo a ricevere la successiva posa di pavimentazioni in gres porcellanato o pietra naturale, compreso l’inserimento di eventuali giunti di dilatazione, additivi specifici per esterni (es. idrofughi, antigelo), bagnatura del sottofondo, formazione di pendenze per il corretto deflusso delle acque meteoriche, sigillature perimetrali con materiale comprimibile, pulizia finale e ogni altro onere necessario per dare l’opera completa e finita a perfetta regola d’arte.\n\n53 – Fornitura e posa in opera di massetto cementizio per interni residenziali, realizzato per l'incapsulamento e la copertura di impianto radiante a pavimento, con spessore minimo finito pari a 5 cm, costituito da impasto omogeneo di sabbia, cemento e eventuali additivi fluidificanti o ritardanti, conforme alla normativa UNI EN 13813, con densità compresa tra 1800 e 2200 kg/m³, adatto alla posa di pavimentazioni in gres, legno o altri materiali per interni, steso e livellato a perfetta regola d’arte, con inserimento di giunti di dilatazione in corrispondenza di soglie e partizioni, isolamento perimetrale con banda compressibile, stagionatura controllata, pulizia finale e ogni altro onere necessario per la consegna dell’opera finita e pronta per la successiva pavimentazione.", "righe": [{"tipo": "voce", "nome": "Massetto esterni", "um": "mq", "q": 0.0, "p": 0.0, "rer": null, "n": "52", "lab": ""}, {"tipo": "voce", "nome": "Massetto sabbia-cemento interni sp. 5 cm", "um": "mq", "q": 250.0, "p": 20.0, "rer": {"prezzo": 18.99, "cod": "A15.001.010", "ok": true, "nota": "RER: massetto di cemento, spessore non inferiore a 3 cm."}, "n": "53", "lab": ""}], "ric": ""}, {"titolo": "Guaine liquide e tinte", "desc": "55 – Fornitura e posa in opera di impermeabilizzazione liquida bicomponente elastica tipo Mapelastic, Plastivo o equivalente, applicata a spatola o a rullo in due mani su supporti cementizi preventivamente puliti, solidi, privi di parti friabili e polveri, con interposta rete in fibra di vetro nei punti critici o su tutta la superficie ove richiesto, idonea per pavimentazioni esterne (marciapiedi, balconi, terrazze, logge) e ambienti interni umidi come docce e bagni, comprensiva di formazione di risvolti verticali, raccordi con scarichi, giunzioni e soglie, sigillature, eventuali primer, sfridi, protezioni provvisorie e ogni altro onere necessario per consegnare l’opera perfettamente impermeabilizzata e pronta per la posa dei rivestimenti a perfetta regola d’arte.\n\n63 – Rimozione di lucernaio esistente tipo Velux o equivalente installato su copertura inclinata in laterocemento o legno, comprensiva della disconnessione di eventuali collegamenti elettrici o accessori, smontaggio del telaio interno ed esterno, distacco controllato del serramento e delle scossaline perimetrali, rimozione delle viti di fissaggio e dei materiali di sigillatura, recupero o smaltimento dei componenti secondo normativa ambientale vigente, protezione provvisoria del foro di copertura e pulizia dell’area di intervento; inclusi tutti gli oneri per l’accesso in quota, l’utilizzo di trabattelli o ponteggi, manodopera specializzata, movimentazioni e ogni altra operazione necessaria per dare l’opera completamente rimossa, in sicurezza e a perfetta regola d’arte. Dimensione 98x94cm.\n\n67 – Esecuzione di tinteggiatura di superfici esterne su intonaco civile, asciutto, stagionato e correttamente preparato, mediante applicazione a rullo o pennello di due mani di pittura silossanica traspirante e idrorepellente, resistente agli agenti atmosferici, ai raggi UV e all’aggressione biologica (muffe, alghe), conforme alle normative UNI EN ISO di riferimento, completa di eventuale mano di fondo uniformante e consolidante compatibile con il supporto. L’opera comprende la preparazione accurata del fondo, compresa la spolveratura, la pulizia da parti incoerenti, la protezione di infissi e parti non da tinteggiare, la rifinitura di angoli, rientranze, davanzali, marcapiani e ogni altro elemento architettonico, nonché l’uso di prodotti certificati e idonei al tipo di supporto e condizioni ambientali. Tutti gli oneri per materiali, manodopera, sfridi, ponteggi, DPI, protezioni, pulizia finale e quant’altro necessario per dare l’opera perfettamente finita a regola d’arte, in tinta chiara da definire in fase esecutiva, sono da intendersi compresi.", "righe": [{"tipo": "voce", "nome": "Impermeabilizzazione liquida bicomponente", "um": "mq", "q": 75.0, "p": 24.0, "rer": {"prezzo": 20.83, "cod": "A11.013.005", "ok": true, "nota": "RER: rivestimento cementizio bicomponente 2 mm."}, "n": "55", "lab": ""}, {"tipo": "voce", "nome": "Rimozione lucernario Velux", "um": "cad", "q": 1.0, "p": 100.0, "rer": null, "n": "63", "lab": ""}, {"tipo": "voce", "nome": "Tinteggiatura esterna silossanica", "um": "mq", "q": 120.0, "p": 13.0, "rer": {"prezzo": 22.68, "cod": "A20.019.015.b", "ok": true, "nota": "RER: pittura silossanica 2 mani, colorata, preparazione del fondo esclusa."}, "n": "67", "lab": ""}], "ric": ""}, {"titolo": "Fognature", "desc": "79 – Fornitura e posa in opera di impianti di scarico per fognatura domestica, comprendente la rete completa di collettori per acque grigie e nere, realizzata con tubazioni in PVC rigido di colore arancio, del diametro Ø160 mm, conformi alla norma UNI EN 1401-1:2019 per sistemi di scarico interrati non in pressione all’esterno di fabbricati, classe di rigidità SN4 o SN8 a seconda delle condizioni di posa e carico. Le tubazioni saranno posate con pendenza idonea al corretto deflusso dei reflui (min. 1%, salvo diversa prescrizione progettuale), su letto di sabbia stabilizzata o altro idoneo materiale di sottofondo, con successivo rinterro e compattazione in strati successivi secondo normativa tecnica.\nLa fornitura comprende tutte le curve, innesti, raccordi, giunzioni a bicchiere o ad incollaggio con colle specifiche, pezzi speciali, pozzetti d’ispezione ove necessari, chiusini, opere di rinfianchi con materiale stabilizzato e ogni lavorazione atta a garantire la corretta messa in quota e a pendenza delle tubazioni, compresa la verifica di tenuta idraulica dei tratti posati mediante prove a norma UNI EN 1610:2015. Inclusi oneri di manodopera, scavi in sezione obbligata, eventuali opere provvisionali, materiali di consumo, smaltimento di materiali di risulta e tutto quanto necessario per dare l’opera finita a regola d’arte e conforme alla normativa vigente:\n\n80 – Fornitura e posa in opera di condotta per acque meteoriche realizzata con tubazione in PVC rigido di colore grigio, tipo SN4 o superiore, diametro nominale 100 mm, conforme alla norma UNI EN 1401-1, completa di giunti a bicchiere con guarnizione elastomerica, curve, raccordi, pezzi speciali e pozzetti d’ispezione ove previsti, da posare in scavo a sezione obbligata con letto di posa in sabbia spessore minimo 10 cm, successivo rinterro con materiale idoneo costipato a strati e copertura finale a quota stabilita dal progetto; il sistema dovrà garantire continuità idraulica, adeguata pendenza (minimo 1%) e resistenza agli agenti atmosferici, in conformità alle prescrizioni tecniche della normativa UNI EN 752. Inclusi nel prezzo: scavo, posa della condotta e dei raccordi, prove di tenuta, assistenze murarie, materiali di consumo, trasporto, manodopera e ogni altro onere necessario per dare l’opera finita, funzionante, collaudata e conforme alle normative vigenti:\n\n81 – Fornitura e posa in opera del sistema di ventilazione delle colonne di scarico per impianti fognari domestici, realizzato con tubazioni in PVC rigido di colore arancio, diametro Ø80 mm, conformi alla norma UNI EN 1329-1:2018 per impianti di scarico all’interno degli edifici, e idonee all’impiego come condotte di ventilazione primaria e secondaria delle colonne di scarico delle acque nere e grigie. Le tubazioni saranno posate in verticale o in orizzontale a seconda della configurazione dell’edificio, con raccordi idonei e supporti a norma, rispettando le prescrizioni tecniche per garantire la corretta aerazione delle colonne e l'equilibrio pressorio dell’impianto, come previsto dal D.M. 12/12/2005 e dalla norma tecnica UNI 12056-2:2001.\nLa voce comprende: curve, raccordi, derivazioni, fascette di fissaggio, eventuali pezzi speciali per l’attraversamento di solai o coperture, collegamento in sommità con terminale a \"fungo\" o sfiato in copertura, staffaggi, sigillature e ogni altro onere per dare l’opera completa, funzionante, ispezionabile, e rispondente alla normativa vigente. Inclusi gli oneri per eventuali perforazioni, assistenze murarie, prove di tenuta e pulizia finale.", "righe": [{"tipo": "voce", "nome": "Fognatura PVC Ø160 acque nere (con scavo)", "um": "m", "q": 85.0, "p": 100.0, "rer": {"prezzo": 33.42, "cod": "composta", "ok": true, "nota": "RER: tubo PVC SN4 Ø160 + scavo, letto e rinfianco in sabbia, rinterro (quantità per metro nelle Ipotesi)."}, "n": "79", "lab": "- acque nere e saponate, d. 160mm"}, {"tipo": "voce", "nome": "Fognatura PVC Ø100 acque bianche (con scavo)", "um": "m", "q": 30.0, "p": 80.0, "rer": {"prezzo": 29.35, "cod": "composta", "ok": true, "nota": "RER: il diametro più piccolo a prezzario è Ø125."}, "n": "80", "lab": "- acque bianche, d. 100mm"}, {"tipo": "voce", "nome": "Fognatura PVC Ø120 acque bianche (con scavo)", "um": "m", "q": 6.0, "p": 80.0, "rer": {"prezzo": 29.35, "cod": "composta", "ok": true, "nota": "RER: tubo Ø125."}, "n": "80", "lab": "- acque bianche, d. 120mm"}, {"tipo": "voce", "nome": "Fognatura PVC Ø160 acque bianche (con scavo)", "um": "m", "q": 25.0, "p": 80.0, "rer": {"prezzo": 33.42, "cod": "composta", "ok": true, "nota": ""}, "n": "80", "lab": "- acque bianche, d. 160mm"}, {"tipo": "voce", "nome": "Ventilazione colonne scarico PVC Ø80", "um": "m", "q": 90.0, "p": 20.0, "rer": {"prezzo": 28.92, "cod": "E01.031.037.a", "ok": true, "nota": "RER: colonna di scarico in PVC in cavedio."}, "n": "81", "lab": ""}], "ric": ""}, {"titolo": "Pozzetti e vasche", "desc": "82 – Fornitura e posa in opera di pozzetti prefabbricati in calcestruzzo vibrato, di dimensioni adeguate al passaggio e ispezione delle linee, completi di fondello, pareti e chiusino carrabile in cls, con resistenza adeguata ai carichi previsti. I pozzetti dovranno essere muniti di fori di entrata e uscita per il collegamento delle tubazioni, sigillature idonee con malta cementizia o resina per garantire la tenuta idraulica, e pendenza interna per il corretto deflusso.\nLa voce comprende: scavo in sezione obbligata, eventuale sottofondo in stabilizzato o magrone per regolarizzazione del piano di posa, posizionamento in quota e a livello finito, collegamento alle condotte in PVC, verifica della tenuta idraulica, rinfianchi con materiale idoneo e compattato, ripristino del piano stradale o del giardino con materiali di finitura analoghi a quelli esistenti, e ogni altro onere per dare l’opera completamente finita, a regola d’arte e conforme alle normative tecniche vigenti.\nDimensioni:\n\n83 – Fornitura e posa in opera di pozzetto di ispezione prefabbricato in polipropilene o calcestruzzo vibrato, dimensioni 40×40 cm, completo di chiusino in ghisa sferoidale classe B125, raccordato a tubazione in PVC rigido serie SN4 o SN8 del diametro DN160, conforme alla norma UNI EN 1401-1, completo di valvola antiriflusso in PVC con battente a gravità o dispositivo a sfera, certificata per uso su reti di scarico non in pressione, installata all’interno del pozzetto o in linea sulla tubazione per impedire il ritorno delle acque reflue in caso di rigurgito fognario. La posa comprende scavo a sezione obbligata, formazione del letto di posa in sabbia o calcestruzzo magro, installazione del pozzetto e della valvola, collegamento ai tubi esistenti, rinterro con materiale selezionato, sigillature, pulizia finale e ogni altro onere per dare l’opera finita, funzionante, collaudata e conforme alla normativa vigente. Misurazione a corpo.\n\n85 – Fornitura e posa in opera di vasca tipo Imhoff prefabbricata in cemento armato vibrato, modello Edilimpianti \"IMHOFF1000\" o equivalente per caratteristiche prestazionali, conforme al D.Lgs. 152/2006 e alla norma UNI EN 12566-3, idonea al trattamento primario dei reflui domestici provenienti da edifici residenziali, dimensionata secondo il numero di abitanti equivalenti previsti dal progetto, dotata di comparto di sedimentazione primaria e digestione anaerobica, divisorio antisvuotamento, tubazioni interne e chiusino carrabile in ghisa sferoidale classe D400, idoneo per l’installazione in area esterna pavimentata con betonella carrabile. La fornitura comprende: trasporto in cantiere, movimentazione con mezzi adeguati, scavo a sezione obbligata, formazione del letto di posa in calcestruzzo magro di spessore minimo 10 cm, collegamento con le tubazioni in PVC esistenti, ancoraggio contro spinta di galleggiamento, rinterro con materiale idoneo compattato a strati. Inclusi tutti gli oneri per la verifica dei livelli, le assistenze murarie, le certificazioni, il collaudo funzionale e ogni altra lavorazione necessaria per dare l’opera finita, funzionante e conforme alle normative vigenti.\n\n88 – Fornitura e posa in opera di degrassatore prefabbricato per reflui civili, conforme alla normativa vigente in materia di scarichi idrici (D.Lgs. 152/2006 e s.m.i., Regolamento Regionale Emilia-Romagna n. 3/2006 e relative direttive attuative), da installarsi sulla linea di scarico proveniente da cucine e bagni di edifici residenziali. Il degrassatore, destinato a 4 abitanti equivalenti, avrà capacità minima di 200 litri (pari a 50 litri per abitante equivalente), sarà realizzato in materiale plastico (PE-HD o PVC) resistente agli agenti chimici e agli sbalzi termici, completo di sistema di sedimentazione primaria, deflettori interni, e coperchio carrabile a tenuta stagna con chiusura a vite o a incastro.\nLa voce comprende: scavo in sezione obbligata, formazione del letto di posa in sabbia o calcestruzzo magro, eventuale zavorratura o ancoraggio contro spinte di galleggiamento, collegamenti in PVC con guarnizioni, verifica di tenuta, rinfianchi laterali e ripristino delle superfici. Inclusi tutti gli oneri e le lavorazioni per dare l’opera finita a regola d’arte, perfettamente funzionante, ispezionabile e conforme alla normativa tecnica e ambientale vigente.", "righe": [{"tipo": "voce", "nome": "Pozzetti 30x30 cm", "um": "cad", "q": 7.0, "p": 170.0, "rer": null, "n": "82", "lab": "30x30cm (per ispezione linee acquedotto, telecom ed elettrico)"}, {"tipo": "voce", "nome": "Pozzetti 40x40 cm", "um": "cad", "q": 7.0, "p": 180.0, "rer": {"prezzo": 130.86, "cod": "composta", "ok": false, "nota": "RER: pozzetto + chiusino pedonale, scavo escluso."}, "n": "82", "lab": "40x40cm (per ispezione e caditoie)"}, {"tipo": "voce", "nome": "Pozzetto trappola 60x60 (cucine)", "um": "cad", "q": 1.0, "p": 200.0, "rer": {"prezzo": 207.94, "cod": "composta", "ok": false, "nota": "RER: pozzetto + chiusino pedonale, scavo escluso."}, "n": "82", "lab": "60x60cm monocamera (pozzetto trappola per cucine)"}, {"tipo": "voce", "nome": "Pozzetto trappola 50x50 (autorimesse)", "um": "cad", "q": 1.0, "p": 200.0, "rer": {"prezzo": 162.66, "cod": "composta", "ok": false, "nota": "RER: pozzetto diaframmato + chiusino, scavo escluso."}, "n": "82", "lab": "50x50cm monocamera (pozzetto trappola per autorimesse)"}, {"tipo": "voce", "nome": "Pozzetti 60x60 altre utenze", "um": "cad", "q": 2.0, "p": 200.0, "rer": {"prezzo": 207.94, "cod": "composta", "ok": false, "nota": "RER: pozzetto + chiusino pedonale, scavo escluso."}, "n": "82", "lab": "60x60cm (per eventuali altre utenze: Telecom, Enel ecc.)"}, {"tipo": "voce", "nome": "Pozzetto con valvola antiriflusso", "um": "cad", "q": 1.0, "p": 250.0, "rer": null, "n": "83", "lab": ""}, {"tipo": "voce", "nome": "Fossa Imhoff", "um": "cad", "q": 1.0, "p": 2000.0, "rer": {"prezzo": 1384.96, "cod": "C02.034.005.b", "ok": false, "nota": "RER: Imhoff in polietilene 5 AE, scavo e rinfianco esclusi (il preventivo è in cls con chiusino carrabile)."}, "n": "85", "lab": ""}, {"tipo": "voce", "nome": "Degrassatore", "um": "cad", "q": 1.0, "p": 800.0, "rer": {"prezzo": 844.26, "cod": "C02.034.015.a", "ok": true, "nota": "RER: separatore grassi in PE (il più piccolo a prezzario)."}, "n": "88", "lab": ""}], "ric": ""}], "v": 2};
 // ================= PREVENTIVI =================
 // lavorazione: {id,titolo,desc,righe[],q,um,pz:{cod}} · riga: {id,tipo:"mat"|"serv"|"ore"|"voce",nome,um,q,p,snap,rer}
@@ -2481,7 +3064,7 @@ function ultimo(nome){ if(!nome) return null; const k=nome.toLowerCase(); let e=
   return e?Object.assign({k:e[0],t:tipoAcq(e[0],e[1])},e[1]):null; }
 const isAcq=r=>r.tipo==="mat"||r.tipo==="serv";
 // articolo degli acquisti collegato all'elemento: quello scelto (r.acq), altrimenti quello con lo stesso nome; nessuno se scollegato (r.acqNo)
-function acqDi(r){ if(!r||!isAcq(r)||r.acqNo) return null; if(r.acq&&S.acquisti[r.acq]){ const o=S.acquisti[r.acq]; return Object.assign({k:r.acq,t:tipoAcq(r.acq,o)},o); } return ultimo(r.nome); }
+function acqDi(r){ if(!r||!isAcq(r)||r.acqNo) return null; if(r.acq&&S.acquisti[r.acq]){ const o=S.acquisti[r.acq], f=r.acqF||1, x=Object.assign({k:r.acq,t:tipoAcq(r.acq,o)},o); if(f!==1){ x.prezzo=Math.round(o.prezzo*f*10000)/10000; x.um=r.acqU||o.um; x.storia=(o.storia||[]).map(s=>Object.assign({},s,{p:Math.round(s.p*f*10000)/10000})); } return x; } return ultimo(r.nome); }
 const forzato=r=>r.p!==""&&r.p!==undefined&&r.p!==null;
 function rPrezzo(r){ if(forzato(r)) return num(r.p); if(r.snap) return r.snap.prezzo; return 0; }
 const rImp=r=>num(r.q)*rPrezzo(r);
@@ -2629,7 +3212,7 @@ document.getElementById("piEdit").onclick=()=>{ const p=cur(); if(!p||VISTA) ret
 function aggiornaTestata(){ const p=cur(), ed=!!p&&PV==="ed"&&!document.getElementById("panelPrev").hidden;
   if(!document.getElementById("panelAcq").hidden){ // in Acquisti: titolo e riepilogo nella banda, come un preventivo
     document.getElementById("brandNome").hidden=true; document.getElementById("subTit").hidden=true; document.getElementById("prevId").hidden=false;
-    document.getElementById("piTit").textContent="Acquisti"; document.getElementById("piSub").textContent=document.getElementById("acqInfo").textContent; document.getElementById("piEdit").hidden=true; return; }
+    document.getElementById("piTit").textContent=AV==="prod"?"Prodotti":AV==="prezzi"?"Prezzi":"Acquisti"; document.getElementById("piSub").textContent=AV==="prod"||AV==="prezzi"?PROD_INFO:document.getElementById("acqInfo").textContent; document.getElementById("piEdit").hidden=true; return; }
   document.getElementById("piEdit").hidden=false;
   document.getElementById("brandNome").hidden=ed; document.getElementById("subTit").hidden=ed; document.getElementById("prevId").hidden=!ed; if(!ed) return;
   document.getElementById("piTit").textContent=p.titolo||"Senza titolo";
@@ -4379,10 +4962,10 @@ const PANNELLI=["panelHome","panelCosti","panelAcq","panelPrev","panelAdmin"];
 function mostra(id){
   PANNELLI.forEach(x=>document.getElementById(x).hidden=x!==id);
   const home=id==="panelHome";
-  document.getElementById("topbar").hidden=home; document.getElementById("acqTb").hidden=id!=="panelAcq"; document.getElementById("acqBar2").hidden=id!=="panelAcq";  document.body.classList.toggle("in-sez",!home); setTimeout(misuraBarra,0); if(id!=="panelPrev"){ document.getElementById("edTools").hidden=true; document.getElementById("prevBar2").hidden=true; document.getElementById("viewTools").hidden=true; document.body.classList.remove("in-prev-ed"); } document.getElementById("costiTools").hidden=id!=="panelCosti"; if(id==="panelCosti") setTimeout(hcReset,0);
+  document.getElementById("topbar").hidden=home; ["acqTb","acqBar2","prodTb","prodBar2","prezTb","prezBar2"].forEach(x=>document.getElementById(x).hidden=true);  document.body.classList.toggle("in-sez",!home); setTimeout(misuraBarra,0); if(id!=="panelPrev"){ document.getElementById("edTools").hidden=true; document.getElementById("prevBar2").hidden=true; document.getElementById("viewTools").hidden=true; document.body.classList.remove("in-prev-ed"); } document.getElementById("costiTools").hidden=id!=="panelCosti"; if(id==="panelCosti") setTimeout(hcReset,0);
   if(id==="panelAdmin") renderAdmin();
   aggiornaTestata();
-  if(id==="panelPrev"){ if(REORD) setReord(false); vista("menu"); } else if(id==="panelCosti") renderAll(); else if(id==="panelAcq") renderAcq();
+  if(id==="panelPrev"){ if(REORD) setReord(false); vista("menu"); } else if(id==="panelCosti") renderAll(); else if(id==="panelAcq") acqVista("menu");
   window.scrollTo(0,0);
 }
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>mostra(b.dataset.go));
@@ -4414,8 +4997,8 @@ document.getElementById("umBtn").onclick=e=>{ e.stopPropagation(); const m=docum
 document.getElementById("umMenu").addEventListener("click",e=>{ e.stopPropagation(); const b=e.target.closest("[data-um]"); if(!b) return; chiudiMenu(); const t=document.getElementById(b.dataset.um);
   if(b.dataset.um==="adminBtn") esci(()=>t.click()); else t.click(); });
 document.getElementById("bandLogo").addEventListener("click",()=>{ if(document.getElementById("panelHome").hidden) document.getElementById("goHome").click(); });
-function piazzaSalva(){ const b=document.getElementById("saveBtn"), ed=!document.getElementById("edTools").hidden, co=!document.getElementById("costiTools").hidden, aq=!document.getElementById("acqTb").hidden;
-  const dove=ed?document.getElementById("saveSlotPrev"):co?document.getElementById("saveSlotCosti"):aq?document.getElementById("saveSlotAcq"):document.getElementById("topbar");
+function piazzaSalva(){ const b=document.getElementById("saveBtn"), ed=!document.getElementById("edTools").hidden, co=!document.getElementById("costiTools").hidden, aq=!document.getElementById("acqTb").hidden, pr=!document.getElementById("prodTb").hidden, pz=!document.getElementById("prezTb").hidden;
+  const dove=ed?document.getElementById("saveSlotPrev"):co?document.getElementById("saveSlotCosti"):aq?document.getElementById("saveSlotAcq"):pr?document.getElementById("saveSlotProd"):pz?document.getElementById("saveSlotPrez"):document.getElementById("topbar");
   if(b.parentNode!==dove) dove.appendChild(b); }
 new MutationObserver(piazzaSalva).observe(document.getElementById("topbar"),{subtree:true,attributes:true,attributeFilter:["hidden"]});
 (function(){ const tip=document.createElement("div"); tip.className="tip"; tip.setAttribute("role","tooltip"); tip.hidden=true; document.body.appendChild(tip); let cur=null, tmr=null;
