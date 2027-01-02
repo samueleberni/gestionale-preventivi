@@ -1563,6 +1563,10 @@ button.pz-br{ cursor:pointer; } button.pz-br:hover{ background:var(--surface-2);
 @keyframes flashPt{ 0%,60%{ box-shadow:0 0 0 4px #E3A72F; } 100%{ box-shadow:0 0 0 0 rgba(227,167,47,0); } }
 .flash{ animation:flashPt 3.5s ease-out; border-color:#E3A72F !important; }
 @media (max-width:700px){ .sp-cats{ grid-template-columns:1fr; } }
+/* v1.54: menu Preventivi e Acquisti - schede alte fino in fondo allo schermo */
+#acqMenu .pm-big,#prevMenu .pm-big{ min-height:max(240px,calc(100vh - 232px)); }
+@media (max-width:900px){ #acqMenu .pm-big{ min-height:240px; } }
+@media (max-width:760px){ #prevMenu .pm-big{ min-height:240px; } }
 </style>
 </head>
 <body>
@@ -1667,7 +1671,7 @@ button.pz-br{ cursor:pointer; } button.pz-br:hover{ background:var(--surface-2);
 <header class="appbar" id="appbar"><div class="tape">
   <div class="tape-inner head3">
     <div class="hl" id="bandLogo"></div>
-    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.52</p></div>
+    <div class="hc"><h1 class="brand" id="brandNome"><span class="sb-y">SB</span> Gestionale Preventivi</h1><div class="prev-id" id="prevId" hidden><div class="pi-row"><h1 class="pi-t" id="piTit"></h1><button class="pi-edit" id="piEdit" type="button" data-tip-t="Modifica" data-tip-d="Cambia titolo, cliente, indirizzo e data del preventivo." aria-label="Modifica dati del preventivo">✏️</button></div><p class="pi-sub" id="piSub"></p></div><p class="sub" id="subTit">Fondamenta solide per il tuo preventivo · v 1.54</p></div>
     <div class="hr"><div class="um">
       <button class="um-btn" id="umBtn" type="button" aria-haspopup="true" aria-label="Il mio account"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg><span class="um-car">▾</span></button>
       <div class="dd-menu um-menu" id="umMenu" hidden role="menu"><p class="dd-h" id="umMail"></p>
@@ -2734,7 +2738,7 @@ function renderAcqLista(){
   // v1.50: con l'ordine per data i mesi si chiudono e si aprono (MESI_CHIUSI)
   const perData=ORD==="data", meseDi=o=>String(o.data||"").slice(0,7), aperte=perData?r.filter(o=>!MESI_CHIUSI.has(meseDi(o))):r, totVis=aperte.length;
   ACQ_VIS=new Map(aperte.slice(0,300).map(o=>[o.k,o]));
-  document.getElementById("meseApri").disabled=!perData||!MESI_CHIUSI.size; document.getElementById("meseChiudi").disabled=!perData||perMese.size===[...perMese.keys()].filter(m=>MESI_CHIUSI.has(m)).length;
+  MESI_TUTTI=[...perMese.keys()]; document.getElementById("meseApri").disabled=!perData||!MESI_CHIUSI.size; document.getElementById("meseChiudi").disabled=!perData||perMese.size===[...perMese.keys()].filter(m=>MESI_CHIUSI.has(m)).length;
   let mp=null, nr=0, stop=false;
   document.getElementById("acqRows").innerHTML=r.map(o=>{ if(stop) return ""; let testa="";
     if(perData){ const m=meseDi(o); if(m!==mp){ mp=m; if(nr>=300){ stop=true; return ""; } const n=perMese.get(m)||0, ch=MESI_CHIUSI.has(m);
@@ -2751,10 +2755,10 @@ function renderAcqLista(){
     +(totVis>300?`<p class="more">Ne vedi 300 su ${int0.format(totVis)}: chiudi qualche mese, o usa la ricerca o i filtri per trovare gli altri.</p>`:"")
     +(!tot?`<p class="more">${tk.length?`Niente contiene «${esc(ACQ_Q)}»`:"Niente trovato"}${tk.length&&[...Object.values(AF)].some(x=>x!==null)?" con questi filtri":""}.</p>`:"");
 }
-let ACQ_VIS=new Map(); const ACQ_AP=new Set(), MESI_CHIUSI=new Set();
+let ACQ_VIS=new Map(); const ACQ_AP=new Set(), MESI_CHIUSI=new Set(); let MESI_TUTTI=[];
 document.getElementById("acqRows").addEventListener("click",e=>{ const b=e.target.closest(".aq-mese"); if(!b) return; const m=b.dataset.mese; MESI_CHIUSI.has(m)?MESI_CHIUSI.delete(m):MESI_CHIUSI.add(m); renderAcq(); });
 document.getElementById("meseApri").onclick=()=>{ MESI_CHIUSI.clear(); renderAcq(); };
-document.getElementById("meseChiudi").onclick=()=>{ document.querySelectorAll("#acqRows .aq-mese").forEach(b=>MESI_CHIUSI.add(b.dataset.mese)); ACQ_AP.clear(); renderAcq(); window.scrollTo(0,0); };
+document.getElementById("meseChiudi").onclick=()=>{ MESI_TUTTI.forEach(m=>MESI_CHIUSI.add(m)); ACQ_AP.clear(); renderAcq(); window.scrollTo(0,0); };
 // v1.40: cambio a mano di tipo e categoria con la matita
 const menuAcqEd=document.createElement("div"); menuAcqEd.className="menu-tipo menu-acqed"; menuAcqEd.hidden=true; document.body.appendChild(menuAcqEd);
 function chiudiAcqEd(){ menuAcqEd.hidden=true; document.querySelectorAll("#acqRows .ed-c.tocca").forEach(x=>x.classList.remove("tocca")); }
@@ -3271,7 +3275,7 @@ function ask(testo,si,no,pericolo){
 }
 
 // ----- navigazione dentro Preventivi -----
-function vista(v){ if(VISTA) tornaACompilazione(); if(SEL){ SEL=false; SELSET.clear(); document.getElementById("selBtn").setAttribute("aria-pressed",false); } PV=v; document.getElementById("edTools").hidden=v!=="ed"; document.getElementById("prevBar2").hidden=v!=="ed"; document.getElementById("viewTools").hidden=v!=="ed"; document.getElementById("topbar").hidden=v!=="ed"; document.body.classList.toggle("in-prev-ed",v==="ed"); setTimeout(misuraBarra,0); ["prevMenu","prevList","prevEd"].forEach(x=>document.getElementById(x).hidden=x!=={menu:"prevMenu",list:"prevList",ed:"prevEd"}[v]);
+function vista(v){ if(VISTA) tornaACompilazione(); if(SEL){ SEL=false; SELSET.clear(); document.getElementById("selBtn").setAttribute("aria-pressed",false); } PV=v; document.getElementById("edTools").hidden=v!=="ed"; document.getElementById("prevBar2").hidden=v!=="ed"; document.getElementById("viewTools").hidden=v!=="ed"; document.getElementById("topbar").hidden=v==="list"; document.body.classList.toggle("in-prev-ed",v==="ed"); setTimeout(misuraBarra,0); ["prevMenu","prevList","prevEd"].forEach(x=>document.getElementById(x).hidden=x!=={menu:"prevMenu",list:"prevList",ed:"prevEd"}[v]);
   if(v==="list") renderLista(); if(v==="ed"){ renderPrev(); histReset(); } aggiornaTestata(); window.scrollTo(0,0); }
 document.getElementById("pmNew").onclick=()=>document.getElementById("nuovoDlg").showModal();
 document.getElementById("nvImp").onclick=()=>{ document.getElementById("nuovoDlg").close(); apriImporta("nuovo"); };
